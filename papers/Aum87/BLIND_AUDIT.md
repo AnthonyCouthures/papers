@@ -84,3 +84,11 @@ So, given any suggestion of positive probability, the law of the opponent's acti
 - The definitions, Proposition 2.3, the Main Theorem, the converse and the remarks of Sections 4(d), 4(g), 4(h) and 5 match the paper. The treatment of cells of probability zero is added.
 - The $4 \times 4$ game contradicts footnote 14. The general zero-sum statement is the proposed replacement.
 - Every result depends only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## 6. Second Blind Reading
+
+A second AI session read the file without comments and with neutral names (for example `gameD` instead of `footnote14Game`), so nothing pointed to the source. Its definitions and statements agree with Sections 1 to 3. It recomputed every payoff and inequality of the three concrete games by hand, including the bound $5/9$ against $2/3$. It found no error. It added these remarks:
+
+- The general statement on zero-sum games assumes an optimal pair. It is not specific to the 4 × 4 game, and it gives one direction only.
+- The equivalence with explicit information is about distributions, not about a fixed law, partitions and map.
+- The result on distinct priors rules out only the two laws given by the two priors of the example.

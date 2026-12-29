@@ -47,7 +47,7 @@
 \title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
 \textbf{Correlated Equilibrium as an Expression of Bayesian Rationality}}
 \author{Robert J. Aumann\\{\small\emph{Econometrica, 55(1), 1--18, (1987)}}}
-\date{{\small Formalized by Claude (AI), run by Anthony Couthures}}
+\date{{\small Formalized by Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}}
 
 \begin{document}
 \sloppy
@@ -61,8 +61,8 @@
 \textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
 \textbf{Paper edition:} & Published PDF from JSTOR (Econometrica 55(1), 1--18, 1987) (audited 2026-12-29) \\
-\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 (claude-opus-5-6) $\cdot$ Blind audit: Separate Claude session without access to the paper (launched by the formalizer; default model, expected Claude Opus 5.6) \\
-\textbf{Human review:} & None. No human has reviewed this work yet. \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
+\textbf{Human review:} & None yet. No human has reviewed this work. \\
 \textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}} --- Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5). \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Aum87/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html}{Interactive HTML Report} \\
@@ -288,7 +288,7 @@
 \clearpage
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND\_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND\_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
 \end{tcolorbox}
 
 \medskip
@@ -384,6 +384,15 @@ So, given any suggestion of positive probability, the law of the opponent's acti
   \item The definitions, Proposition 2.3, the Main Theorem, the converse and the remarks of Sections 4(d), 4(g), 4(h) and 5 match the paper. The treatment of cells of probability zero is added.
   \item The $4 \times 4$ game contradicts footnote 14. The general zero-sum statement is the proposed replacement.
   \item Every result depends only on Lean's standard axioms ({\footnotesize\texttt{propext}}, {\footnotesize\texttt{Classical.\allowbreak choice}}, {\footnotesize\texttt{Quot.\allowbreak sound}}).
+\end{itemize}
+\subsection*{6. Second Blind Reading}
+
+A second AI session read the file without comments and with neutral names (for example {\footnotesize\texttt{gameD}} instead of {\footnotesize\texttt{footnote14Game}}), so nothing pointed to the source. Its definitions and statements agree with Sections 1 to 3. It recomputed every payoff and inequality of the three concrete games by hand, including the bound $5/9$ against $2/3$. It found no error. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The general statement on zero-sum games assumes an optimal pair. It is not specific to the 4 $\times$ 4 game, and it gives one direction only.
+  \item The equivalence with explicit information is about distributions, not about a fixed law, partitions and map.
+  \item The result on distinct priors rules out only the two laws given by the two priors of the example.
 \end{itemize}
 
 

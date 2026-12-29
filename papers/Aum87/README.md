@@ -4,7 +4,7 @@
 
 Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expression of Bayesian Rationality*, Econometrica, 55(1), 1–18, (1987), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
-[DOI](https://doi.org/10.2307/1911154) · [Interactive Audit Report](https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/Aum87/dep_graph.html) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
+[DOI](https://doi.org/10.2307/1911154) · [Interactive Audit Report](https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/Aum87/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
 
 ## Formalization scorecard
 
@@ -15,9 +15,9 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 ## Audit provenance & disclosure
 
 - **Paper version audited:** Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987) *(audited 2026-12-29)*
-- **Formalization model / tooling:** Claude Opus 5.6 (claude-opus-5-6)
-- **Blind audit model:** Separate Claude session without access to the paper (launched by the formalizer; default model, expected Claude Opus 5.6)
-- **Human semantic review:** None. No human has reviewed this work yet.
+- **Formalization model / tooling:** Claude Opus 5.6
+- **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
+- **Human semantic review:** None yet. No human has reviewed this work.
 - **Non-vacuity witness:** [`Aum87.chicken_mainTheorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476) — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).
 - **Errata / author status:** Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.
 - **License:** Apache-2.0

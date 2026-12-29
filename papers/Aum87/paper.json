@@ -1,7 +1,7 @@
 {
   "key": "Aum87",
   "title": "Correlated Equilibrium as an Expression of Bayesian Rationality",
-  "formalizer": "Claude (AI), run by Anthony Couthures",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
   "repo": "https://github.com/GameTheoryLib/papers",
   "commit": "main",
   "lean": "4.36.0",
@@ -351,13 +351,13 @@
       "boundary": "Only a change of sign; optimal pairs are the saddle points of the mixed extension."
     }
   ],
-  "blindAuditProtocol": "A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session.",
+  "blindAuditProtocol": "A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
   "provenance": {
     "auditDate": "2026-12-29",
     "paperVersion": "Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)",
-    "formalizerModel": "Claude Opus 5.6 (claude-opus-5-6)",
-    "blindAuditModel": "Separate Claude session without access to the paper (launched by the formalizer; default model, expected Claude Opus 5.6)",
-    "humanReviewedBy": "None. No human has reviewed this work yet.",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
     "nonVacuityWitness": {
       "leanDecl": "Aum87.chicken_mainTheorem",
       "file": "papers/Aum87/Aum87.lean",
@@ -366,5 +366,6 @@
     },
     "errataStatus": "Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.",
     "license": "Apache-2.0"
-  }
+  },
+  "pdfUrl": "AUDIT_REPORT.pdf"
 }

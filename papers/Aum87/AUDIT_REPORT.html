@@ -248,6 +248,7 @@
         <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
         <a href="#" aria-current="page">Audit Report</a>
         <a href="dep_graph.html">Dependency graph</a>
+        <a href="AUDIT_REPORT.pdf">PDF</a>
         <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">Paper DOI ↗</a>
         <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
@@ -273,7 +274,7 @@
         <span>Audited 2026-12-29</span>
         <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
         <span>License <code>Apache-2.0</code></span>
-        <span>Formalized by <strong>Claude (AI), run by Anthony Couthures</strong></span>
+        <span>Formalized by <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
         <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">DOI ↗</a>
         <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
       </div>
@@ -722,7 +723,7 @@
 
     <section id="blind-audit">
       <h2>Blind LaTeX Audit (Technical Appendix)</h2>
-      <p class="protocol-note"><strong>Audit protocol:</strong> A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <p class="protocol-note"><strong>Audit protocol:</strong> A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
       <details class="audit-details">
         <summary>
           <span>Expand full Blind LaTeX Audit ▾</span>
@@ -830,6 +831,16 @@ $$</div>
 </li>
 <li>Every result depends only on Lean&#39;s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
 </li>
+</ul>
+<h3>6. Second Blind Reading</h3>
+<p>A second AI session read the file without comments and with neutral names (for example <code>gameD</code> instead of <code>footnote14Game</code>), so nothing pointed to the source. Its definitions and statements agree with Sections 1 to 3. It recomputed every payoff and inequality of the three concrete games by hand, including the bound $5/9$ against $2/3$. It found no error. It added these remarks:</p>
+<ul>
+<li>The general statement on zero-sum games assumes an optimal pair. It is not specific to the 4 × 4 game, and it gives one direction only.
+</li>
+<li>The equivalence with explicit information is about distributions, not about a fixed law, partitions and map.
+</li>
+<li>The result on distinct priors rules out only the two laws given by the two priors of the example.
+</li>
 </ul></div>
       </details>
     </section>
@@ -838,7 +849,7 @@ $$</div>
       <h2>Verification, Provenance &amp; Reproducibility</h2>
       <div class="prov-card">
         <h3>Audit Provenance &amp; AI Disclosure</h3>
-        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)</dd></div><div><dt>Audit date</dt><dd>2026-12-29</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6 (claude-opus-5-6)</dd></div><div><dt>Blind audit model</dt><dd>Separate Claude session without access to the paper (launched by the formalizer; default model, expected Claude Opus 5.6)</dd></div><div><dt>Human semantic review</dt><dd>None. No human has reviewed this work yet.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener" title="Aum87.chicken_mainTheorem"><code>Aum87.chicken_mainTheorem</code> ↗</a> — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).</dd></div><div><dt>Errata / author status</dt><dd>Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)</dd></div><div><dt>Audit date</dt><dd>2026-12-29</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener" title="Aum87.chicken_mainTheorem"><code>Aum87.chicken_mainTheorem</code> ↗</a> — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).</dd></div><div><dt>Errata / author status</dt><dd>Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
       </div>
       <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
       <a href="https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/StdSimplex.html#GameTheoryLib.MathlibExtras.condOn" target="_blank" rel="noopener" title="GameTheoryLib.MathlibExtras.condOn"><code>condOn</code> ↗</a>
