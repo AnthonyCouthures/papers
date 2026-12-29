@@ -8,8 +8,8 @@ This repository archives standalone, version-pinned Lean 4 formalizations of gam
 
 ## Where should your formalization live?
 
-- **General reusable theorems or classical core results** → contribute upstream to [`GameTheoryLib`](https://github.com/hassanmunif/GameTheoryLib/blob/main/CONTRIBUTING.md).
-- **Paper-specific formalization you want to maintain yourself** → keep it in your own repository (with your own commits, releases, and Pages) and submit it via the [List your paper](https://github.com/hassanmunif/GameTheoryLib/issues/new?template=list-paper.yml) form.
+- **General reusable theorems or classical core results** → contribute upstream to [`GameTheoryLib`](https://github.com/GameTheoryLib/GameTheoryLib/blob/main/CONTRIBUTING.md).
+- **Paper-specific formalization you want to maintain yourself** → keep it in your own repository (with your own commits, releases, and Pages) and submit it via the [List your paper](https://github.com/GameTheoryLib/GameTheoryLib/issues/new?template=list-paper.yml) form.
 - **Paper-specific formalization you want archived & hosted here** → open a pull request to **this repository** adding `papers/<Key>/`.
 
 ---

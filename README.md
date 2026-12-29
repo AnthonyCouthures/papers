@@ -30,4 +30,4 @@ Prefer not to manage your own GitHub repository or GitHub Pages? Submit your for
 2. Generate `README.md`, `AUDIT_REPORT.html`, `AUDIT_REPORT.tex`, and `dep_graph.html` using `GameTheoryLib`'s built-in `scripts/paper-report/generate.mjs` (see [`papers/MS96b/`](papers/MS96b/) as a live template).
 3. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), run `node scripts/validate-paper.mjs papers/<Key>`, and open a pull request — CI automatically compiles your folder and checks axioms before maintainer review.
 
-*(Already hosting your paper in your own repository? Keep it there and click [List your paper](https://github.com/hassanmunif/GameTheoryLib/issues/new?template=list-paper.yml) on `GameTheoryLib` instead.)*
+*(Already hosting your paper in your own repository? Keep it there and click [List your paper](https://github.com/GameTheoryLib/GameTheoryLib/issues/new?template=list-paper.yml) on `GameTheoryLib` instead.)*
