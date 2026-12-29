@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
   <title>Formalization Audit Report · Fictitious Play Property for Games with Identical Interests</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -772,13 +773,11 @@ lake env lean Check.lean    # print axioms of headline theorems</code></pre>
     document.getElementById('bp-zoom-out').onclick = () => { scale = Math.max(0.35, scale / 1.18); applyTransform(); };
     document.getElementById('bp-fit').onclick = fitGraph;
     document.getElementById('btn-print').onclick = () => window.print();
-    const savedTheme = localStorage.getItem('gtl-theme');
-    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
     const themeEl = document.getElementById('theme');
     if (themeEl) themeEl.onclick = () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      localStorage.setItem('gtl-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
     };
 
     let drag = null;

@@ -18,9 +18,9 @@ Every archived paper publishes:
 
 | Key | Paper | Audit Report | Blueprint Graph | Lean Source |
 |---|---|---|---|---|
-| **MS96b** | D. Monderer & L. S. Shapley, *Fictitious Play Property for Games with Identical Interests* (JET, 1996) | [HTML](https://gametheorylib.github.io/papers/MS96b/AUDIT_REPORT.html) · [PDF](https://gametheorylib.github.io/papers/MS96b/AUDIT_REPORT.pdf) | [Interactive Graph](https://gametheorylib.github.io/papers/MS96b/dep_graph.html) | [`papers/MS96b/`](papers/MS96b/) |
+| **MS96b** | D. Monderer & L. S. Shapley, *Fictitious Play Property for Games with Identical Interests* (JET, 1996) | [HTML](https://gametheorylib.org/papers/MS96b/AUDIT_REPORT.html) · [PDF](https://gametheorylib.org/papers/MS96b/AUDIT_REPORT.pdf) | [Interactive Graph](https://gametheorylib.org/papers/MS96b/dep_graph.html) | [`papers/MS96b/`](papers/MS96b/) |
 
-*(Browse the live searchable archive at [gametheorylib.github.io/papers](https://gametheorylib.github.io/papers/), or see all core and external papers on [gametheorylib.org/papers.html](https://gametheorylib.org/papers.html).)*
+*(Archived reports are mounted on the main site at `https://gametheorylib.org/papers/<Key>/` alongside [gametheorylib.org/papers.html](https://gametheorylib.org/papers.html), with a staging mirror at [gametheorylib.github.io/papers](https://gametheorylib.github.io/papers/).)*
 
 ## Submit your paper
 

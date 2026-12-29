@@ -4,7 +4,7 @@
 
 Lean 4 formalization of **Dov Monderer, Lloyd S. Shapley**, *Fictitious Play Property for Games with Identical Interests*, Journal of Economic Theory, 68(1), 258–265, (1996), built on [GameTheoryLib](https://github.com/hassanmunif/GameTheoryLib).
 
-[DOI](https://doi.org/10.1006/jeth.1996.0014) · [Interactive Audit Report](https://gametheorylib.github.io/papers/MS96b/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.github.io/papers/MS96b/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
+[DOI](https://doi.org/10.1006/jeth.1996.0014) · [Interactive Audit Report](https://gametheorylib.org/papers/MS96b/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/MS96b/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
 
 ## Formalization scorecard
 
@@ -38,9 +38,9 @@ Lean 4 formalization of **Dov Monderer, Lloyd S. Shapley**, *Fictitious Play Pro
 
 ## Dependency graph (classical Lean blueprint)
 
-[![Blueprint dependency graph](dep_graph.svg)](https://gametheorylib.github.io/papers/MS96b/dep_graph.html)
+[![Blueprint dependency graph](dep_graph.svg)](https://gametheorylib.org/papers/MS96b/dep_graph.html)
 
-*Click the graph (or open [the interactive blueprint](https://gametheorylib.github.io/papers/MS96b/dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
+*Click the graph (or open [the interactive blueprint](https://gametheorylib.org/papers/MS96b/dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
 
 > **Legend:** Rectangles = definitions & structures · Ellipses = theorems & lemmas · Green = proved as stated · Amber = proved with corrected hypothesis/formula · Red = refuted by counterexample · Dashed = out of scope · Purple = `GameTheoryLib` foundation.
 

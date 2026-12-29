@@ -152,6 +152,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
   <title>Community Papers Archive · GameTheoryLib</title>
   <meta name="description" content="Version-pinned Lean 4 paper formalizations built on GameTheoryLib, with interactive Audit Reports and Classical Blueprint Dependency Graphs.">
   <meta name="theme-color" content="#8f185d">
@@ -337,12 +338,10 @@ const html = `<!DOCTYPE html>
   <script>
   (() => {
     const root = document.documentElement;
-    const saved = localStorage.getItem('gtl-theme');
-    if (saved) root.dataset.theme = saved;
     document.getElementById('theme').onclick = () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
-      localStorage.setItem('gtl-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
     };
     const input = document.getElementById('filter');
     const cards = [...document.querySelectorAll('.ext-card')];

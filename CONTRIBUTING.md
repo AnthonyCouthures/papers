@@ -77,8 +77,8 @@ pdflatex AUDIT_REPORT.tex && pdflatex AUDIT_REPORT.tex
 ```
 
 Set `graphUrl` and `reportUrl` in `paper.json` to:
-- `https://gametheorylib.github.io/papers/<Key>/dep_graph.html`
-- `https://gametheorylib.github.io/papers/<Key>/AUDIT_REPORT.html`
+- `https://gametheorylib.org/papers/<Key>/dep_graph.html`
+- `https://gametheorylib.org/papers/<Key>/AUDIT_REPORT.html`
 
 Then from the repository root, run the archive validator and site preview builder:
 
