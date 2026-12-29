@@ -139,6 +139,10 @@
     .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
     .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
     .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-back { font-size: .8rem; margin-left: auto }
+    .finding-links { white-space: nowrap; font-size: .84rem; color: var(--muted) }
+    .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
+    .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
     .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
     .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
     .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
@@ -274,7 +278,8 @@
         <span>Audited 2026-12-29</span>
         <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
         <span>License <code>Apache-2.0</code></span>
-        <span>Formalized by <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
         <a href="https://doi.org/10.2307/1969530" target="_blank" rel="noopener">DOI ↗</a>
         <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
       </div>
@@ -467,6 +472,99 @@
       </div>
     </section>
 
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr id="result-1">
+      <td><button type="button" class="row-node-btn" data-open-node="def_solution">Solution</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L96" target="_blank" rel="noopener"><code>Rob51.IsSolution</code></a></td>
+      <td>A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$.</td>
+    </tr>
+<tr id="result-2">
+      <td><button type="button" class="row-node-btn" data-open-node="def1">Definition 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L75" target="_blank" rel="noopener"><code>Rob51.IsVectorSystem</code></a></td>
+      <td>Vector systems $(U,V)$, under the simultaneous rule or the alternating rule.</td>
+    </tr>
+<tr id="result-3">
+      <td><button type="button" class="row-node-btn" data-open-node="def2">Definition 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L107" target="_blank" rel="noopener"><code>Rob51.RowEligible</code></a></td>
+      <td>A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ (<code>ColEligible</code>).</td>
+    </tr>
+<tr id="result-4">
+      <td><button type="button" class="row-node-btn" data-open-node="zero_start">Zero start</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L886" target="_blank" rel="noopener"><code>Rob51.zero_start_bounds</code></a></td>
+      <td>With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (<code>zero_start_solution</code>).</td>
+    </tr>
+<tr id="result-5">
+      <td><button type="button" class="row-node-btn" data-open-node="lemma1">Lemma 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L515" target="_blank" rel="noopener"><code>Rob51.lemma1</code></a></td>
+      <td>The average gap has a nonnegative lower limit.</td>
+    </tr>
+<tr id="result-6">
+      <td><button type="button" class="row-node-btn" data-open-node="lemma2">Lemma 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L546" target="_blank" rel="noopener"><code>Rob51.lemma2_U</code></a></td>
+      <td>If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is <code>lemma2_V</code>.</td>
+    </tr>
+<tr id="result-7">
+      <td><button type="button" class="row-node-btn" data-open-node="lemma3">Lemma 3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L641" target="_blank" rel="noopener"><code>Rob51.lemma3</code></a></td>
+      <td>If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$.</td>
+    </tr>
+<tr id="result-8">
+      <td><button type="button" class="row-node-btn" data-open-node="ineq3">Inequality (3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L668" target="_blank" rel="noopener"><code>Rob51.inequality_three_row</code></a></td>
+      <td>If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is <code>inequality_three_col</code>. <span class="finding-links">See <a href="#erratum-column-and-rule">Finding 4</a>.</span></td>
+    </tr>
+<tr id="result-9">
+      <td><button type="button" class="row-node-btn" data-open-node="lemma4">Lemma 4</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L793" target="_blank" rel="noopener"><code>Rob51.lemma4</code></a></td>
+      <td>The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. <span class="finding-links">See <a href="#erratum-threshold">Finding 3</a>.</span></td>
+    </tr>
+<tr id="result-10">
+      <td><button type="button" class="row-node-btn" data-open-node="main">Theorem</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L878" target="_blank" rel="noopener"><code>Rob51.main_theorem</code></a></td>
+      <td>Both averages converge to the value of the game, for both rules and any tie-breaking.</td>
+    </tr>
+<tr id="result-11">
+      <td><button type="button" class="row-node-btn" data-open-node="last_display">Last display</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1119" target="_blank" rel="noopener"><code>Rob51.last_display_min_V_false</code></a></td>
+      <td>The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. <span class="finding-links">See <a href="#erratum-last-display">Finding 1</a>.</span></td>
+    </tr>
+<tr id="result-12">
+      <td><button type="button" class="row-node-btn" data-open-node="general_start">Any start</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L841" target="_blank" rel="noopener"><code>Rob51.main_theorem_of_step</code></a></td>
+      <td>Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. <span class="finding-links">See <a href="#erratum-starting-condition">Finding 2</a>.</span></td>
+    </tr>
+<tr id="result-13">
+      <td><button type="button" class="row-node-btn" data-open-node="fpp">Fictitious play</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1046" target="_blank" rel="noopener"><code>Rob51.hasFictitiousPlayProperty</code></a></td>
+      <td>Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib.</td>
+    </tr>
+<tr id="result-14">
+      <td><button type="button" class="row-node-btn" data-open-node="example">Example</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075" target="_blank" rel="noopener"><code>Rob51.main_theorem_pennies</code></a></td>
+      <td>The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="errata">
       <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
       <div class="findings-strip"><span class="pill tag-fixed">1 discrepancy / counterexample</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">2 routine cases completed</span></div>
@@ -474,7 +572,8 @@
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">Last display, p. 301</span>
-        <h3>The last display prints min V(t) instead of min U(t)</h3>
+        <a class="erratum-back" href="#result-11">Table entry: Last display</a>
+        <h3>Finding 1: The last display prints min V(t) instead of min U(t)</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -507,7 +606,8 @@
       <header class="erratum-head">
         <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
         <span class="erratum-ref">Definition 1, p. 296; Theorem, p. 297</span>
-        <h3>The starting condition is not needed for the Theorem</h3>
+        <a class="erratum-back" href="#result-12">Table entry: Any start</a>
+        <h3>Finding 2: The starting condition is not needed for the Theorem</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -540,7 +640,8 @@
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Proof of Lemma 4, pp. 300–301</span>
-        <h3>Small times in the explicit threshold of Lemma 4</h3>
+        <a class="erratum-back" href="#result-9">Table entry: Lemma 4</a>
+        <h3>Finding 3: Small times in the explicit threshold of Lemma 4</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -572,7 +673,8 @@
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Proof of Lemma 4, pp. 299–300; remark on p. 297</span>
-        <h3>Deleting a column, and the alternating rule</h3>
+        <a class="erratum-back" href="#result-8">Table entry: Inequality (3)</a>
+        <h3>Finding 4: Deleting a column, and the alternating rule</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -602,99 +704,6 @@
       </div>
     </details>
     </article></div>
-    </section>
-
-    <section id="paper-map">
-      <h2>Paper-to-Lean Result Map</h2>
-      <div style="overflow-x:auto">
-        <table class="map-table">
-          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
-          <tbody><tr>
-      <td><button type="button" class="row-node-btn" data-open-node="def_solution">Solution</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L96" target="_blank" rel="noopener"><code>Rob51.IsSolution</code></a></td>
-      <td>A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="def1">Definition 1</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L75" target="_blank" rel="noopener"><code>Rob51.IsVectorSystem</code></a></td>
-      <td>Vector systems $(U,V)$, under the simultaneous rule or the alternating rule.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="def2">Definition 2</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L107" target="_blank" rel="noopener"><code>Rob51.RowEligible</code></a></td>
-      <td>A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ (<code>ColEligible</code>).</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="zero_start">Zero start</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L886" target="_blank" rel="noopener"><code>Rob51.zero_start_bounds</code></a></td>
-      <td>With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (<code>zero_start_solution</code>).</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="lemma1">Lemma 1</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L515" target="_blank" rel="noopener"><code>Rob51.lemma1</code></a></td>
-      <td>The average gap has a nonnegative lower limit.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="lemma2">Lemma 2</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L546" target="_blank" rel="noopener"><code>Rob51.lemma2_U</code></a></td>
-      <td>If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is <code>lemma2_V</code>.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="lemma3">Lemma 3</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L641" target="_blank" rel="noopener"><code>Rob51.lemma3</code></a></td>
-      <td>If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="ineq3">Inequality (3)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L668" target="_blank" rel="noopener"><code>Rob51.inequality_three_row</code></a></td>
-      <td>If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is <code>inequality_three_col</code>.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="lemma4">Lemma 4</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L793" target="_blank" rel="noopener"><code>Rob51.lemma4</code></a></td>
-      <td>The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="main">Theorem</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L878" target="_blank" rel="noopener"><code>Rob51.main_theorem</code></a></td>
-      <td>Both averages converge to the value of the game, for both rules and any tie-breaking.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="last_display">Last display</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1119" target="_blank" rel="noopener"><code>Rob51.last_display_min_V_false</code></a></td>
-      <td>The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="general_start">Any start</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L841" target="_blank" rel="noopener"><code>Rob51.main_theorem_of_step</code></a></td>
-      <td>Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="fpp">Fictitious play</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1046" target="_blank" rel="noopener"><code>Rob51.hasFictitiousPlayProperty</code></a></td>
-      <td>Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="example">Example</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075" target="_blank" rel="noopener"><code>Rob51.main_theorem_pennies</code></a></td>
-      <td>The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$.</td>
-    </tr></tbody>
-        </table>
-      </div>
     </section>
 
     <section id="modeling-scope">
@@ -932,6 +941,15 @@ lake env lean Check.lean    # print axioms of headline theorems">Copy commands</
 lake build                  # verify 0 sorry (-EhasSorry)
 lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       </div>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol class="references">
+        <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit ccfc6ade, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
+        <li id="ref-paper"><span>[2]</span><span>Julia Robinson. An Iterative Method of Solving a Game. <em>Annals of Mathematics</em> 54(2), 296–301, 1951. <a href="https://doi.org/10.2307/1969530" target="_blank" rel="noopener">doi:10.2307/1969530</a>.</span></li>
+        <li id="ref-formalization"><span>[3]</span><span>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. <em>Lean 4 formalization of “An Iterative Method of Solving a Game”</em>. <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">https://github.com/GameTheoryLib/papers</a>.</span></li>
+      </ol>
     </section>
   </main>
 
