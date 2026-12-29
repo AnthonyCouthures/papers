@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=bpPlum,urlcolor=bpAccent]{hyperref}
+
+\definecolor{bpPlum}{HTML}{4D227A}
+\definecolor{bpAccent}{HTML}{9C1963}
+\definecolor{bpMuted}{HTML}{524B5C}
+\definecolor{bpEdge}{HTML}{6B6375}
+\definecolor{bpRowAlt}{HTML}{FAF7FC}
+\definecolor{bpProvedFill}{HTML}{9CEC8B}
+\definecolor{bpProvedBg}{HTML}{EAF7F0}
+\definecolor{bpProvedStroke}{HTML}{1A7F37}
+\definecolor{bpStrengthBg}{HTML}{E6F7F5}
+\definecolor{bpStrengthStroke}{HTML}{0F766E}
+\definecolor{bpFixedFill}{HTML}{FDE68A}
+\definecolor{bpFixedStroke}{HTML}{B45309}
+\definecolor{bpFixedBg}{HTML}{FEF9E7}
+\definecolor{bpCounterFill}{HTML}{FECDD3}
+\definecolor{bpCounterStroke}{HTML}{BE123C}
+\definecolor{bpCounterBg}{HTML}{FFF1F4}
+\definecolor{bpScopeFill}{HTML}{F4F6F8}
+\definecolor{bpScopeStroke}{HTML}{64748B}
+\definecolor{bpLibFill}{HTML}{F0EAF7}
+\definecolor{bpLibStroke}{HTML}{4D227A}
+
+\newcommand{\bppill}[3]{%
+  \tcbox[on line, colback=#1, colframe=#2!65!white, boxrule=0.5pt, arc=6pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, boxsep=0pt,
+         fontupper=\sffamily\scriptsize\bfseries\color{#2}]{#3}%
+}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
+\textbf{An Iterative Method of Solving a Game}}
+\author{Julia Robinson\\{\small\emph{Annals of Mathematics, 54(2), 296--301, (1951)}}}
+\date{{\small Formalized by AI-generated formalization (Claude Opus 5.6), not yet reviewed by a human}}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Scorecard:} & 13 proved as stated $\cdot$ 0 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 0 out of scope \\
+\textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 2 routine cases completed \\
+\textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
+\textbf{Paper edition:} & Published PDF (Annals of Mathematics 54(2), 296--301, 1951; JSTOR scan) (audited 2026-12-29) \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (separate session, told not to open the paper) \\
+\textbf{Human review:} & Nobody yet. No human has reviewed this work. \\
+\textbf{Non-vacuity:} & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies} --- Applies the Theorem to an explicit vector system of period 8 in matching pennies. \\
+\textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet reviewed by a human \\
+\textbf{Paper DOI:} & \href{https://doi.org/10.2307/1969530}{\texttt{10.2307/1969530}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\section*{Dependency Graph (Classical Lean Blueprint)}\label{sec:graph}
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[
+  >={Stealth[length=2.4mm, width=1.8mm, inset=0.75mm]},
+  bpdef/.style={rectangle, rounded corners=3pt, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=4.5pt, minimum height=0.72cm},
+  bpthm/.style={ellipse, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=3pt, minimum height=0.76cm},
+  bpedge/.style={->, draw=bpEdge, line width=0.75pt}
+]
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n0) at (3.83,12.67) {Solution};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n1) at (7.11,12.67) {Definition 1};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n2) at (10.38,12.67) {Definition 2};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n3) at (12.28,10.71) {Zero start};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n4) at (9.00,10.71) {Lemma 1};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n5) at (1.94,10.71) {Lemma 2};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n6) at (7.11,8.75) {Lemma 3};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n7) at (5.47,10.71) {Inequality (3)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n8) at (7.11,6.79) {Lemma 4};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n9) at (5.13,2.87) {Theorem};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n10) at (5.47,0.90) {Last display};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n11) at (7.11,4.83) {Any start};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n12) at (8.74,2.87) {Fictitious play};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n13) at (8.84,0.90) {Example};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n14) at (2.98,14.69) {Fictitious Play\\Property};
+  \node[bpthm, fill=bpLibFill, draw=bpLibStroke] (n15) at (6.79,14.69) {Minimax Theorem};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n16) at (10.91,14.69) {Mixed Zero-Sum Game};
+  \draw[bpedge] (n0) -- (n11);
+  \draw[bpedge] (n0) -- (n4);
+  \draw[bpedge] (n0) -- (n3);
+  \draw[bpedge] (n1) -- (n7);
+  \draw[bpedge] (n1) -- (n4);
+  \draw[bpedge] (n1) -- (n5);
+  \draw[bpedge] (n1) -- (n3);
+  \draw[bpedge] (n2) -- (n7);
+  \draw[bpedge] (n2) -- (n5);
+  \draw[bpedge] (n11) -- (n12);
+  \draw[bpedge] (n11) -- (n9);
+  \draw[bpedge] (n7) -- (n8);
+  \draw[bpedge] (n4) -- (n9);
+  \draw[bpedge] (n5) -- (n6);
+  \draw[bpedge] (n6) -- (n8);
+  \draw[bpedge] (n8) -- (n11);
+  \draw[bpedge] (n14) -- (n12);
+  \draw[bpedge] (n15) -- (n0);
+  \draw[bpedge] (n16) -- (n0);
+  \draw[bpedge] (n9) -- (n13);
+  \draw[bpedge] (n9) -- (n10);
+\end{tikzpicture}%
+}
+\par\smallskip\nopagebreak
+% Visual classical blueprint legend (two crisp aligned rows)
+\begin{tikzpicture}[baseline=-0.5ex, font=\sffamily\scriptsize]
+  \node[rectangle, rounded corners=1.5pt, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.55cm, minimum height=0.28cm] (l1) at (0,0) {};
+  \node[right=3pt of l1, text=bpMuted] {Definition};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.6cm, minimum height=0.3cm] (l2) at (3.4,0) {};
+  \node[right=3pt of l2, text=bpMuted] {Theorem / Lemma};
+  \node[rectangle, rounded corners=1.5pt, draw=bpLibStroke, fill=bpLibFill, minimum width=0.55cm, minimum height=0.28cm] (l7) at (7.4,0) {};
+  \node[right=3pt of l7, text=bpMuted] {GameTheoryLib foundation};
+  \node[ellipse, draw=bpProvedStroke, fill=bpProvedFill, minimum width=0.55cm, minimum height=0.28cm] (l3) at (0,-0.55) {};
+  \node[right=3pt of l3, text=bpMuted] {Proved};
+  \node[ellipse, draw=bpFixedStroke, fill=bpFixedFill, minimum width=0.55cm, minimum height=0.28cm] (l4) at (3.4,-0.55) {};
+  \node[right=3pt of l4, text=bpMuted] {Fixed};
+  \node[ellipse, draw=bpCounterStroke, fill=bpCounterFill, minimum width=0.55cm, minimum height=0.28cm] (l5) at (7.4,-0.55) {};
+  \node[right=3pt of l5, text=bpMuted] {Counterexample};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, dashed, minimum width=0.55cm, minimum height=0.28cm] (l6) at (11.2,-0.55) {};
+  \node[right=3pt of l6, text=bpMuted] {Out of scope};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
+{\small\color{bpMuted} All items below are stated in the paper's own mathematical notation; formal Lean witnesses appear in each card footer.}
+
+\medskip
+\begin{tcolorbox}[
+  colback=bpCounterBg, colframe=bpCounterStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries The last display prints min V(t) instead of min U(t)},
+  subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Last display, p. 301 $\cdot$ Counterexample proved}
+\textbf{Printed in paper:} The proof ends with $\lim \min V(t)/t=\lim \max V(t)/t=v$.
+
+\medskip
+\textbf{Machine-checked counterexample:} Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\min V(t)/t=0$ for all $t$, but $v=1$.
+
+\medskip
+\textbf{Suggested LaTeX revision:} Replace $\min V(t)$ by $\min U(t)$ in the last display.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false} \,(in \texttt{Rob51.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpStrengthBg, colframe=bpStrengthStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries The starting condition is not needed for the Theorem},
+  subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Definition 1, p. 296; Theorem, p. 297 $\cdot$ Strengthening (weaker hypothesis)}
+\textbf{Stated in paper:} Vector systems are required to start with $\min U(0)=\max V(0)$.
+
+\medskip
+\textbf{Stronger result proved in Lean:} Proved for arbitrary $U(0)$ and $V(0)$, under both rules.
+
+\medskip
+\textbf{Suggested note / revision:} Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step} \,(in \texttt{Rob51.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpScopeFill, colframe=bpScopeStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Small times in the explicit threshold of Lemma 4},
+  subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Proof of Lemma 4, pp. 300--301 $\cdot$ Routine case completed}
+\textbf{Omitted in paper proof:} The proof announces the strict bound $\max V(t)-\min U(t)<\varepsilon t$ for all $t\ge 8at^*/\varepsilon$, but then considers only $t>t^*$.
+
+\medskip
+\textbf{Completed explicitly in Lean:} The Lean proof uses a threshold that is strictly larger than $8at^*/\varepsilon$ and at least $1$. By hand, not in Lean: at $t=0$ the announced bound fails for the zero matrix, where it reads $0<0$.
+
+\medskip
+\textbf{Suggested note:} Write ``for $t>0$ with $t\ge 8at^*/\varepsilon$'' and mention the case $t\le t^*$.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak lemma4} \,(in \texttt{Rob51.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpScopeFill, colframe=bpScopeStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Deleting a column, and the alternating rule},
+  subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Proof of Lemma 4, pp. 299--300; remark on p. 297 $\cdot$ Routine case completed}
+\textbf{Omitted in paper proof:} The proof deletes a row ``for example'', extends the restricted path beyond $t^*$, and says that either definition of a vector system may be used.
+
+\medskip
+\textbf{Completed explicitly in Lean:} Both deletions are proved, and every lemma holds for both rules. Paths that follow the rule up to a finite time replace the extension.
+
+\medskip
+\textbf{Suggested note:} No change needed.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak col} \,(in \texttt{Rob51.\allowbreak lean})\par}
+\end{tcolorbox}
+
+
+\clearpage
+\section*{Summary of Verified Paper Results}\label{sec:map}
+{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\textbf{Solution}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Is\allowbreak Solution})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$. \\
+\addlinespace[5pt]
+\textbf{Definition 1}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Vector systems $(U,V)$, under the simultaneous rule or the alternating rule. \\
+\addlinespace[5pt]
+\textbf{Definition 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Row\allowbreak Eligible})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ ({\footnotesize\texttt{ColEligible}}). \\
+\addlinespace[5pt]
+\textbf{Zero start}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game ({\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak solution}}). \\
+\addlinespace[5pt]
+\textbf{Lemma 1}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma1})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The average gap has a nonnegative lower limit. \\
+\addlinespace[5pt]
+\textbf{Lemma 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma2\_\allowbreak U})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is {\footnotesize\texttt{lemma2\_\allowbreak V}}. \\
+\addlinespace[5pt]
+\textbf{Lemma 3}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma3})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$. \\
+\addlinespace[5pt]
+\textbf{Inequality (3)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is {\footnotesize\texttt{inequality\_\allowbreak three\_\allowbreak col}}. \\
+\addlinespace[5pt]
+\textbf{Lemma 4}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma4})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. \\
+\addlinespace[5pt]
+\textbf{Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Both averages converge to the value of the game, for both rules and any tie-breaking. \\
+\addlinespace[5pt]
+\textbf{Last display}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. \\
+\addlinespace[5pt]
+\textbf{Any start}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. \\
+\addlinespace[5pt]
+\textbf{Fictitious play}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib. \\
+\addlinespace[5pt]
+\textbf{Example}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$. \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+\medskip
+\section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
+\midrule
+\textbf{Rows and columns} & \textbf{Paper:} An $m\times n$ matrix.\newline \textbf{Lean:} Any finite index sets. Nonemptiness is not assumed separately, because every step picks a row and a column. & No restriction compared with the paper. \\
+\addlinespace[5pt]
+\textbf{Payoff sign} & \textbf{Paper:} The second player pays $a_{ij}$ to the first.\newline \textbf{Lean:} The library writes zero-sum games as a cost for the minimizer, so the column player is the minimizer and the row player the maximizer ({\footnotesize\texttt{matrixGame}}). & Only the order of the two players changes. \\
+\addlinespace[5pt]
+\textbf{Value of the game} & \textbf{Paper:} $v$ is defined from a solution given by the minimax theorem.\newline \textbf{Lean:} {\footnotesize\texttt{value}} is the maximin over mixed strategies. Two lemmas show that every solution attains it, and the library proves that a solution exists. & Same number as in the paper. \\
+\addlinespace[5pt]
+\textbf{Two rules} & \textbf{Paper:} Definition 1 and an alternate notion; the proofs are said to cover both.\newline \textbf{Lean:} The rule is a parameter of every lemma ({\footnotesize\texttt{Rule}}). The alternating rule updates $U$ before $V$, as in the paper. & Updating $V$ before $U$ is not stated separately. \\
+\addlinespace[5pt]
+\textbf{Bound on the entries} & \textbf{Paper:} $a=\max_{i,j}|a_{ij}|$.\newline \textbf{Lean:} Any $a$ with $|a_{ij}|\le a$ for all $i,j$. & More general than the paper. \\
+\addlinespace[5pt]
+\textbf{Division by zero} & \textbf{Paper:} Quotients by $t$ are used for $t>0$.\newline \textbf{Lean:} Lean sets $c/0=0$. Limits do not depend on the value at $t=0$, and the bounds from zero vectors assume $t>0$. & No effect on the results. \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+\medskip
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+
+\medskip
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\end{tcolorbox}
+
+\clearpage
+\section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+\end{tcolorbox}
+
+\medskip
+
+A separate AI session translated the Lean code back into mathematics. It received the code without comments and was told
+not to open the paper. File and directory names still hinted at the source, and it ran the same model that wrote the
+formalization. The text below edits its report for length. The comparison in section 4 was then made by the formalizing
+session, which had the paper. No human has reviewed either part yet.
+
+\subsection*{1. Definitions}
+
+Throughout, $A = (a_{ij})$ is a real matrix with finitely many rows $i$ and columns $j$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Update rule} ({\footnotesize\texttt{Rule}}): the row player always reads $V(t)$. The column player reads $U(\rho(t))$, where $\rho(t) = t$ for the simultaneous rule and $\rho(t) = t+1$ for the alternating rule.
+  \item \textbf{Step} ({\footnotesize\texttt{IsStep}}): at time $t$, there are a row $i$ and a column $j$ with
+\end{itemize}
+\[
+v_i(t) = \max V(t), \quad u_j(\rho(t)) = \min U(\rho(t)), \quad U(t+1) = U(t) + A_{i\cdot}, \quad V(t+1) = V(t) + A_{\cdot j}.
+\]
+
+  Ties may be broken in any way.
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Vector system} ({\footnotesize\texttt{IsVectorSystem}}): $\min U(0) = \max V(0)$, and there is a step at every time $t \ge 0$.
+  \item \textbf{Matrix game} ({\footnotesize\texttt{matrixGame}}): one player picks $j$ and pays $a_{ij}$, the other picks $i$ and receives it.
+  \item \textbf{Value} ({\footnotesize\texttt{value}}): $v(A) = \sup_x \inf_y \sum_{i,j} a_{ij} x_i y_j$ over mixed strategies $x$ of the row player and $y$ of the column player.
+  \item \textbf{Solution} ({\footnotesize\texttt{IsSolution}}): mixed strategies $(x, y)$ with $\min_j \sum_i a_{ij} x_i = \max_i \sum_j a_{ij} y_j$.
+  \item \textbf{Gap} ({\footnotesize\texttt{gap}}): $g(t) = \max V(t) - \min U(t)$.
+  \item \textbf{Eligible row or column} ({\footnotesize\texttt{RowEligible}}, {\footnotesize\texttt{ColEligible}}): row $i$ is eligible in $[t, t']$ if $v_i(t_1) = \max V(t_1)$ for some $t_1$ in this closed interval. Column $j$ is eligible if $u_j(t_2) = \min U(t_2)$ for some $t_2$ in it.
+\end{itemize}
+\subsection*{2. Statements}
+
+The statements about vector systems hold for both update rules. The one about fictitious play concerns simultaneous choices.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Existence and value of solutions} ({\footnotesize\texttt{exists\_\allowbreak isSolution}}, {\footnotesize\texttt{IsSolution.\allowbreak min\_\allowbreak eq\_\allowbreak value}}, {\footnotesize\texttt{IsSolution.\allowbreak max\_\allowbreak eq\_\allowbreak value}}): if there is at least one row and one column, a solution exists. At every solution, both sides of the defining equation equal $v(A)$.
+  \item \textbf{Lemma 1} ({\footnotesize\texttt{lemma1}}): for a vector system, $\liminf_{t \to \infty} g(t)/t \ge 0$.
+  \item \textbf{Lemma 2} ({\footnotesize\texttt{lemma2\_\allowbreak U}}, {\footnotesize\texttt{lemma2\_\allowbreak V}}): let $|a_{ij}| \le a$. If all columns are eligible in $[s, s+t]$, then $\max U(s+t) - \min U(s+t) \le 2at$. If all rows are eligible there, the same bound holds for $V$.
+  \item \textbf{Lemma 3} ({\footnotesize\texttt{lemma3}}): if $|a_{ij}| \le a$, $\min U(0) = \max V(0)$ and all rows and columns are eligible in $[s, s+t]$, then $g(s+t) \le 4at$.
+  \item \textbf{Inequality (3)} ({\footnotesize\texttt{inequality\_\allowbreak three\_\allowbreak row}}, {\footnotesize\texttt{inequality\_\allowbreak three\_\allowbreak col}}): let $T > 0$. Suppose every path of the matrix without row (or column) $k$ that starts with gap zero has gap less than $\delta$ after $T$ steps. If $k$ is not eligible in $[s, s+T]$, then $g(s+T) < g(s) + \delta$.
+  \item \textbf{Lemma 4} ({\footnotesize\texttt{lemma4}}): for every $A$ and $\varepsilon > 0$ there is a $t_0$ such that every vector system of $A$ satisfies $g(t) < \varepsilon t$ for all $t \ge t_0$. The same $t_0$ serves all systems.
+  \item \textbf{Main theorem} ({\footnotesize\texttt{main\_\allowbreak theorem}}): for every vector system,
+\end{itemize}
+\[
+\lim_{t \to \infty} \frac{\min U(t)}{t} = \lim_{t \to \infty} \frac{\max V(t)}{t} = v(A).
+\]
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Main theorem without the starting condition} ({\footnotesize\texttt{main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step}}): the same limits hold for arbitrary $U(0)$ and $V(0)$.
+  \item \textbf{Bounds from zero vectors} ({\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak bounds}}): if $U(0) = 0$ and $V(0) = 0$, then $\min U(t)/t \le v(A) \le \max V(t')/t'$ for all $t, t' > 0$.
+  \item \textbf{Equal bounds give a solution} ({\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak solution}}): if these two bounds agree for some $t, t' > 0$, there is a solution $(x, y)$ with $U(t) = t \sum_i x_i A_{i\cdot}$ and $V(t') = t' \sum_j y_j A_{\cdot j}$.
+  \item \textbf{Vector systems exist} ({\footnotesize\texttt{exists\_\allowbreak isVectorSystem}}): every pair of starting vectors with $\min U(0) = \max V(0)$ extends to a vector system.
+  \item \textbf{Fictitious play} ({\footnotesize\texttt{hasFictitiousPlayProperty}}): let both players repeatedly best-respond to the empirical frequencies of the other's past choices, after an arbitrary first round. For every $\varepsilon > 0$, the frequencies are an $\varepsilon$-equilibrium of the zero-sum game for all large $t$.
+  \item \textbf{A false variant} ({\footnotesize\texttt{last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false}}): for the matrix with rows $(1)$ and $(0)$, there is a vector system in which $\min V(t)/t$ does not converge to $v(A)$. The quotient is $0$ and the value is $1$.
+\end{itemize}
+\subsection*{3. Non-vacuity and soundness checks}
+
+The example is matching pennies, with value $0$ ({\footnotesize\texttt{value\_\allowbreak pennies}}):
+
+\[
+A = \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}.
+\]
+
+\textbf{Simultaneous rule} ({\footnotesize\texttt{isVectorSystem\_\allowbreak pennies}}). The path has period 8. The auditor checked one full period by hand:
+
+\[
+\begin{array}{c|cc|cc}
+t & U(t) & V(t) & \text{row added} & \text{column added} \\ \hline
+0 & (2,2) & (2,-2) & 1 & 2 \text{ (tie)} \\
+1 & (3,1) & (1,-1) & 1 & 2 \\
+2 & (4,0) & (0,0) & 2 \text{ (tie)} & 2 \\
+3 & (3,1) & (-1,1) & 2 & 2 \\
+4 & (2,2) & (-2,2) & 2 & 1 \text{ (tie)} \\
+5 & (1,3) & (-1,1) & 2 & 1 \\
+6 & (0,4) & (0,0) & 1 \text{ (tie)} & 1 \\
+7 & (1,3) & (1,-1) & 1 & 1
+\end{array}
+\]
+
+\textbf{Alternating rule} ({\footnotesize\texttt{isVectorSystem\_\allowbreak penniesAlt}}). The path has period 2. It alternates between $U = V = (0, 0)$ and $U = (1, -1)$, $V = (-1, 1)$.
+
+The main theorem is applied to both paths ({\footnotesize\texttt{main\_\allowbreak theorem\_\allowbreak pennies}}, {\footnotesize\texttt{main\_\allowbreak theorem\_\allowbreak pennies\_\allowbreak alternating}}).
+
+The auditor found no contradictory hypotheses and no definition that makes the theorem trivial. It noted these limits:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The two paths are bounded, so their averages tend to $0$ even without the theorem. They show that the hypotheses can hold together, not that the theorem is strong. The $2 \times 1$ game above has a nonzero value and also satisfies the hypotheses.
+  \item {\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak solution}} has no finiteness hypothesis. With infinitely many rows or columns, Lean's convention for unbounded suprema can make it meaningless. For matrices, all maxima and minima are attained.
+  \item The value is defined as a maximin. That it equals the minimax comes from the solution lemmas.
+  \item The fictitious play statement says that frequencies are eventually approximate equilibria. It does not say that they converge to a point.
+  \item No rate of convergence is stated.
+\end{itemize}
+Every theorem depends only on Lean's standard axioms ({\footnotesize\texttt{propext}}, {\footnotesize\texttt{Classical.\allowbreak choice}}, {\footnotesize\texttt{Quot.\allowbreak sound}}).
+
+\subsection*{4. Comparison with the paper}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Definitions 1 and 2, the alternate rule, Lemmas 1--4 and the Theorem match the paper. Lemmas 2 and 3 allow any bound $a$ on the entries, not only the largest absolute value.
+  \item The last display on p. 301 prints $\min V(t)$ where the Theorem has $\min U(t)$. The false variant above shows that the difference matters.
+  \item The version without the starting condition and the fictitious play statement are not in the paper.
+\end{itemize}
+
+
+\clearpage
+\section*{Appendix: Lean Declaration Index and Reproducibility}\label{sec:appendix}
+{\small\textbf{GameTheoryLib foundations reused:} \href{https://gametheorylib.org/docs/GameTheoryLib/Repeated/Learning/FictitiousPlay.html\#GameTheoryLib.StrategicGame.HasFictitiousPlayProperty}{\texttt{Has\allowbreak Fictitious\allowbreak Play\allowbreak Property}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/Minimax.html\#GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint}{\texttt{exists\_\allowbreak mixed\_\allowbreak saddle\allowbreak Point}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/MixedStrategy.html\#GameTheoryLib.ZeroSumGame.mixedExtension}{\texttt{mixed\allowbreak Extension}}.}\par\medskip
+{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility. Verify locally with \texttt{lake build} and \texttt{lake env lean Check.lean}.}
+
+\medskip
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
+\midrule
+Solution & \texttt{Rob51.\allowbreak Is\allowbreak Solution} & \texttt{Rob51.\allowbreak lean:96} \\
+Definition 1 & \texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System} & \texttt{Rob51.\allowbreak lean:75} \\
+Definition 2 & \texttt{Rob51.\allowbreak Row\allowbreak Eligible} & \texttt{Rob51.\allowbreak lean:107} \\
+Zero start & \texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds} & \texttt{Rob51.\allowbreak lean:886} \\
+Lemma 1 & \texttt{Rob51.\allowbreak lemma1} & \texttt{Rob51.\allowbreak lean:515} \\
+Lemma 2 & \texttt{Rob51.\allowbreak lemma2\_\allowbreak U} & \texttt{Rob51.\allowbreak lean:546} \\
+Lemma 3 & \texttt{Rob51.\allowbreak lemma3} & \texttt{Rob51.\allowbreak lean:641} \\
+Inequality (3) & \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row} & \texttt{Rob51.\allowbreak lean:668} \\
+Lemma 4 & \texttt{Rob51.\allowbreak lemma4} & \texttt{Rob51.\allowbreak lean:793} \\
+Theorem & \texttt{Rob51.\allowbreak main\_\allowbreak theorem} & \texttt{Rob51.\allowbreak lean:878} \\
+Last display & \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false} & \texttt{Rob51.\allowbreak lean:1119} \\
+Any start & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step} & \texttt{Rob51.\allowbreak lean:841} \\
+Fictitious play & \texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property} & \texttt{Rob51.\allowbreak lean:1046} \\
+Example & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies} & \texttt{Rob51.\allowbreak lean:1075} \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+
+\end{document}

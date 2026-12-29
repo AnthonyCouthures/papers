@@ -1,0 +1,381 @@
+{
+  "key": "Rob51",
+  "title": "An Iterative Method of Solving a Game",
+  "formalizer": "AI-generated formalization (Claude Opus 5.6), not yet reviewed by a human",
+  "lean": "4.36.0",
+  "gtlRev": "ccfc6adecdd517a9ce74f7296123c7f1a5ad5423",
+  "checkFile": "Check.lean",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "An Iterative Method of Solving a Game",
+    "authors": [
+      "Julia Robinson"
+    ],
+    "journal": "Annals of Mathematics",
+    "volume": 54,
+    "number": 2,
+    "pages": "296–301",
+    "year": 1951,
+    "doi": "10.2307/1969530"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.ZeroSumGame.mixedExtension",
+      "label": "Mixed Zero-Sum Game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.ZeroSum.MixedStrategy",
+      "blueprintLabel": "def:mixed-extension",
+      "summary": "The zero-sum game in which both players choose probability distributions and pay the expected cost."
+    },
+    {
+      "id": "GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint",
+      "label": "Minimax Theorem",
+      "kind": "theorem",
+      "module": "GameTheoryLib.NormalForm.ZeroSum.Minimax",
+      "blueprintLabel": "thm:von-neumann",
+      "summary": "Every finite zero-sum game has a saddle point in mixed strategies."
+    },
+    {
+      "id": "GameTheoryLib.StrategicGame.HasFictitiousPlayProperty",
+      "label": "Fictitious Play Property",
+      "kind": "definition",
+      "module": "GameTheoryLib.Repeated.Learning.FictitiousPlay",
+      "blueprintLabel": "thm:fictitious-play",
+      "summary": "For every fictitious play and every $\\varepsilon>0$, the empirical beliefs are eventually an $\\varepsilon$-equilibrium."
+    }
+  ],
+  "results": [
+    {
+      "id": "def_solution",
+      "label": "Solution",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rob51.IsSolution",
+      "file": "Rob51.lean",
+      "line": 96,
+      "summary": "A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$.",
+      "statement": "Mixed strategies $(x,y)$ solve the game when $\\min_j \\sum_i a_{ij}x_i = \\max_i \\sum_j a_{ij}y_j$. A solution exists for every finite matrix, and the common number does not depend on the solution. It is the value $v$.",
+      "dependsOn": [],
+      "usesLibrary": [
+        "GameTheoryLib.ZeroSumGame.mixedExtension",
+        "GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint"
+      ]
+    },
+    {
+      "id": "def1",
+      "label": "Definition 1",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rob51.IsVectorSystem",
+      "file": "Rob51.lean",
+      "line": 75,
+      "summary": "Vector systems $(U,V)$, under the simultaneous rule or the alternating rule.",
+      "statement": "$\\min U(0)=\\max V(0)$, and for every $t$ there are $i,j$ with $v_i(t)=\\max V(t)$, $U(t+1)=U(t)+A_{i\\cdot}$ and $V(t+1)=V(t)+A_{\\cdot j}$. The column $j$ attains $\\min U(t)$ under the simultaneous rule and $\\min U(t+1)$ under the alternating rule. Ties are broken arbitrarily.",
+      "dependsOn": [],
+      "usesLibrary": []
+    },
+    {
+      "id": "def2",
+      "label": "Definition 2",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rob51.RowEligible",
+      "file": "Rob51.lean",
+      "line": 107,
+      "summary": "A row is eligible in an interval if it attains $\\max V$ at some time in it. Columns are treated the same way with $\\min U$ (`ColEligible`).",
+      "statement": "Row $i$ is eligible in $(t,t')$ if $v_i(t_1)=\\max V(t_1)$ for some $t\\le t_1\\le t'$. Column $j$ is eligible if $u_j(t_2)=\\min U(t_2)$ for some $t\\le t_2\\le t'$.",
+      "dependsOn": [],
+      "usesLibrary": []
+    },
+    {
+      "id": "zero_start",
+      "label": "Zero start",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.zero_start_bounds",
+      "file": "Rob51.lean",
+      "line": 886,
+      "summary": "With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (`zero_start_solution`).",
+      "statement": "If $U(0)=0$ and $V(0)=0$, then $\\min U(t)/t \\le v \\le \\max V(t')/t'$ for all $t,t'>0$. If the two bounds agree for some $t,t'$, there is a solution $(x,y)$ with $U(t)=t\\sum_i x_iA_{i\\cdot}$ and $V(t')=t'\\sum_j y_jA_{\\cdot j}$.",
+      "dependsOn": [
+        "def1",
+        "def_solution"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "lemma1",
+      "label": "Lemma 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.lemma1",
+      "file": "Rob51.lean",
+      "line": 515,
+      "summary": "The average gap has a nonnegative lower limit.",
+      "statement": "For every vector system, $\\liminf_{t\\to\\infty}\\frac{\\max V(t)-\\min U(t)}{t}\\ge 0$.",
+      "dependsOn": [
+        "def1",
+        "def_solution"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "lemma2",
+      "label": "Lemma 2",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.lemma2_U",
+      "file": "Rob51.lean",
+      "line": 546,
+      "summary": "If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is `lemma2_V`.",
+      "statement": "Let $|a_{ij}|\\le a$. If all columns are eligible in $(s,s+t)$, then $\\max U(s+t)-\\min U(s+t)\\le 2at$. If all rows are eligible, then $\\max V(s+t)-\\min V(s+t)\\le 2at$.",
+      "dependsOn": [
+        "def1",
+        "def2"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "lemma3",
+      "label": "Lemma 3",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.lemma3",
+      "file": "Rob51.lean",
+      "line": 641,
+      "summary": "If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$.",
+      "statement": "Let $|a_{ij}|\\le a$. If all rows and columns are eligible in $(s,s+t)$, then $\\max V(s+t)-\\min U(s+t)\\le 4at$.",
+      "dependsOn": [
+        "lemma2"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "ineq3",
+      "label": "Inequality (3)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.inequality_three_row",
+      "file": "Rob51.lean",
+      "line": 668,
+      "summary": "If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is `inequality_three_col`.",
+      "statement": "Suppose that after $t^*$ steps every vector system of the smaller matrix has gap less than $\\frac12\\varepsilon t^*$. If the deleted row or column is not eligible in $(s,s+t^*)$, then $\\max V(s+t^*)-\\min U(s+t^*)<\\max V(s)-\\min U(s)+\\frac12\\varepsilon t^*$.",
+      "dependsOn": [
+        "def1",
+        "def2"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "lemma4",
+      "label": "Lemma 4",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.lemma4",
+      "file": "Rob51.lean",
+      "line": 793,
+      "summary": "The gap is eventually below $\\varepsilon t$, with one threshold for all vector systems of $A$.",
+      "statement": "For every matrix $A$ and $\\varepsilon>0$ there is $t_0$ such that every vector system satisfies $\\max V(t)-\\min U(t)<\\varepsilon t$ for all $t\\ge t_0$.",
+      "dependsOn": [
+        "lemma3",
+        "ineq3"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "main",
+      "label": "Theorem",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.main_theorem",
+      "file": "Rob51.lean",
+      "line": 878,
+      "summary": "Both averages converge to the value of the game, for both rules and any tie-breaking.",
+      "statement": "If $(U,V)$ is a vector system for $A$, then $\\lim_{t\\to\\infty}\\frac{\\min U(t)}{t}=\\lim_{t\\to\\infty}\\frac{\\max V(t)}{t}=v$.",
+      "dependsOn": [
+        "lemma1",
+        "lemma4"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "last_display",
+      "label": "Last display",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Rob51.last_display_min_V_false",
+      "file": "Rob51.lean",
+      "line": 1119,
+      "summary": "The last display prints $\\min V(t)/t$ instead of $\\min U(t)/t$. As printed it is false; the Theorem is not affected.",
+      "statement": "For the matrix with rows $(1)$ and $(0)$, the vectors $U(t)=(t)$ and $V(t)=(t,0)$ form a vector system. Here $\\min V(t)/t=0$ for all $t$, while $v=1$.",
+      "dependsOn": [
+        "main"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "general_start",
+      "label": "Any start",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.main_theorem_of_step",
+      "file": "Rob51.lean",
+      "line": 841,
+      "summary": "Not in the paper: the condition $\\min U(0)=\\max V(0)$ can be dropped.",
+      "statement": "If $U$ and $V$ follow either rule from arbitrary vectors $U(0)$ and $V(0)$, then $\\min U(t)/t\\to v$ and $\\max V(t)/t\\to v$.",
+      "dependsOn": [
+        "lemma4"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "fpp",
+      "label": "Fictitious play",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.hasFictitiousPlayProperty",
+      "file": "Rob51.lean",
+      "line": 1046,
+      "summary": "Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib.",
+      "statement": "In a finite zero-sum game, let each player best-respond in every round to the empirical frequencies of the other player's past choices. For every $\\varepsilon>0$, these frequencies form an $\\varepsilon$-equilibrium from some round on.",
+      "dependsOn": [
+        "general_start"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame.HasFictitiousPlayProperty"
+      ]
+    },
+    {
+      "id": "example",
+      "label": "Example",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rob51.main_theorem_pennies",
+      "file": "Rob51.lean",
+      "line": 1075,
+      "summary": "The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$.",
+      "statement": "For $A=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$, $U(0)=(2,2)$ and $V(0)=(2,-2)$ there is an explicit vector system of period 8, and both averages tend to $v=0$.",
+      "dependsOn": [
+        "main"
+      ],
+      "usesLibrary": []
+    }
+  ],
+  "errata": [
+    {
+      "id": "last-display",
+      "kind": "counterexample",
+      "title": "The last display prints min V(t) instead of min U(t)",
+      "paperRef": "Last display, p. 301",
+      "resultId": "last_display",
+      "leanDecl": "Rob51.last_display_min_V_false",
+      "file": "Rob51.lean",
+      "line": 1119,
+      "printed": "The proof ends with $\\lim \\min V(t)/t=\\lim \\max V(t)/t=v$.",
+      "issue": "The failing claim is $\\lim_{t\\to\\infty}\\min V(t)/t=v$. The Theorem on p. 297 has $\\min U(t)$, which is what the proof shows. This is a misprint.",
+      "counterexample": "Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\\min V(t)/t=0$ for all $t$, but $v=1$.",
+      "latexFix": "Replace $\\min V(t)$ by $\\min U(t)$ in the last display.",
+      "leanSnippet": "theorem last_display_min_V_false (r : Rule) :\n    IsVectorSystem r dominated dominatedU dominatedV ∧\n      ¬ Tendsto (fun t : ℕ => (⨅ i, dominatedV t i) / t) atTop (𝓝 (value dominated))"
+    },
+    {
+      "id": "starting-condition",
+      "kind": "strengthening",
+      "title": "The starting condition is not needed for the Theorem",
+      "paperRef": "Definition 1, p. 296; Theorem, p. 297",
+      "resultId": "general_start",
+      "leanDecl": "Rob51.main_theorem_of_step",
+      "file": "Rob51.lean",
+      "line": 841,
+      "printed": "Vector systems are required to start with $\\min U(0)=\\max V(0)$.",
+      "issue": "The limits hold from any starting vectors. Adding a constant to all entries of $U$ changes no choice, and the constant vanishes after division by $t$. Lemmas 3 and 4 do use the condition.",
+      "counterexample": "Proved for arbitrary $U(0)$ and $V(0)$, under both rules.",
+      "latexFix": "Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.",
+      "leanSnippet": "theorem main_theorem_of_step (h : ∀ t, IsStep r A U V t) :\n    Tendsto (fun t : ℕ => (⨅ j, U t j) / t) atTop (𝓝 (value A)) ∧\n      Tendsto (fun t : ℕ => (⨆ i, V t i) / t) atTop (𝓝 (value A))"
+    },
+    {
+      "id": "threshold",
+      "kind": "omitted_case",
+      "title": "Small times in the explicit threshold of Lemma 4",
+      "paperRef": "Proof of Lemma 4, pp. 300–301",
+      "resultId": "lemma4",
+      "leanDecl": "Rob51.lemma4",
+      "file": "Rob51.lean",
+      "line": 793,
+      "printed": "The proof announces the strict bound $\\max V(t)-\\min U(t)<\\varepsilon t$ for all $t\\ge 8at^*/\\varepsilon$, but then considers only $t>t^*$.",
+      "issue": "The times $0<t\\le t^*$ follow from the growth bound $2at$. At $t=0$ the announced bound fails for the zero matrix, where $a=0$ and it reads $0<0$. This was checked by hand, not in Lean. Lemma 4 as stated is not affected.",
+      "counterexample": "The Lean proof uses a threshold that is strictly larger than $8at^*/\\varepsilon$ and at least $1$. By hand, not in Lean: at $t=0$ the announced bound fails for the zero matrix, where it reads $0<0$.",
+      "latexFix": "Write “for $t>0$ with $t\\ge 8at^*/\\varepsilon$” and mention the case $t\\le t^*$.",
+      "leanSnippet": "theorem lemma4 [Finite I] [Finite J] (r : Rule) (A : Matrix I J ℝ) {ε : ℝ} (hε : 0 < ε) :\n    ∃ t₀ : ℕ, ∀ U V, IsVectorSystem r A U V → ∀ t ≥ t₀, gap U V t < ε * t"
+    },
+    {
+      "id": "column-and-rule",
+      "kind": "omitted_case",
+      "title": "Deleting a column, and the alternating rule",
+      "paperRef": "Proof of Lemma 4, pp. 299–300; remark on p. 297",
+      "resultId": "ineq3",
+      "leanDecl": "Rob51.inequality_three_col",
+      "file": "Rob51.lean",
+      "line": 693,
+      "printed": "The proof deletes a row “for example”, extends the restricted path beyond $t^*$, and says that either definition of a vector system may be used.",
+      "issue": "Both deletions are proved, and every lemma holds for both rules. The induction uses paths that follow the rule up to a finite time, so the restricted path need not be extended.",
+      "counterexample": "Both deletions are proved, and every lemma holds for both rules. Paths that follow the rule up to a finite time replace the extension.",
+      "latexFix": "No change needed.",
+      "leanSnippet": "theorem lemma4_finite_horizon (r : Rule) (n : ℕ) : ∀ {I : Type u} {J : Type v} [Finite I] [Finite J]\n    (_ : Nat.card I + Nat.card J = n) (A : Matrix I J ℝ) {ε : ℝ} (_ : 0 < ε),\n    ∃ t₀ : ℕ, ∀ (U : ℕ → J → ℝ) (V : ℕ → I → ℝ) (T : ℕ), t₀ ≤ T →\n      ⨅ j, U 0 j = ⨆ i, V 0 i → (∀ t < T, IsStep r A U V t) → gap U V T < ε * T"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "Rows and columns",
+      "paper": "An $m\\times n$ matrix.",
+      "lean": "Any finite index sets. Nonemptiness is not assumed separately, because every step picks a row and a column.",
+      "boundary": "No restriction compared with the paper."
+    },
+    {
+      "scope": "Payoff sign",
+      "paper": "The second player pays $a_{ij}$ to the first.",
+      "lean": "The library writes zero-sum games as a cost for the minimizer, so the column player is the minimizer and the row player the maximizer (`matrixGame`).",
+      "boundary": "Only the order of the two players changes."
+    },
+    {
+      "scope": "Value of the game",
+      "paper": "$v$ is defined from a solution given by the minimax theorem.",
+      "lean": "`value` is the maximin over mixed strategies. Two lemmas show that every solution attains it, and the library proves that a solution exists.",
+      "boundary": "Same number as in the paper."
+    },
+    {
+      "scope": "Two rules",
+      "paper": "Definition 1 and an alternate notion; the proofs are said to cover both.",
+      "lean": "The rule is a parameter of every lemma (`Rule`). The alternating rule updates $U$ before $V$, as in the paper.",
+      "boundary": "Updating $V$ before $U$ is not stated separately."
+    },
+    {
+      "scope": "Bound on the entries",
+      "paper": "$a=\\max_{i,j}|a_{ij}|$.",
+      "lean": "Any $a$ with $|a_{ij}|\\le a$ for all $i,j$.",
+      "boundary": "More general than the paper."
+    },
+    {
+      "scope": "Division by zero",
+      "paper": "Quotients by $t$ are used for $t>0$.",
+      "lean": "Lean sets $c/0=0$. Limits do not depend on the value at $t=0$, and the bounds from zero vectors assume $t>0$.",
+      "boundary": "No effect on the results."
+    }
+  ],
+  "blindAuditProtocol": "A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper.",
+  "provenance": {
+    "auditDate": "2026-12-29",
+    "paperVersion": "Published PDF (Annals of Mathematics 54(2), 296–301, 1951; JSTOR scan)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (separate session, told not to open the paper)",
+    "humanReviewedBy": "Nobody yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "Rob51.main_theorem_pennies",
+      "file": "Rob51.lean",
+      "line": 1075,
+      "note": "Applies the Theorem to an explicit vector system of period 8 in matching pennies."
+    },
+    "errataStatus": "Findings not yet reviewed by a human",
+    "license": "Apache-2.0"
+  }
+}

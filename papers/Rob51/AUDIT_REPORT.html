@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Formalization Audit Report · An Iterative Method of Solving a Game</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --paper: #fcf9fb; --paper-alt: #f5f0f5;
+      --ink: #000000; --muted: #404046; --line: #e4dae2; --line-strong: #cbbbc8;
+      --plum: #4d227a; --plum-fill: #4d227a; --heading: #8f185d; --accent: #9c1963; --wash-plum: #f0eaf7;
+      --mark: #4a237a; --mark-dot: #b01e6e;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #6b6375;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
+        --plum: #c3a6f0; --plum-fill: #6b3aa3; --heading: #f08cc0; --accent: #f285bd; --wash-plum: #2e2340;
+        --mark: #c3a6f0; --mark-dot: #f285bd;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+        --edge: #a79cb5;
+      }
+      :root[data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      :root[data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      :root[data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      :root[data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      :root[data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      :root[data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      :root[data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      :root[data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { text-decoration: underline }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .12em .35em; border-radius: 4px }
+    .wrap { width: min(1080px, 91vw); margin: 0 auto }
+
+    /* Native GameTheoryLib topbar */
+    header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
+    .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 1.04rem/1 var(--sans); letter-spacing: -.025em; color: var(--ink); white-space: nowrap }
+    .brand:hover { color: var(--accent); text-decoration: none }
+    .brand .mark { color: var(--mark); flex-shrink: 0 }
+    .brand .mark-dot { fill: var(--mark-dot) }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
+    .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
+    .top-nav a:hover { color: var(--accent); text-decoration: none }
+    .top-nav a[aria-current="page"] { color: var(--heading); font-weight: 600 }
+    .top-nav a[aria-current="page"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mark-dot) }
+    .top-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .top-nav a.nav-back:hover { color: var(--accent) }
+    .top-tools { display: flex; align-items: center; gap: 10px }
+    .top-btn { border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 5px 11px; font: 600 .82rem var(--sans); cursor: pointer }
+    .top-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #theme { display: inline-flex; align-items: center; padding: 5px; border: 0; background: none; color: var(--ink); cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Subpage banner matching GameTheoryLib .page-header.subpage-header */
+    .hero { background: linear-gradient(125deg, #321963 0%, #6e1b6e 52%, #b01e6e 100%); color: #fff; padding: 26px 0 28px }
+    .eyebrow { font: 700 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; opacity: .88; margin-bottom: 8px; display: block }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.24 }
+    .hero-meta { margin: 0; opacity: .92; font-size: .95rem }
+    .hero code { background: rgba(255, 255, 255, .2); color: #fff }
+    .cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-size: .85rem }
+    .cert-ok { background: #146c43; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-warn { background: #be123c; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px }
+
+    main { padding: 26px 0 64px; display: grid; gap: 34px }
+    section h2 { margin: 0 0 12px; font-size: clamp(1.24rem, 1.8vw, 1.42rem); color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 6px }
+
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+    .score-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; background: var(--surface) }
+    .score-card strong { display: block; font-size: 1.9rem; line-height: 1.15 }
+    .score-card span { font-size: .84rem; color: var(--muted); font-weight: 600 }
+    .sc-proved strong { color: var(--good) }
+    .sc-fixed strong { color: var(--fixed) }
+    .sc-counter strong { color: var(--counter) }
+    .sc-scope strong { color: var(--scope) }
+    .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
+    .cov-seg { height: 100% }
+
+    /* Classical Blueprint Graph Panel */
+    .bp-shell { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); overflow: hidden }
+    .bp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: .84rem }
+    .bp-toolbar input, .bp-toolbar select, .bp-toolbar button { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--surface); color: var(--ink); font: 600 .82rem var(--sans) }
+    .bp-toolbar input[type="search"] { min-width: 220px }
+    .bp-toolbar button { cursor: pointer }
+    .bp-toolbar button:hover { border-color: var(--accent); color: var(--accent) }
+    .bp-open-full { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--wash-plum); color: var(--plum); font: 600 .82rem var(--sans); text-decoration: none }
+    .bp-open-full:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .bp-stage { position: relative; min-height: 360px; max-height: 640px; overflow: hidden; background: var(--bg); cursor: grab; user-select: none }
+    .bp-stage.panning { cursor: grabbing }
+    .bp-canvas { transform-origin: 0 0; display: inline-block; padding: 12px }
+    .bp-svg { display: block }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; color: var(--edge); transition: opacity .15s, stroke .15s }
+    .bp-node { cursor: pointer; transition: opacity .15s }
+    .bp-node:hover .bp-shape, .bp-node:focus-visible .bp-shape { stroke-width: 3px }
+    .bp-node.is-dimmed, .bp-edge.is-dimmed { opacity: .16 }
+    .bp-node.is-selected .bp-shape { stroke-width: 3.4px; filter: drop-shadow(0 2px 6px rgba(77, 34, 122, .35)) }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.2; marker-end: url(#bp-arrow-accent) }
+    .bp-label { font: 600 11.5px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+
+    .bp-legend { position: absolute; top: 10px; left: 10px; z-index: 10; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 11px; font-size: .78rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); max-width: 280px }
+    .bp-legend summary { cursor: pointer; font-weight: 700; color: var(--plum); list-style: none }
+    .bp-legend-rows { display: grid; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line) }
+    .bp-legend-row { display: flex; align-items: center; gap: 8px }
+
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
+    .errata-list { display: grid; gap: 16px }
+    .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
+    .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
+    .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
+    .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
+    .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
+    .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
+    .erratum-col h4 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+    .erratum-col p { margin: 0 0 6px }
+    .erratum-col p:last-child { margin-bottom: 0 }
+    .fix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+    .fix-head h4 { margin: 0 }
+    .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
+    .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
+
+    /* Pills & Table */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
+    .prov-card { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); margin-bottom: 14px }
+    .prov-card h3 { margin: 0 0 10px; font-size: .92rem; color: var(--plum) }
+    .prov-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .88rem }
+    .prov-grid dt { font: 700 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px }
+    .prov-grid dd { margin: 0; overflow-wrap: anywhere }
+
+    .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
+    .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
+    .map-table thead th { background: var(--paper-alt); font-size: .8rem }
+    .row-node-btn { background: none; border: 0; padding: 0; font: 700 .91rem var(--sans); color: var(--plum); cursor: pointer; text-align: left }
+    .row-node-btn:hover { color: var(--accent); text-decoration: underline }
+
+    /* Blueprint Statement Modal */
+    dialog.bp-modal { width: min(680px, 94vw); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 22px 60px rgba(0,0,0,.28) }
+    dialog.bp-modal::backdrop { background: rgba(20, 12, 32, .5); backdrop-filter: blur(2px) }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--paper); border-bottom: 1px solid var(--line) }
+    .modal-head h3 { margin: 0; font-size: 1.12rem }
+    .modal-close { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-weight: 700 }
+    .modal-body { padding: 16px 20px 20px; display: grid; gap: 12px; font-size: .94rem }
+    .modal-stmt { padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0 }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px }
+    .modal-chip { border: 1px solid var(--line-strong); background: var(--paper-alt); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; cursor: pointer }
+    .modal-chip:hover { border-color: var(--accent); color: var(--accent) }
+    .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line) }
+
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
+    .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
+    .math-block { overflow-x: auto; margin: 10px 0 }
+
+    @media (max-width: 860px) {
+      .score-grid { grid-template-columns: repeat(2, 1fr) }
+      .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: 1fr }
+    }
+    @media print {
+      header.topbar, .bp-toolbar, .copy-btn, dialog.bp-modal { display: none !important }
+      .bp-stage { max-height: none; overflow: visible }
+      .bp-canvas { transform: none !important }
+      body { font-size: 11pt }
+      .erratum-card, .bp-shell { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="https://gametheorylib.org/"><svg class="mark" aria-hidden="true" width="24" height="24" viewBox="0 0 42 42"><path d="M5 30 18 5l19 11-13 21L5 30l32-14M18 5l6 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/><circle cx="18" cy="5" r="4.3" fill="currentColor"/><circle cx="37" cy="16" r="4.3" fill="currentColor"/><circle cx="24" cy="37" r="4.3" fill="currentColor"/><circle cx="5" cy="30" r="4.3" fill="currentColor"/><circle cx="21.4" cy="22.8" r="4.3" class="mark-dot"/></svg><span>GameTheoryLib</span></a>
+      <nav class="top-nav" aria-label="Paper navigation">
+        <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+        <a href="#" aria-current="page">Audit Report</a>
+        <a href="dep_graph.html">Dependency graph</a>
+        <a href="https://doi.org/10.2307/1969530" target="_blank" rel="noopener">Paper DOI ↗</a>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="btn-print">Print / PDF</button>
+        <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+  <svg class="theme-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="theme-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">GameTheoryLib · Formalization Audit Report</span>
+      <h1>An Iterative Method of Solving a Game</h1>
+      <p class="hero-meta">Julia Robinson — <em>Annals of Mathematics, 54(2), 296–301, (1951)</em></p>
+      <div class="cert-bar">
+        <span class="cert-ok">✓ 0 sorry · Standard axioms only</span>
+        <span>Lean v4.36.0</span>
+        <span>GameTheoryLib <code>ccfc6ade</code></span>
+        <span>Audited 2026-12-29</span>
+        <span>✓ Non-vacuity witness</span>
+        <span>License <code>Apache-2.0</code></span>
+        <span>Formalized by <strong>AI-generated formalization (Claude Opus 5.6), not yet reviewed by a human</strong></span>
+        <a href="https://doi.org/10.2307/1969530" target="_blank" rel="noopener">DOI ↗</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="scorecard">
+      <h2>Verification Scorecard</h2>
+      <div class="score-grid">
+        <div class="score-card sc-proved"><strong>13</strong><span>Proved as stated</span></div>
+        <div class="score-card sc-fixed"><strong>0</strong><span>Proved (fixed / qualified)</span></div>
+        <div class="score-card sc-counter"><strong>1</strong><span>Refuted (counterexample)</span></div>
+        <div class="score-card sc-scope"><strong>0</strong><span>Out of scope</span></div>
+      </div>
+      <div class="cov-bar" aria-label="Coverage breakdown">
+        <div class="cov-seg" style="width:92.9%;background:#1a7f37" title="Proved: 13"></div>
+        <div class="cov-seg" style="width:0.0%;background:#d97706" title="Fixed: 0"></div>
+        <div class="cov-seg" style="width:7.1%;background:#be123c" title="Counterexamples: 1"></div>
+        <div class="cov-seg" style="width:0.0%;background:#94a3b8" title="Out of scope: 0"></div>
+      </div>
+    </section>
+
+    <section id="blueprint-graph">
+      <h2>Dependency Graph (Classical Lean Blueprint)</h2>
+      <div class="bp-shell">
+        <div class="bp-toolbar">
+          <input type="search" id="bp-search" placeholder="Find theorem or definition…">
+          <select id="bp-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="proved">Proved as stated</option>
+            <option value="fixed">Proved (fixed)</option>
+            <option value="counterexample">Counterexample</option>
+            <option value="out_of_scope">Out of scope</option>
+            <option value="library">GameTheoryLib</option>
+          </select>
+          <button type="button" id="bp-zoom-in" title="Zoom in">+</button>
+          <button type="button" id="bp-zoom-out" title="Zoom out">−</button>
+          <button type="button" id="bp-fit">Fit</button>
+          <button type="button" id="bp-reset">Reset focus</button>
+          <a class="bp-open-full" href="dep_graph.html">Full-screen graph ↗</a>
+          <span style="margin-left:auto;color:var(--muted)">Click any box or ellipse to inspect its statement</span>
+        </div>
+        <div class="bp-stage" id="bp-stage">
+          <details class="bp-legend">
+            <summary>Blueprint Legend ▾</summary>
+            <div class="bp-legend-rows">
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Definition / assumption</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Theorem / lemma / remark</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.5"/></svg> Proved as stated</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/></svg> Proved (fixed / qualified)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/></svg> Refuted (counterexample)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/></svg> Out of scope / conjecture</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.5"/></svg> GameTheoryLib foundation</div>
+            </div>
+          </details>
+          <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 814" width="668" height="814" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="54.0" y="6.0" width="560.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="64.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="def_solution" data-to="general_start" d="M 162.0 179.0 C 125.0 251.0, 288.0 464.7, 325.0 536.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def_solution" data-to="lemma1" d="M 180.0 179.0 C 180.0 201.0, 414.0 208.7, 414.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def_solution" data-to="zero_start" d="M 198.0 179.0 C 198.0 201.0, 568.0 208.7, 568.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def1" data-to="ineq3" d="M 325.2 179.0 C 325.2 201.0, 248.0 208.7, 248.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def1" data-to="lemma1" d="M 342.8 179.0 C 342.8 201.0, 432.0 208.7, 432.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def1" data-to="lemma2" d="M 307.5 179.0 C 307.5 201.0, 82.0 208.7, 82.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def1" data-to="zero_start" d="M 360.5 179.0 C 360.5 201.0, 586.0 208.7, 586.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def2" data-to="ineq3" d="M 497.0 179.0 C 497.0 201.0, 266.0 208.7, 266.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="def2" data-to="lemma2" d="M 479.0 179.0 C 479.0 201.0, 100.0 208.7, 100.0 230.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="general_start" data-to="fpp" d="M 343.0 587.0 C 343.0 609.0, 420.0 616.6, 420.0 638.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="general_start" data-to="main" d="M 325.0 587.0 C 325.0 609.0, 232.0 616.7, 232.0 638.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="ineq3" data-to="lemma4" d="M 257.0 281.0 C 219.2 345.6, 287.2 370.2, 325.0 434.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma1" data-to="main" d="M 423.0 281.0 C 533.5 353.0, 360.5 566.7, 250.0 638.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma2" data-to="lemma3" d="M 91.0 281.0 C 91.0 303.0, 334.0 310.5, 334.0 332.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma3" data-to="lemma4" d="M 334.0 383.0 C 334.0 405.0, 343.0 412.7, 343.0 434.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma4" data-to="general_start" d="M 334.0 485.0 C 334.0 507.0, 343.0 514.7, 343.0 536.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty" data-to="fpp" d="M 140.0 77.0 C 38.2 149.0, 300.2 566.6, 402.0 638.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint" data-to="def_solution" d="M 319.0 74.0 C 319.0 96.9, 171.0 105.6, 171.0 128.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.ZeroSumGame.mixedExtension" data-to="def_solution" d="M 513.0 74.0 C 513.0 96.9, 189.0 105.6, 189.0 128.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="example" d="M 250.0 689.0 C 250.0 711.0, 415.5 718.5, 415.5 740.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="last_display" d="M 232.0 689.0 C 232.0 711.0, 257.0 718.5, 257.0 740.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="def_solution" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Solution (Proved)">
+    <title>Solution — Proved as stated (Rob51.IsSolution)</title>
+    <rect class="bp-shape" x="117.0" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="180.0" y="155.0" fill="#0b3d1a">Solution</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="def1" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Definition 1 (Proved)">
+    <title>Definition 1 — Proved as stated (Rob51.IsVectorSystem)</title>
+    <rect class="bp-shape" x="271.0" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="334.0" y="155.0" fill="#0b3d1a">Definition 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="def2" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Definition 2 (Proved)">
+    <title>Definition 2 — Proved as stated (Rob51.RowEligible)</title>
+    <rect class="bp-shape" x="425.0" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="488.0" y="155.0" fill="#0b3d1a">Definition 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="zero_start" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Zero start (Proved)">
+    <title>Zero start — Proved as stated (Rob51.zero_start_bounds)</title>
+    <ellipse class="bp-shape" cx="577.0" cy="257.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="577.0" y="257.0" fill="#0b3d1a">Zero start</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="lemma1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 1 (Proved)">
+    <title>Lemma 1 — Proved as stated (Rob51.lemma1)</title>
+    <ellipse class="bp-shape" cx="423.0" cy="257.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="423.0" y="257.0" fill="#0b3d1a">Lemma 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="lemma2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 2 (Proved)">
+    <title>Lemma 2 — Proved as stated (Rob51.lemma2_U)</title>
+    <ellipse class="bp-shape" cx="91.0" cy="257.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="91.0" y="257.0" fill="#0b3d1a">Lemma 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="lemma3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 3 (Proved)">
+    <title>Lemma 3 — Proved as stated (Rob51.lemma3)</title>
+    <ellipse class="bp-shape" cx="334.0" cy="359.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="334.0" y="359.0" fill="#0b3d1a">Lemma 3</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ineq3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Inequality (3) (Proved)">
+    <title>Inequality (3) — Proved as stated (Rob51.inequality_three_row)</title>
+    <ellipse class="bp-shape" cx="257.0" cy="257.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="257.0" y="257.0" fill="#0b3d1a">Inequality (3)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="lemma4" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 4 (Proved)">
+    <title>Lemma 4 — Proved as stated (Rob51.lemma4)</title>
+    <ellipse class="bp-shape" cx="334.0" cy="461.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="334.0" y="461.0" fill="#0b3d1a">Lemma 4</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="main" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem (Proved)">
+    <title>Theorem — Proved as stated (Rob51.main_theorem)</title>
+    <ellipse class="bp-shape" cx="241.0" cy="665.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="241.0" y="665.0" fill="#0b3d1a">Theorem</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="last_display" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Last display (Counterexample)">
+    <title>Last display — Refuted (counterexample proved) (Rob51.last_display_min_V_false)</title>
+    <ellipse class="bp-shape" cx="257.0" cy="767.0" rx="67.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="257.0" y="767.0" fill="#6b0b22">Last display</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="general_start" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Any start (Proved)">
+    <title>Any start — Proved as stated (Rob51.main_theorem_of_step)</title>
+    <ellipse class="bp-shape" cx="334.0" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="334.0" y="563.0" fill="#0b3d1a">Any start</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="fpp" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Fictitious play (Proved)">
+    <title>Fictitious play — Proved as stated (Rob51.hasFictitiousPlayProperty)</title>
+    <ellipse class="bp-shape" cx="411.0" cy="665.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="411.0" y="665.0" fill="#0b3d1a">Fictitious play</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="example" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example (Proved)">
+    <title>Example — Proved as stated (Rob51.main_theorem_pennies)</title>
+    <ellipse class="bp-shape" cx="415.5" cy="767.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="415.5" y="767.0" fill="#0b3d1a">Example</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Fictitious Play Property (GameTheoryLib)">
+    <title>Fictitious Play Property — GameTheoryLib foundation (GameTheoryLib.StrategicGame.HasFictitiousPlayProperty)</title>
+    <rect class="bp-shape" x="68.0" y="24.0" width="144.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="140.0" y="43.0" fill="#321963">Fictitious Play</text>
+    <text class="bp-label" x="140.0" y="57.0" fill="#321963">Property</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint" data-status="library" data-kind="theorem" tabindex="0" role="button" aria-label="Minimax Theorem (GameTheoryLib)">
+    <title>Minimax Theorem — GameTheoryLib foundation (GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint)</title>
+    <ellipse class="bp-shape" cx="319.0" cy="50.0" rx="79.0" ry="23.0" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="319.0" y="50.0" fill="#321963">Minimax Theorem</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.ZeroSumGame.mixedExtension" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Mixed Zero-Sum Game (GameTheoryLib)">
+    <title>Mixed Zero-Sum Game — GameTheoryLib foundation (GameTheoryLib.ZeroSumGame.mixedExtension)</title>
+    <rect class="bp-shape" x="426.0" y="27.0" width="174.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="513.0" y="50.0" fill="#321963">Mixed Zero-Sum Game</text>
+  </g>
+</g>
+</svg>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="errata">
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">1 discrepancy / counterexample</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">2 routine cases completed</span></div>
+      <div class="errata-list"><article class="erratum-card tag-counter" id="erratum-last-display">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">Last display, p. 301</span>
+        <h3>The last display prints min V(t) instead of min U(t)</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>The proof ends with $\lim \min V(t)/t=\lim \max V(t)/t=v$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Machine-checked counterexample</h4>
+          <p>Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\min V(t)/t=0$ for all $t$, but $v=1$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rob51.last_display_min_V_false">Rob51.last_display_min_V_false</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Replace $\min V(t)$ by $\min U(t)$ in the last display.">Copy LaTeX</button>
+          </div>
+          <p>Replace $\min V(t)$ by $\min U(t)$ in the last display.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rob51.lean:1119</code></span></div><pre><code>theorem last_display_min_V_false (r : Rule) :
+    IsVectorSystem r dominated dominatedU dominatedV ∧
+      ¬ Tendsto (fun t : ℕ =&gt; (⨅ i, dominatedV t i) / t) atTop (𝓝 (value dominated))</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-starting-condition">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Definition 1, p. 296; Theorem, p. 297</span>
+        <h3>The starting condition is not needed for the Theorem</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>Vector systems are required to start with $\min U(0)=\max V(0)$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result proved in Lean</h4>
+          <p>Proved for arbitrary $U(0)$ and $V(0)$, under both rules.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rob51.main_theorem_of_step">Rob51.main_theorem_of_step</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.">Copy LaTeX</button>
+          </div>
+          <p>Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rob51.lean:841</code></span></div><pre><code>theorem main_theorem_of_step (h : ∀ t, IsStep r A U V t) :
+    Tendsto (fun t : ℕ =&gt; (⨅ j, U t j) / t) atTop (𝓝 (value A)) ∧
+      Tendsto (fun t : ℕ =&gt; (⨆ i, V t i) / t) atTop (𝓝 (value A))</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-threshold">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Proof of Lemma 4, pp. 300–301</span>
+        <h3>Small times in the explicit threshold of Lemma 4</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>The proof announces the strict bound $\max V(t)-\min U(t)&lt;\varepsilon t$ for all $t\ge 8at^<em>/\varepsilon$, but then considers only $t&gt;t^</em>$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>The Lean proof uses a threshold that is strictly larger than $8at^*/\varepsilon$ and at least $1$. By hand, not in Lean: at $t=0$ the announced bound fails for the zero matrix, where it reads $0&lt;0$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rob51.lemma4">Rob51.lemma4</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="Write “for $t&gt;0$ with $t\ge 8at^*/\varepsilon$” and mention the case $t\le t^*$.">Copy LaTeX</button>
+          </div>
+          <p>Write “for $t&gt;0$ with $t\ge 8at^<em>/\varepsilon$” and mention the case $t\le t^</em>$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rob51.lean:793</code></span></div><pre><code>theorem lemma4 [Finite I] [Finite J] (r : Rule) (A : Matrix I J ℝ) {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ t₀ : ℕ, ∀ U V, IsVectorSystem r A U V → ∀ t ≥ t₀, gap U V t &lt; ε * t</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-column-and-rule">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Proof of Lemma 4, pp. 299–300; remark on p. 297</span>
+        <h3>Deleting a column, and the alternating rule</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>The proof deletes a row “for example”, extends the restricted path beyond $t^*$, and says that either definition of a vector system may be used.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>Both deletions are proved, and every lemma holds for both rules. Paths that follow the rule up to a finite time replace the extension.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rob51.inequality_three_col">Rob51.inequality_three_col</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="No change needed.">Copy LaTeX</button>
+          </div>
+          <p>No change needed.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rob51.lean:693</code></span></div><pre><code>theorem lemma4_finite_horizon (r : Rule) (n : ℕ) : ∀ {I : Type u} {J : Type v} [Finite I] [Finite J]
+    (_ : Nat.card I + Nat.card J = n) (A : Matrix I J ℝ) {ε : ℝ} (_ : 0 &lt; ε),
+    ∃ t₀ : ℕ, ∀ (U : ℕ → J → ℝ) (V : ℕ → I → ℝ) (T : ℕ), t₀ ≤ T →
+      ⨅ j, U 0 j = ⨆ i, V 0 i → (∀ t &lt; T, IsStep r A U V t) → gap U V T &lt; ε * T</code></pre></div>
+      </div>
+    </details>
+    </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr>
+      <td><button type="button" class="row-node-btn" data-open-node="def_solution">Solution</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.IsSolution</code></td>
+      <td>A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="def1">Definition 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.IsVectorSystem</code></td>
+      <td>Vector systems $(U,V)$, under the simultaneous rule or the alternating rule.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="def2">Definition 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.RowEligible</code></td>
+      <td>A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ (<code>ColEligible</code>).</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="zero_start">Zero start</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.zero_start_bounds</code></td>
+      <td>With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (<code>zero_start_solution</code>).</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="lemma1">Lemma 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.lemma1</code></td>
+      <td>The average gap has a nonnegative lower limit.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="lemma2">Lemma 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.lemma2_U</code></td>
+      <td>If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is <code>lemma2_V</code>.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="lemma3">Lemma 3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.lemma3</code></td>
+      <td>If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="ineq3">Inequality (3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.inequality_three_row</code></td>
+      <td>If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is <code>inequality_three_col</code>.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="lemma4">Lemma 4</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.lemma4</code></td>
+      <td>The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="main">Theorem</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.main_theorem</code></td>
+      <td>Both averages converge to the value of the game, for both rules and any tie-breaking.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="last_display">Last display</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><code>Rob51.last_display_min_V_false</code></td>
+      <td>The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="general_start">Any start</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.main_theorem_of_step</code></td>
+      <td>Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="fpp">Fictitious play</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.hasFictitiousPlayProperty</code></td>
+      <td>Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="example">Example</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rob51.main_theorem_pennies</code></td>
+      <td>The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>Rows and columns</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> An $m\times n$ matrix.</p><p class="delta-line"><strong>Lean:</strong> Any finite index sets. Nonemptiness is not assumed separately, because every step picks a row and a column.</p></td>
+      <td>No restriction compared with the paper.</td>
+    </tr>
+<tr>
+      <td><strong>Payoff sign</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> The second player pays $a_{ij}$ to the first.</p><p class="delta-line"><strong>Lean:</strong> The library writes zero-sum games as a cost for the minimizer, so the column player is the minimizer and the row player the maximizer (<code>matrixGame</code>).</p></td>
+      <td>Only the order of the two players changes.</td>
+    </tr>
+<tr>
+      <td><strong>Value of the game</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $v$ is defined from a solution given by the minimax theorem.</p><p class="delta-line"><strong>Lean:</strong> <code>value</code> is the maximin over mixed strategies. Two lemmas show that every solution attains it, and the library proves that a solution exists.</p></td>
+      <td>Same number as in the paper.</td>
+    </tr>
+<tr>
+      <td><strong>Two rules</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Definition 1 and an alternate notion; the proofs are said to cover both.</p><p class="delta-line"><strong>Lean:</strong> The rule is a parameter of every lemma (<code>Rule</code>). The alternating rule updates $U$ before $V$, as in the paper.</p></td>
+      <td>Updating $V$ before $U$ is not stated separately.</td>
+    </tr>
+<tr>
+      <td><strong>Bound on the entries</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $a=\max_{i,j}|a_{ij}|$.</p><p class="delta-line"><strong>Lean:</strong> Any $a$ with $|a_{ij}|\le a$ for all $i,j$.</p></td>
+      <td>More general than the paper.</td>
+    </tr>
+<tr>
+      <td><strong>Division by zero</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Quotients by $t$ are used for $t&gt;0$.</p><p class="delta-line"><strong>Lean:</strong> Lean sets $c/0=0$. Limits do not depend on the value at $t=0$, and the bounds from zero vectors assume $t&gt;0$.</p></td>
+      <td>No effect on the results.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Machine-checked by Lean 4</h3>
+          <ul>
+            <li>Every proved theorem follows logically from the formalized definitions with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+            <li>Every counterexample is a constructive, kernel-verified refutation of the formalized claim.</li>
+            <li>All dependency edges and library foundations match the compiled Lean environment.</li>
+          </ul>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the Lean definitions faithfully capture the paper’s informal mathematical prose or economic interpretation (audited via the Blind LaTeX Audit below).</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="blind-audit">
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind LaTeX audit (Rob51)</h2>
+<p>A separate AI session translated the Lean code back into mathematics. It received the code without comments and was told</p>
+<p>not to open the paper. File and directory names still hinted at the source, and it ran the same model that wrote the</p>
+<p>formalization. The text below edits its report for length. The comparison in section 4 was then made by the formalizing</p>
+<p>session, which had the paper. No human has reviewed either part yet.</p>
+<h3>1. Definitions</h3>
+<p>Throughout, $A = (a_{ij})$ is a real matrix with finitely many rows $i$ and columns $j$.</p>
+<ul>
+<li><strong>Update rule</strong> (<code>Rule</code>): the row player always reads $V(t)$. The column player reads $U(\rho(t))$, where $\rho(t) = t$ for the simultaneous rule and $\rho(t) = t+1$ for the alternating rule.
+</li>
+<li><strong>Step</strong> (<code>IsStep</code>): at time $t$, there are a row $i$ and a column $j$ with
+</li>
+</ul>
+<div class="math-block">$$
+v_i(t) = \max V(t), \quad u_j(\rho(t)) = \min U(\rho(t)), \quad U(t+1) = U(t) + A_{i\cdot}, \quad V(t+1) = V(t) + A_{\cdot j}.
+$$</div>
+<p>  Ties may be broken in any way.</p>
+<ul>
+<li><strong>Vector system</strong> (<code>IsVectorSystem</code>): $\min U(0) = \max V(0)$, and there is a step at every time $t \ge 0$.
+</li>
+<li><strong>Matrix game</strong> (<code>matrixGame</code>): one player picks $j$ and pays $a_{ij}$, the other picks $i$ and receives it.
+</li>
+<li><strong>Value</strong> (<code>value</code>): $v(A) = \sup_x \inf_y \sum_{i,j} a_{ij} x_i y_j$ over mixed strategies $x$ of the row player and $y$ of the column player.
+</li>
+<li><strong>Solution</strong> (<code>IsSolution</code>): mixed strategies $(x, y)$ with $\min_j \sum_i a_{ij} x_i = \max_i \sum_j a_{ij} y_j$.
+</li>
+<li><strong>Gap</strong> (<code>gap</code>): $g(t) = \max V(t) - \min U(t)$.
+</li>
+<li><strong>Eligible row or column</strong> (<code>RowEligible</code>, <code>ColEligible</code>): row $i$ is eligible in $[t, t&#39;]$ if $v_i(t_1) = \max V(t_1)$ for some $t_1$ in this closed interval. Column $j$ is eligible if $u_j(t_2) = \min U(t_2)$ for some $t_2$ in it.
+</li>
+</ul>
+<h3>2. Statements</h3>
+<p>The statements about vector systems hold for both update rules. The one about fictitious play concerns simultaneous choices.</p>
+<ul>
+<li><strong>Existence and value of solutions</strong> (<code>exists_isSolution</code>, <code>IsSolution.min_eq_value</code>, <code>IsSolution.max_eq_value</code>): if there is at least one row and one column, a solution exists. At every solution, both sides of the defining equation equal $v(A)$.
+</li>
+<li><strong>Lemma 1</strong> (<code>lemma1</code>): for a vector system, $\liminf_{t \to \infty} g(t)/t \ge 0$.
+</li>
+<li><strong>Lemma 2</strong> (<code>lemma2_U</code>, <code>lemma2_V</code>): let $|a_{ij}| \le a$. If all columns are eligible in $[s, s+t]$, then $\max U(s+t) - \min U(s+t) \le 2at$. If all rows are eligible there, the same bound holds for $V$.
+</li>
+<li><strong>Lemma 3</strong> (<code>lemma3</code>): if $|a_{ij}| \le a$, $\min U(0) = \max V(0)$ and all rows and columns are eligible in $[s, s+t]$, then $g(s+t) \le 4at$.
+</li>
+<li><strong>Inequality (3)</strong> (<code>inequality_three_row</code>, <code>inequality_three_col</code>): let $T &gt; 0$. Suppose every path of the matrix without row (or column) $k$ that starts with gap zero has gap less than $\delta$ after $T$ steps. If $k$ is not eligible in $[s, s+T]$, then $g(s+T) &lt; g(s) + \delta$.
+</li>
+<li><strong>Lemma 4</strong> (<code>lemma4</code>): for every $A$ and $\varepsilon &gt; 0$ there is a $t_0$ such that every vector system of $A$ satisfies $g(t) &lt; \varepsilon t$ for all $t \ge t_0$. The same $t_0$ serves all systems.
+</li>
+<li><strong>Main theorem</strong> (<code>main_theorem</code>): for every vector system,
+</li>
+</ul>
+<div class="math-block">$$
+\lim_{t \to \infty} \frac{\min U(t)}{t} = \lim_{t \to \infty} \frac{\max V(t)}{t} = v(A).
+$$</div>
+<ul>
+<li><strong>Main theorem without the starting condition</strong> (<code>main_theorem_of_step</code>): the same limits hold for arbitrary $U(0)$ and $V(0)$.
+</li>
+<li><strong>Bounds from zero vectors</strong> (<code>zero_start_bounds</code>): if $U(0) = 0$ and $V(0) = 0$, then $\min U(t)/t \le v(A) \le \max V(t&#39;)/t&#39;$ for all $t, t&#39; &gt; 0$.
+</li>
+<li><strong>Equal bounds give a solution</strong> (<code>zero_start_solution</code>): if these two bounds agree for some $t, t&#39; &gt; 0$, there is a solution $(x, y)$ with $U(t) = t \sum_i x_i A_{i\cdot}$ and $V(t&#39;) = t&#39; \sum_j y_j A_{\cdot j}$.
+</li>
+<li><strong>Vector systems exist</strong> (<code>exists_isVectorSystem</code>): every pair of starting vectors with $\min U(0) = \max V(0)$ extends to a vector system.
+</li>
+<li><strong>Fictitious play</strong> (<code>hasFictitiousPlayProperty</code>): let both players repeatedly best-respond to the empirical frequencies of the other&#39;s past choices, after an arbitrary first round. For every $\varepsilon &gt; 0$, the frequencies are an $\varepsilon$-equilibrium of the zero-sum game for all large $t$.
+</li>
+<li><strong>A false variant</strong> (<code>last_display_min_V_false</code>): for the matrix with rows $(1)$ and $(0)$, there is a vector system in which $\min V(t)/t$ does not converge to $v(A)$. The quotient is $0$ and the value is $1$.
+</li>
+</ul>
+<h3>3. Non-vacuity and soundness checks</h3>
+<p>The example is matching pennies, with value $0$ (<code>value_pennies</code>):</p>
+<div class="math-block">$$
+A = \begin{pmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{pmatrix}.
+$$</div>
+<p><strong>Simultaneous rule</strong> (<code>isVectorSystem_pennies</code>). The path has period 8. The auditor checked one full period by hand:</p>
+<div class="math-block">$$
+\begin{array}{c|cc|cc}
+t &amp; U(t) &amp; V(t) &amp; \text{row added} &amp; \text{column added} \\ \hline
+0 &amp; (2,2) &amp; (2,-2) &amp; 1 &amp; 2 \text{ (tie)} \\
+1 &amp; (3,1) &amp; (1,-1) &amp; 1 &amp; 2 \\
+2 &amp; (4,0) &amp; (0,0) &amp; 2 \text{ (tie)} &amp; 2 \\
+3 &amp; (3,1) &amp; (-1,1) &amp; 2 &amp; 2 \\
+4 &amp; (2,2) &amp; (-2,2) &amp; 2 &amp; 1 \text{ (tie)} \\
+5 &amp; (1,3) &amp; (-1,1) &amp; 2 &amp; 1 \\
+6 &amp; (0,4) &amp; (0,0) &amp; 1 \text{ (tie)} &amp; 1 \\
+7 &amp; (1,3) &amp; (1,-1) &amp; 1 &amp; 1
+\end{array}
+$$</div>
+<p><strong>Alternating rule</strong> (<code>isVectorSystem_penniesAlt</code>). The path has period 2. It alternates between $U = V = (0, 0)$ and $U = (1, -1)$, $V = (-1, 1)$.</p>
+<p>The main theorem is applied to both paths (<code>main_theorem_pennies</code>, <code>main_theorem_pennies_alternating</code>).</p>
+<p>The auditor found no contradictory hypotheses and no definition that makes the theorem trivial. It noted these limits:</p>
+<ul>
+<li>The two paths are bounded, so their averages tend to $0$ even without the theorem. They show that the hypotheses can hold together, not that the theorem is strong. The $2 \times 1$ game above has a nonzero value and also satisfies the hypotheses.
+</li>
+<li><code>zero_start_solution</code> has no finiteness hypothesis. With infinitely many rows or columns, Lean&#39;s convention for unbounded suprema can make it meaningless. For matrices, all maxima and minima are attained.
+</li>
+<li>The value is defined as a maximin. That it equals the minimax comes from the solution lemmas.
+</li>
+<li>The fictitious play statement says that frequencies are eventually approximate equilibria. It does not say that they converge to a point.
+</li>
+<li>No rate of convergence is stated.
+</li>
+</ul>
+<p>Every theorem depends only on Lean&#39;s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<h3>4. Comparison with the paper</h3>
+<ul>
+<li>Definitions 1 and 2, the alternate rule, Lemmas 1–4 and the Theorem match the paper. Lemmas 2 and 3 allow any bound $a$ on the entries, not only the largest absolute value.
+</li>
+<li>The last display on p. 301 prints $\min V(t)$ where the Theorem has $\min U(t)$. The false variant above shows that the difference matters.
+</li>
+<li>The version without the starting condition and the fictitious play statement are not in the paper.
+</li>
+</ul></div>
+      </details>
+    </section>
+
+    <section id="verification">
+      <h2>Verification, Provenance &amp; Reproducibility</h2>
+      <div class="prov-card">
+        <h3>Audit Provenance &amp; AI Disclosure</h3>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF (Annals of Mathematics 54(2), 296–301, 1951; JSTOR scan)</dd></div><div><dt>Audit date</dt><dd>2026-12-29</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (separate session, told not to open the paper)</dd></div><div><dt>Human semantic review</dt><dd>Nobody yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><code>Rob51.main_theorem_pennies</code> — Applies the Theorem to an explicit vector system of period 8 in matching pennies.</dd></div><div><dt>Errata / author status</dt><dd>Findings not yet reviewed by a human</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+      </div>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/Repeated/Learning/FictitiousPlay.html#GameTheoryLib.StrategicGame.HasFictitiousPlayProperty" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame.HasFictitiousPlayProperty"><code>HasFictitiousPlayProperty</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Afictitious-play" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/Minimax.html#GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint" target="_blank" rel="noopener" title="GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint"><code>exists_mixed_saddlePoint</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Avon-neumann" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/MixedStrategy.html#GameTheoryLib.ZeroSumGame.mixedExtension" target="_blank" rel="noopener" title="GameTheoryLib.ZeroSumGame.mixedExtension"><code>mixedExtension</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Amixed-extension" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View verbatim <code>#print axioms</code> audit (14 declarations) ▾</span>
+          <span class="pill pill-proved">Machine-extracted via InspectPaper.lean</span>
+        </summary>
+        <pre><code>&#39;Rob51.IsSolution&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.IsVectorSystem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.RowEligible&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.zero_start_bounds&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.lemma1&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.lemma2_U&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.lemma3&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.inequality_three_row&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.lemma4&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.main_theorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.last_display_min_V_false&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.main_theorem_of_step&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.hasFictitiousPlayProperty&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rob51.main_theorem_pennies&#39; depends on axioms: [Classical.choice, Quot.sound, propext]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib ccfc6ade)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="bp-modal" id="bp-modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+  (() => {
+    const DATA = {"nodes":{"def_solution":{"id":"def_solution","label":"Solution","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.IsSolution","sourceUrl":null,"sourceLabel":"Rob51.lean:96","blueprintUrl":null,"summary":"A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$.","statement":"Mixed strategies $(x,y)$ solve the game when $\\min_j \\sum_i a_{ij}x_i = \\max_i \\sum_j a_{ij}y_j$. A solution exists for every finite matrix, and the common number does not depend on the solution. It is the value $v$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint","lib:GameTheoryLib.ZeroSumGame.mixedExtension"],"succs":["general_start","lemma1","zero_start"],"isLibrary":false},"def1":{"id":"def1","label":"Definition 1","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.IsVectorSystem","sourceUrl":null,"sourceLabel":"Rob51.lean:75","blueprintUrl":null,"summary":"Vector systems $(U,V)$, under the simultaneous rule or the alternating rule.","statement":"$\\min U(0)=\\max V(0)$, and for every $t$ there are $i,j$ with $v_i(t)=\\max V(t)$, $U(t+1)=U(t)+A_{i\\cdot}$ and $V(t+1)=V(t)+A_{\\cdot j}$. The column $j$ attains $\\min U(t)$ under the simultaneous rule and $\\min U(t+1)$ under the alternating rule. Ties are broken arbitrarily.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["ineq3","lemma1","lemma2","zero_start"],"isLibrary":false},"def2":{"id":"def2","label":"Definition 2","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.RowEligible","sourceUrl":null,"sourceLabel":"Rob51.lean:107","blueprintUrl":null,"summary":"A row is eligible in an interval if it attains $\\max V$ at some time in it. Columns are treated the same way with $\\min U$ (`ColEligible`).","statement":"Row $i$ is eligible in $(t,t')$ if $v_i(t_1)=\\max V(t_1)$ for some $t\\le t_1\\le t'$. Column $j$ is eligible if $u_j(t_2)=\\min U(t_2)$ for some $t\\le t_2\\le t'$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["ineq3","lemma2"],"isLibrary":false},"zero_start":{"id":"zero_start","label":"Zero start","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.zero_start_bounds","sourceUrl":null,"sourceLabel":"Rob51.lean:886","blueprintUrl":null,"summary":"With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (`zero_start_solution`).","statement":"If $U(0)=0$ and $V(0)=0$, then $\\min U(t)/t \\le v \\le \\max V(t')/t'$ for all $t,t'>0$. If the two bounds agree for some $t,t'$, there is a solution $(x,y)$ with $U(t)=t\\sum_i x_iA_{i\\cdot}$ and $V(t')=t'\\sum_j y_jA_{\\cdot j}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["def_solution","def1"],"succs":[],"isLibrary":false},"lemma1":{"id":"lemma1","label":"Lemma 1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.lemma1","sourceUrl":null,"sourceLabel":"Rob51.lean:515","blueprintUrl":null,"summary":"The average gap has a nonnegative lower limit.","statement":"For every vector system, $\\liminf_{t\\to\\infty}\\frac{\\max V(t)-\\min U(t)}{t}\\ge 0$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["def_solution","def1"],"succs":["main"],"isLibrary":false},"lemma2":{"id":"lemma2","label":"Lemma 2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.lemma2_U","sourceUrl":null,"sourceLabel":"Rob51.lean:546","blueprintUrl":null,"summary":"If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is `lemma2_V`.","statement":"Let $|a_{ij}|\\le a$. If all columns are eligible in $(s,s+t)$, then $\\max U(s+t)-\\min U(s+t)\\le 2at$. If all rows are eligible, then $\\max V(s+t)-\\min V(s+t)\\le 2at$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["def1","def2"],"succs":["lemma3"],"isLibrary":false},"lemma3":{"id":"lemma3","label":"Lemma 3","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.lemma3","sourceUrl":null,"sourceLabel":"Rob51.lean:641","blueprintUrl":null,"summary":"If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$.","statement":"Let $|a_{ij}|\\le a$. If all rows and columns are eligible in $(s,s+t)$, then $\\max V(s+t)-\\min U(s+t)\\le 4at$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma2"],"succs":["lemma4"],"isLibrary":false},"ineq3":{"id":"ineq3","label":"Inequality (3)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.inequality_three_row","sourceUrl":null,"sourceLabel":"Rob51.lean:668","blueprintUrl":null,"summary":"If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is `inequality_three_col`.","statement":"Suppose that after $t^*$ steps every vector system of the smaller matrix has gap less than $\\frac12\\varepsilon t^*$. If the deleted row or column is not eligible in $(s,s+t^*)$, then $\\max V(s+t^*)-\\min U(s+t^*)\u003c\\max V(s)-\\min U(s)+\\frac12\\varepsilon t^*$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["column-and-rule"],"preds":["def1","def2"],"succs":["lemma4"],"isLibrary":false},"lemma4":{"id":"lemma4","label":"Lemma 4","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.lemma4","sourceUrl":null,"sourceLabel":"Rob51.lean:793","blueprintUrl":null,"summary":"The gap is eventually below $\\varepsilon t$, with one threshold for all vector systems of $A$.","statement":"For every matrix $A$ and $\\varepsilon>0$ there is $t_0$ such that every vector system satisfies $\\max V(t)-\\min U(t)\u003c\\varepsilon t$ for all $t\\ge t_0$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["threshold"],"preds":["ineq3","lemma3"],"succs":["general_start"],"isLibrary":false},"main":{"id":"main","label":"Theorem","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.main_theorem","sourceUrl":null,"sourceLabel":"Rob51.lean:878","blueprintUrl":null,"summary":"Both averages converge to the value of the game, for both rules and any tie-breaking.","statement":"If $(U,V)$ is a vector system for $A$, then $\\lim_{t\\to\\infty}\\frac{\\min U(t)}{t}=\\lim_{t\\to\\infty}\\frac{\\max V(t)}{t}=v$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["general_start","lemma1"],"succs":["example","last_display"],"isLibrary":false},"last_display":{"id":"last_display","label":"Last display","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Rob51.last_display_min_V_false","sourceUrl":null,"sourceLabel":"Rob51.lean:1119","blueprintUrl":null,"summary":"The last display prints $\\min V(t)/t$ instead of $\\min U(t)/t$. As printed it is false; the Theorem is not affected.","statement":"For the matrix with rows $(1)$ and $(0)$, the vectors $U(t)=(t)$ and $V(t)=(t,0)$ form a vector system. Here $\\min V(t)/t=0$ for all $t$, while $v=1$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["last-display"],"preds":["main"],"succs":[],"isLibrary":false},"general_start":{"id":"general_start","label":"Any start","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.main_theorem_of_step","sourceUrl":null,"sourceLabel":"Rob51.lean:841","blueprintUrl":null,"summary":"Not in the paper: the condition $\\min U(0)=\\max V(0)$ can be dropped.","statement":"If $U$ and $V$ follow either rule from arbitrary vectors $U(0)$ and $V(0)$, then $\\min U(t)/t\\to v$ and $\\max V(t)/t\\to v$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["starting-condition"],"preds":["def_solution","lemma4"],"succs":["fpp","main"],"isLibrary":false},"fpp":{"id":"fpp","label":"Fictitious play","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.hasFictitiousPlayProperty","sourceUrl":null,"sourceLabel":"Rob51.lean:1046","blueprintUrl":null,"summary":"Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib.","statement":"In a finite zero-sum game, let each player best-respond in every round to the empirical frequencies of the other player's past choices. For every $\\varepsilon>0$, these frequencies form an $\\varepsilon$-equilibrium from some round on.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["general_start","lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty"],"succs":[],"isLibrary":false},"example":{"id":"example","label":"Example","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rob51.main_theorem_pennies","sourceUrl":null,"sourceLabel":"Rob51.lean:1075","blueprintUrl":null,"summary":"The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$.","statement":"For $A=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$, $U(0)=(2,2)$ and $V(0)=(2,-2)$ there is an explicit vector system of period 8, and both averages tend to $v=0$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["main"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty":{"id":"lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty","label":"Fictitious Play Property","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.HasFictitiousPlayProperty","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/Repeated/Learning/FictitiousPlay.html#GameTheoryLib.StrategicGame.HasFictitiousPlayProperty","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Afictitious-play","summary":"For every fictitious play and every $\\varepsilon>0$, the empirical beliefs are eventually an $\\varepsilon$-equilibrium.","statement":"For every fictitious play and every $\\varepsilon>0$, the empirical beliefs are eventually an $\\varepsilon$-equilibrium.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["fpp"],"isLibrary":true},"lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint":{"id":"lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint","label":"Minimax Theorem","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/Minimax.html#GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Avon-neumann","summary":"Every finite zero-sum game has a saddle point in mixed strategies.","statement":"Every finite zero-sum game has a saddle point in mixed strategies.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["def_solution"],"isLibrary":true},"lib:GameTheoryLib.ZeroSumGame.mixedExtension":{"id":"lib:GameTheoryLib.ZeroSumGame.mixedExtension","label":"Mixed Zero-Sum Game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ZeroSumGame.mixedExtension","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/MixedStrategy.html#GameTheoryLib.ZeroSumGame.mixedExtension","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Amixed-extension","summary":"The zero-sum game in which both players choose probability distributions and pay the expected cost.","statement":"The zero-sum game in which both players choose probability distributions and pay the expected cost.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["def_solution"],"isLibrary":true}},"errata":{"last-display":{"id":"last-display","kind":"counterexample","title":"The last display prints min V(t) instead of min U(t)","paperRef":"Last display, p. 301","resultId":"last_display","leanDecl":"Rob51.last_display_min_V_false","file":"Rob51.lean","line":1119,"printed":"The proof ends with $\\lim \\min V(t)/t=\\lim \\max V(t)/t=v$.","issue":"The failing claim is $\\lim_{t\\to\\infty}\\min V(t)/t=v$. The Theorem on p. 297 has $\\min U(t)$, which is what the proof shows. This is a misprint.","counterexample":"Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\\min V(t)/t=0$ for all $t$, but $v=1$.","latexFix":"Replace $\\min V(t)$ by $\\min U(t)$ in the last display.","leanSnippet":"theorem last_display_min_V_false (r : Rule) :\n    IsVectorSystem r dominated dominatedU dominatedV ∧\n      ¬ Tendsto (fun t : ℕ => (⨅ i, dominatedV t i) / t) atTop (𝓝 (value dominated))"},"starting-condition":{"id":"starting-condition","kind":"strengthening","title":"The starting condition is not needed for the Theorem","paperRef":"Definition 1, p. 296; Theorem, p. 297","resultId":"general_start","leanDecl":"Rob51.main_theorem_of_step","file":"Rob51.lean","line":841,"printed":"Vector systems are required to start with $\\min U(0)=\\max V(0)$.","issue":"The limits hold from any starting vectors. Adding a constant to all entries of $U$ changes no choice, and the constant vanishes after division by $t$. Lemmas 3 and 4 do use the condition.","counterexample":"Proved for arbitrary $U(0)$ and $V(0)$, under both rules.","latexFix":"Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.","leanSnippet":"theorem main_theorem_of_step (h : ∀ t, IsStep r A U V t) :\n    Tendsto (fun t : ℕ => (⨅ j, U t j) / t) atTop (𝓝 (value A)) ∧\n      Tendsto (fun t : ℕ => (⨆ i, V t i) / t) atTop (𝓝 (value A))"},"threshold":{"id":"threshold","kind":"omitted_case","title":"Small times in the explicit threshold of Lemma 4","paperRef":"Proof of Lemma 4, pp. 300–301","resultId":"lemma4","leanDecl":"Rob51.lemma4","file":"Rob51.lean","line":793,"printed":"The proof announces the strict bound $\\max V(t)-\\min U(t)\u003c\\varepsilon t$ for all $t\\ge 8at^*/\\varepsilon$, but then considers only $t>t^*$.","issue":"The times $0\u003ct\\le t^*$ follow from the growth bound $2at$. At $t=0$ the announced bound fails for the zero matrix, where $a=0$ and it reads $0\u003c0$. This was checked by hand, not in Lean. Lemma 4 as stated is not affected.","counterexample":"The Lean proof uses a threshold that is strictly larger than $8at^*/\\varepsilon$ and at least $1$. By hand, not in Lean: at $t=0$ the announced bound fails for the zero matrix, where it reads $0\u003c0$.","latexFix":"Write “for $t>0$ with $t\\ge 8at^*/\\varepsilon$” and mention the case $t\\le t^*$.","leanSnippet":"theorem lemma4 [Finite I] [Finite J] (r : Rule) (A : Matrix I J ℝ) {ε : ℝ} (hε : 0 \u003c ε) :\n    ∃ t₀ : ℕ, ∀ U V, IsVectorSystem r A U V → ∀ t ≥ t₀, gap U V t \u003c ε * t"},"column-and-rule":{"id":"column-and-rule","kind":"omitted_case","title":"Deleting a column, and the alternating rule","paperRef":"Proof of Lemma 4, pp. 299–300; remark on p. 297","resultId":"ineq3","leanDecl":"Rob51.inequality_three_col","file":"Rob51.lean","line":693,"printed":"The proof deletes a row “for example”, extends the restricted path beyond $t^*$, and says that either definition of a vector system may be used.","issue":"Both deletions are proved, and every lemma holds for both rules. The induction uses paths that follow the rule up to a finite time, so the restricted path need not be extended.","counterexample":"Both deletions are proved, and every lemma holds for both rules. Paths that follow the rule up to a finite time replace the extension.","latexFix":"No change needed.","leanSnippet":"theorem lemma4_finite_horizon (r : Rule) (n : ℕ) : ∀ {I : Type u} {J : Type v} [Finite I] [Finite J]\n    (_ : Nat.card I + Nat.card J = n) (A : Matrix I J ℝ) {ε : ℝ} (_ : 0 \u003c ε),\n    ∃ t₀ : ℕ, ∀ (U : ℕ → J → ℝ) (V : ℕ → I → ℝ) (T : ℕ), t₀ ≤ T →\n      ⨅ j, U 0 j = ⨆ i, V 0 i → (∀ t \u003c T, IsStep r A U V t) → gap U V T \u003c ε * T"}}};
+    const stage = document.getElementById('bp-stage');
+    const canvas = document.getElementById('bp-canvas');
+    const modal = document.getElementById('bp-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const nodes = [...document.querySelectorAll('.bp-node')];
+    const edges = [...document.querySelectorAll('.bp-edge')];
+    let scale = 1, tx = 0, ty = 0;
+
+    function applyTransform() { canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+    function fitGraph() {
+      const svg = canvas.querySelector('svg');
+      if (!svg) return;
+      const w = parseFloat(svg.getAttribute('width')) || 800;
+      const h = parseFloat(svg.getAttribute('height')) || 400;
+      const sw = stage.clientWidth - 24, sh = Math.max(340, stage.clientHeight - 24);
+      scale = Math.min(1.15, sw / w, sh / h);
+      tx = Math.max(12, (stage.clientWidth - w * scale) / 2);
+      ty = 12;
+      applyTransform();
+    }
+    fitGraph();
+
+    document.getElementById('bp-zoom-in').onclick = () => { scale = Math.min(2.4, scale * 1.18); applyTransform(); };
+    document.getElementById('bp-zoom-out').onclick = () => { scale = Math.max(0.35, scale / 1.18); applyTransform(); };
+    document.getElementById('bp-fit').onclick = fitGraph;
+    document.getElementById('btn-print').onclick = () => window.print();
+    const themeEl = document.getElementById('theme');
+    if (themeEl) themeEl.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    };
+
+    let drag = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.bp-node, .bp-legend')) return;
+      drag = { x: e.clientX - tx, y: e.clientY - ty };
+      stage.classList.add('panning');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTransform();
+    });
+    window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('panning'); });
+
+    function collectCone(startId) {
+      const keep = new Set([startId]);
+      const walk = (id, key) => {
+        for (const nxt of (DATA.nodes[id]?.[key] || [])) {
+          if (!keep.has(nxt)) { keep.add(nxt); walk(nxt, key); }
+        }
+      };
+      walk(startId, 'preds'); walk(startId, 'succs');
+      return keep;
+    }
+
+    function focusNode(id) {
+      const keep = collectCone(id);
+      for (const el of nodes) {
+        const nid = el.dataset.nodeId;
+        el.classList.toggle('is-dimmed', !keep.has(nid));
+        el.classList.toggle('is-selected', nid === id);
+      }
+      for (const el of edges) {
+        const on = keep.has(el.dataset.from) && keep.has(el.dataset.to);
+        el.classList.toggle('is-dimmed', !on);
+        el.classList.toggle('is-focused', on);
+        el.setAttribute('marker-end', on ? 'url(#bp-arrow-accent)' : 'url(#bp-arrow)');
+      }
+    }
+
+    function clearFocus() {
+      for (const el of nodes) el.classList.remove('is-dimmed', 'is-selected');
+      for (const el of edges) {
+        el.classList.remove('is-dimmed', 'is-focused');
+        el.setAttribute('marker-end', 'url(#bp-arrow)');
+      }
+    }
+    document.getElementById('bp-reset').onclick = () => {
+      document.getElementById('bp-search').value = '';
+      document.getElementById('bp-filter').value = 'all';
+      clearFocus();
+    };
+
+    function applyFilter() {
+      const q = document.getElementById('bp-search').value.trim().toLowerCase();
+      const st = document.getElementById('bp-filter').value;
+      if (!q && st === 'all') { clearFocus(); return; }
+      const match = new Set();
+      for (const el of nodes) {
+        const n = DATA.nodes[el.dataset.nodeId];
+        const okSt = st === 'all' || n.status === st;
+        const okQ = !q || (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
+        if (okSt && okQ) match.add(n.id);
+      }
+      for (const el of nodes) el.classList.toggle('is-dimmed', !match.has(el.dataset.nodeId));
+      for (const el of edges) el.classList.toggle('is-dimmed', !(match.has(el.dataset.from) && match.has(el.dataset.to)));
+    }
+    document.getElementById('bp-search').oninput = applyFilter;
+    document.getElementById('bp-filter').onchange = applyFilter;
+
+    function typeset(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtStmt(s) {
+      return escHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function openModal(id) {
+      const n = DATA.nodes[id];
+      if (!n) return;
+      modalTitle.textContent = n.label;
+      const axBadge = n.unexpectedAxioms.length
+        ? '<span class="pill pill-counterexample">Unexpected axioms: ' + escHtml(n.unexpectedAxioms.join(', ')) + '</span>'
+        : (n.leanDecl ? '<span class="pill pill-proved">Standard axioms only</span>' : '');
+      const errHtml = n.errataIds.map(eid => {
+        const e = DATA.errata[eid];
+        return e ? '<div class="modal-stmt"><strong>' + escHtml(e.title) + ':</strong> ' + fmtStmt(e.issue) + (e.latexFix ? '<br><em>Fix:</em> ' + fmtStmt(e.latexFix) : '') + '</div>' : '';
+      }).join('');
+      const chips = (ids, label) => ids.length ? '<div><strong>' + label + ':</strong><div class="modal-chips">' +
+        ids.map(cid => '<button type="button" class="modal-chip" data-jump="' + escHtml(cid) + '">' + escHtml(DATA.nodes[cid]?.label || cid) + '</button>').join('') +
+        '</div></div>' : '';
+      modalBody.innerHTML =
+        '<div><span class="pill pill-' + escHtml(n.status) + '">' + escHtml(n.statusLabel) + '</span> ' +
+        '<span class="pill pill-out_of_scope">' + escHtml(n.kind) + '</span> ' + axBadge + '</div>' +
+        '<div class="modal-stmt">' + fmtStmt(n.statement || n.summary) + '</div>' +
+        errHtml +
+        (n.leanDecl ? '<div id="modal-decl"><strong>Lean declaration:</strong> <code>' + escHtml(n.leanDecl) + '</code></div>' : '') +
+        chips(n.preds, 'Uses (prerequisites)') +
+        chips(n.succs, 'Used by') +
+        '<div class="modal-foot"><button type="button" class="modal-chip" id="modal-focus">Focus ancestors &amp; dependents</button></div>';
+      if (n.leanDecl) {
+        const row = document.getElementById('modal-decl');
+        if (n.blueprintUrl) {
+          const bpEl = document.createElement('a');
+          bpEl.href = n.blueprintUrl;
+          bpEl.target = '_blank';
+          bpEl.rel = 'noopener';
+          bpEl.textContent = 'GameTheoryLib Blueprint ↗';
+          row.append(' · ', bpEl);
+        }
+        if (n.sourceUrl) {
+          const linkEl = document.createElement('a');
+          linkEl.href = n.sourceUrl;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener';
+          linkEl.textContent = (n.sourceLabel || 'Source') + ' ↗';
+          row.append(' · ', linkEl);
+        }
+      }
+      for (const b of modalBody.querySelectorAll('[data-jump]')) b.onclick = () => openModal(b.dataset.jump);
+      document.getElementById('modal-focus').onclick = () => { focusNode(id); modal.close(); };
+      typeset(modalBody);
+      if (!modal.open) modal.showModal();
+    }
+
+    document.getElementById('modal-close').onclick = () => modal.close();
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    for (const el of nodes) {
+      el.addEventListener('click', () => openModal(el.dataset.nodeId));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(el.dataset.nodeId); } });
+    }
+    for (const btn of document.querySelectorAll('[data-open-node]')) {
+      btn.addEventListener('click', () => openModal(btn.dataset.openNode));
+    }
+    for (const btn of document.querySelectorAll('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
+        catch { btn.textContent = 'Copy failed'; }
+      });
+    }
+    window.addEventListener('load', () => typeset(document.body));
+  })();
+  </script>
+</body>
+</html>
