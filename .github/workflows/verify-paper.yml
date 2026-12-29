@@ -101,3 +101,22 @@ jobs:
               }
             }
           ' "$OUT"
+
+  # The website copies the papers from this repository when it is built, so start a build
+  # after each merge. SITE_DEPLOY_TOKEN is a fine-grained token that can only access
+  # GameTheoryLib/GameTheoryLib, with the "Actions: read and write" permission.
+  update-site:
+    needs: [validate-manifests, verify-lean]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Start the website build
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::SITE_DEPLOY_TOKEN is not set, so gametheorylib.org was not rebuilt."
+            exit 0
+          fi
+          gh workflow run pages.yml --repo GameTheoryLib/GameTheoryLib --ref main
