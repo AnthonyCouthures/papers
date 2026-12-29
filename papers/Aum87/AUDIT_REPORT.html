@@ -139,6 +139,10 @@
     .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
     .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
     .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-back { font-size: .8rem; margin-left: auto }
+    .finding-links { white-space: nowrap; font-size: .84rem; color: var(--muted) }
+    .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
+    .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
     .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
     .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
     .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
@@ -274,7 +278,8 @@
         <span>Audited 2026-12-29</span>
         <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
         <span>License <code>Apache-2.0</code></span>
-        <span>Formalized by <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
         <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">DOI ↗</a>
         <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
       </div>
@@ -471,6 +476,99 @@
       </div>
     </section>
 
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr id="result-1">
+      <td><button type="button" class="row-node-btn" data-open-node="ced">Def. 2.1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L87" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff</code></a></td>
+      <td>Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib&#39;s condition on the law.</td>
+    </tr>
+<tr id="result-2">
+      <td><button type="button" class="row-node-btn" data-open-node="prop23">Prop. 2.3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L98" target="_blank" rel="noopener"><code>Aum87.proposition_2_3</code></a></td>
+      <td>In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5).</td>
+    </tr>
+<tr id="result-3">
+      <td><button type="button" class="row-node-btn" data-open-node="infosys">Info. system</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L146" target="_blank" rel="noopener"><code>Aum87.InformationSystem</code></a></td>
+      <td>States, a prior and an information partition for each player, and the actions chosen at each state.</td>
+    </tr>
+<tr id="result-4">
+      <td><button type="button" class="row-node-btn" data-open-node="rational">Rationality</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L171" target="_blank" rel="noopener"><code>Aum87.InformationSystem.IsRationalAt</code></a></td>
+      <td>The chosen action maximizes expected payoff given the player&#39;s information, if that has positive probability.</td>
+    </tr>
+<tr id="result-5">
+      <td><button type="button" class="row-node-btn" data-open-node="main">Main Theorem</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317" target="_blank" rel="noopener"><code>Aum87.mainTheorem</code></a></td>
+      <td>With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution. <span class="finding-links">See <a href="#erratum-finiteness">Finding 3</a>.</span></td>
+    </tr>
+<tr id="result-6">
+      <td><button type="button" class="row-node-btn" data-open-node="converse">Converse</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349" target="_blank" rel="noopener"><code>Aum87.converse</code></a></td>
+      <td>§4(d): every correlated equilibrium distribution arises this way, with all states of positive probability. <span class="finding-links">See <a href="#erratum-null-cells">Finding 2</a>.</span></td>
+    </tr>
+<tr id="result-7">
+      <td><button type="button" class="row-node-btn" data-open-node="def1974">§4(g)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L381" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff_1974</code></a></td>
+      <td>The 1974 definition, with extra private information, gives the same distributions.</td>
+    </tr>
+<tr id="result-8">
+      <td><button type="button" class="row-node-btn" data-open-node="ck">§4(h)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L397" target="_blank" rel="noopener"><code>Aum87.mainTheorem_commonKnowledge</code></a></td>
+      <td>Common knowledge of rationality at one state suffices for the conditional action law.</td>
+    </tr>
+<tr id="result-9">
+      <td><button type="button" class="row-node-btn" data-open-node="subjective">§5, priors</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L305" target="_blank" rel="noopener"><code>Aum87.mainTheorem_subjective</code></a></td>
+      <td>With distinct priors the same argument gives a subjective correlated equilibrium.</td>
+    </tr>
+<tr id="result-10">
+      <td><button type="button" class="row-node-btn" data-open-node="chicken">Figs. 4–5</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener"><code>Aum87.chicken_mainTheorem</code></a></td>
+      <td>The Main Theorem applied to chicken. Each player expects $5$.</td>
+    </tr>
+<tr id="result-11">
+      <td><button type="button" class="row-node-btn" data-open-node="fig7">Figs. 6–7</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L562" target="_blank" rel="noopener"><code>Aum87.figure7_not_isCEDistribution</code></a></td>
+      <td>With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution.</td>
+    </tr>
+<tr id="result-12">
+      <td><button type="button" class="row-node-btn" data-open-node="fn14">Footnote 14</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661" target="_blank" rel="noopener"><code>Aum87.footnote14_counterexample</code></a></td>
+      <td>A $4\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs. <span class="finding-links">See <a href="#erratum-footnote14">Finding 1</a>.</span></td>
+    </tr>
+<tr id="result-13">
+      <td><button type="button" class="row-node-btn" data-open-node="fn14fix">Note 14 fixed</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L679" target="_blank" rel="noopener"><code>Aum87.footnote14_corrected</code></a></td>
+      <td>Given any suggestion, the law of the opponent&#39;s action is an optimal strategy of the opponent.</td>
+    </tr>
+<tr id="result-14">
+      <td><button type="button" class="row-node-btn" data-open-node="infinite">Not covered</button></td>
+      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
+      <td>—</td>
+      <td>General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="errata">
       <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
       <div class="findings-strip"><span class="pill tag-fixed">1 discrepancy / counterexample</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">1 routine case completed</span></div>
@@ -478,7 +576,8 @@
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">Footnote 14, p. 14</span>
-        <h3>Correlated equilibria of zero-sum games need not mix optimal pairs</h3>
+        <a class="erratum-back" href="#result-12">Table entry: Footnote 14</a>
+        <h3>Finding 1: Correlated equilibria of zero-sum games need not mix optimal pairs</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -513,7 +612,8 @@
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Section 3, p. 7 and Section 4(d), p. 11</span>
-        <h3>States whose information cell has probability zero</h3>
+        <a class="erratum-back" href="#result-6">Table entry: Converse</a>
+        <h3>Finding 2: States whose information cell has probability zero</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -546,7 +646,8 @@
       <header class="erratum-head">
         <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
         <span class="erratum-ref">Section 3, p. 6 and Section 4(c), p. 10</span>
-        <h3>Only the support of the prior has to be finite</h3>
+        <a class="erratum-back" href="#result-5">Table entry: Main Theorem</a>
+        <h3>Finding 3: Only the support of the prior has to be finite</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -574,99 +675,6 @@
       </div>
     </details>
     </article></div>
-    </section>
-
-    <section id="paper-map">
-      <h2>Paper-to-Lean Result Map</h2>
-      <div style="overflow-x:auto">
-        <table class="map-table">
-          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
-          <tbody><tr>
-      <td><button type="button" class="row-node-btn" data-open-node="ced">Def. 2.1</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L87" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff</code></a></td>
-      <td>Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib&#39;s condition on the law.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="prop23">Prop. 2.3</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L98" target="_blank" rel="noopener"><code>Aum87.proposition_2_3</code></a></td>
-      <td>In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5).</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="infosys">Info. system</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L146" target="_blank" rel="noopener"><code>Aum87.InformationSystem</code></a></td>
-      <td>States, a prior and an information partition for each player, and the actions chosen at each state.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="rational">Rationality</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L171" target="_blank" rel="noopener"><code>Aum87.InformationSystem.IsRationalAt</code></a></td>
-      <td>The chosen action maximizes expected payoff given the player&#39;s information, if that has positive probability.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="main">Main Theorem</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317" target="_blank" rel="noopener"><code>Aum87.mainTheorem</code></a></td>
-      <td>With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="converse">Converse</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349" target="_blank" rel="noopener"><code>Aum87.converse</code></a></td>
-      <td>§4(d): every correlated equilibrium distribution arises this way, with all states of positive probability.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="def1974">§4(g)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L381" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff_1974</code></a></td>
-      <td>The 1974 definition, with extra private information, gives the same distributions.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="ck">§4(h)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L397" target="_blank" rel="noopener"><code>Aum87.mainTheorem_commonKnowledge</code></a></td>
-      <td>Common knowledge of rationality at one state suffices for the conditional action law.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="subjective">§5, priors</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L305" target="_blank" rel="noopener"><code>Aum87.mainTheorem_subjective</code></a></td>
-      <td>With distinct priors the same argument gives a subjective correlated equilibrium.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="chicken">Figs. 4–5</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener"><code>Aum87.chicken_mainTheorem</code></a></td>
-      <td>The Main Theorem applied to chicken. Each player expects $5$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="fig7">Figs. 6–7</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L562" target="_blank" rel="noopener"><code>Aum87.figure7_not_isCEDistribution</code></a></td>
-      <td>With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="fn14">Footnote 14</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661" target="_blank" rel="noopener"><code>Aum87.footnote14_counterexample</code></a></td>
-      <td>A $4\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="fn14fix">Note 14 fixed</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L679" target="_blank" rel="noopener"><code>Aum87.footnote14_corrected</code></a></td>
-      <td>Given any suggestion, the law of the opponent&#39;s action is an optimal strategy of the opponent.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="infinite">Not covered</button></td>
-      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
-      <td>—</td>
-      <td>General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof.</td>
-    </tr></tbody>
-        </table>
-      </div>
     </section>
 
     <section id="modeling-scope">
@@ -897,6 +905,15 @@ lake env lean Check.lean    # print axioms of headline theorems">Copy commands</
 lake build                  # verify 0 sorry (-EhasSorry)
 lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       </div>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol class="references">
+        <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit ccfc6ade, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
+        <li id="ref-paper"><span>[2]</span><span>Robert J. Aumann. Correlated Equilibrium as an Expression of Bayesian Rationality. <em>Econometrica</em> 55(1), 1–18, 1987. <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">doi:10.2307/1911154</a>.</span></li>
+        <li id="ref-formalization"><span>[3]</span><span>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. <em>Lean 4 formalization of “Correlated Equilibrium as an Expression of Bayesian Rationality”</em>. <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">https://github.com/GameTheoryLib/papers</a>.</span></li>
+      </ol>
     </section>
   </main>
 

@@ -6,13 +6,15 @@
 \usepackage{amsmath,amssymb}
 \usepackage{array}
 \usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{needspace}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage[table]{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning}
-\usepackage[colorlinks=true,linkcolor=bpPlum,urlcolor=bpAccent]{hyperref}
+\usepackage[colorlinks=true,linkcolor=bpPlum,citecolor=bpPlum,urlcolor=bpAccent]{hyperref}
 
 \definecolor{bpPlum}{HTML}{4D227A}
 \definecolor{bpAccent}{HTML}{9C1963}
@@ -43,11 +45,14 @@
 
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{\medskipamount}
 
 \title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
 \textbf{Correlated Equilibrium as an Expression of Bayesian Rationality}}
 \author{Robert J. Aumann\\{\small\emph{Econometrica, 55(1), 1--18, (1987)}}}
-\date{{\small Formalized by Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}}
+\date{\small Formalized by: Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor\\[2pt]
+Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 
 \begin{document}
 \sloppy
@@ -60,15 +65,15 @@
 \textbf{Scorecard:} & 11 proved as stated $\cdot$ 1 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
-\textbf{Paper edition:} & Published PDF from JSTOR (Econometrica 55(1), 1--18, 1987) (audited 2026-12-29) \\
+\textbf{Paper edition:} & Published PDF from JSTOR (Econometrica 55(1), 1--18, 1987)~\cite{paper} (audited 2026-12-29) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
 \textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}} --- Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5). \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Aum87/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html}{Interactive HTML Report} \\
-\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
 \textbf{Paper DOI:} & \href{https://doi.org/10.2307/1911154}{\texttt{10.2307/1911154}} \\
-\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})} $\cdot$ \hyperref[sec:references]{References (p.~\pageref{sec:references})}} \\
 \end{tabularx}
 \end{tcolorbox}
 
@@ -141,21 +146,66 @@
 \end{tikzpicture}
 \end{center}
 
-\clearpage
+\Needspace{0.3\textheight}
+\section*{Summary of Verified Paper Results}\label{sec:map}
+{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.1cm-4\tabcolsep\relax}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leavevmode\phantomsection\label{result:1}\textbf{Def. 2.1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L87}{\texttt{Aum87.\allowbreak is\allowbreak CEDistribution\_\allowbreak iff}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib's condition on the law. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:2}\textbf{Prop. 2.3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L98}{\texttt{Aum87.\allowbreak proposition\_\allowbreak 2\_\allowbreak 3}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5). \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:3}\textbf{Info. system}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L146}{\texttt{Aum87.\allowbreak Information\allowbreak System}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & States, a prior and an information partition for each player, and the actions chosen at each state. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:4}\textbf{Rationality}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L171}{\texttt{Is\allowbreak Rational\allowbreak At}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The chosen action maximizes expected payoff given the player's information, if that has positive probability. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:5}\textbf{Main Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L317}{\texttt{Aum87.\allowbreak main\allowbreak Theorem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:6}\textbf{Converse}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L349}{\texttt{Aum87.\allowbreak converse}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & §4(d): every correlated equilibrium distribution arises this way, with all states of positive probability.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:7}\textbf{§4(g)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L381}{\texttt{Aum87.\allowbreak is\allowbreak CEDistribution\_\allowbreak iff\_\allowbreak 1974}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The 1974 definition, with extra private information, gives the same distributions. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:8}\textbf{§4(h)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L397}{\texttt{Aum87.\allowbreak main\allowbreak Theorem\_\allowbreak common\allowbreak Knowledge}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Common knowledge of rationality at one state suffices for the conditional action law. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:9}\textbf{§5, priors}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L305}{\texttt{Aum87.\allowbreak main\allowbreak Theorem\_\allowbreak subjective}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With distinct priors the same argument gives a subjective correlated equilibrium. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:10}\textbf{Figs. 4--5}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Main Theorem applied to chicken. Each player expects $5$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:11}\textbf{Figs. 6--7}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L562}{\texttt{Aum87.\allowbreak figure7\_\allowbreak not\_\allowbreak is\allowbreak CEDistribution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:12}\textbf{Footnote 14}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L661}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak counterexample}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & A $4\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:13}\textbf{Note 14 fixed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L679}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak corrected}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Given any suggestion, the law of the opponent's action is an optimal strategy of the opponent. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:14}\textbf{Not covered} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\Needspace{0.3\textheight}
 \section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
-{\small\color{bpMuted} All items below are stated in the paper's own mathematical notation; formal Lean witnesses appear in each card footer.}
+{\small\color{bpMuted} Each finding explains a result in the table above, in the paper's own notation. Formal Lean witnesses appear in each card footer.}
 
 \medskip
 \begin{tcolorbox}[
-  colback=bpCounterBg, colframe=bpCounterStroke,
+  colback=bpFixedBg, colframe=bpCounterStroke,
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Correlated equilibria of zero-sum games need not mix optimal pairs},
+  title={\sffamily\bfseries Finding 1: Correlated equilibria of zero-sum games need not mix optimal pairs},
+  phantomlabel={finding:1},
   subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Footnote 14, p. 14 $\cdot$ Counterexample proved}
+\tcbsubtitle{Footnote 14, p. 14 $\cdot$ Counterexample proved $\cdot$ \hyperref[result:12]{Table entry: Footnote 14}}
 \textbf{Printed in paper:} The footnote claims, for every two-person zero-sum game, that each correlated equilibrium is a convex combination of pairs of optimal strategies.
 
 \medskip
@@ -174,11 +224,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries States whose information cell has probability zero},
+  title={\sffamily\bfseries Finding 2: States whose information cell has probability zero},
+  phantomlabel={finding:2},
   subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Section 3, p. 7 and Section 4(d), p. 11 $\cdot$ Routine case completed}
+\tcbsubtitle{Section 3, p. 7 and Section 4(d), p. 11 $\cdot$ Routine case completed $\cdot$ \hyperref[result:6]{Table entry: Converse}}
 \textbf{Omitted in paper proof:} Bayes rationality is required at each state, through the conditional expectation given the player's information cell. The converse takes the equilibrium's own probability space as the state space.
 
 \medskip
@@ -197,11 +248,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Only the support of the prior has to be finite},
+  title={\sffamily\bfseries Finding 3: Only the support of the prior has to be finite},
+  phantomlabel={finding:3},
   subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Section 3, p. 6 and Section 4(c), p. 10 $\cdot$ Strengthening (weaker hypothesis)}
+\tcbsubtitle{Section 3, p. 6 and Section 4(c), p. 10 $\cdot$ Strengthening (weaker hypothesis) $\cdot$ \hyperref[result:5]{Table entry: Main Theorem}}
 \textbf{Stated in paper:} The game has $n$ players and the set $\Omega$ of states is finite.
 
 \medskip
@@ -214,56 +266,17 @@
 \end{tcolorbox}
 
 
-\clearpage
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration.}
-
-\medskip
-\renewcommand{\arraystretch}{1.35}
-\rowcolors{2}{bpRowAlt}{white}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
-\rowcolor{bpLibFill}
-\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
-\midrule
-\textbf{Def. 2.1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L87}{\texttt{Aum87.\allowbreak is\allowbreak CEDistribution\_\allowbreak iff}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib's condition on the law. \\
-\addlinespace[5pt]
-\textbf{Prop. 2.3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L98}{\texttt{Aum87.\allowbreak proposition\_\allowbreak 2\_\allowbreak 3}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5). \\
-\addlinespace[5pt]
-\textbf{Info. system}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L146}{\texttt{Aum87.\allowbreak Information\allowbreak System}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & States, a prior and an information partition for each player, and the actions chosen at each state. \\
-\addlinespace[5pt]
-\textbf{Rationality}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L171}{\texttt{Is\allowbreak Rational\allowbreak At}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The chosen action maximizes expected payoff given the player's information, if that has positive probability. \\
-\addlinespace[5pt]
-\textbf{Main Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L317}{\texttt{Aum87.\allowbreak main\allowbreak Theorem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution. \\
-\addlinespace[5pt]
-\textbf{Converse}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L349}{\texttt{Aum87.\allowbreak converse}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & §4(d): every correlated equilibrium distribution arises this way, with all states of positive probability. \\
-\addlinespace[5pt]
-\textbf{§4(g)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L381}{\texttt{Aum87.\allowbreak is\allowbreak CEDistribution\_\allowbreak iff\_\allowbreak 1974}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The 1974 definition, with extra private information, gives the same distributions. \\
-\addlinespace[5pt]
-\textbf{§4(h)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L397}{\texttt{Aum87.\allowbreak main\allowbreak Theorem\_\allowbreak common\allowbreak Knowledge}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Common knowledge of rationality at one state suffices for the conditional action law. \\
-\addlinespace[5pt]
-\textbf{§5, priors}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L305}{\texttt{Aum87.\allowbreak main\allowbreak Theorem\_\allowbreak subjective}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With distinct priors the same argument gives a subjective correlated equilibrium. \\
-\addlinespace[5pt]
-\textbf{Figs. 4--5}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Main Theorem applied to chicken. Each player expects $5$. \\
-\addlinespace[5pt]
-\textbf{Figs. 6--7}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L562}{\texttt{Aum87.\allowbreak figure7\_\allowbreak not\_\allowbreak is\allowbreak CEDistribution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution. \\
-\addlinespace[5pt]
-\textbf{Footnote 14}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L661}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak counterexample}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & A $4\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs. \\
-\addlinespace[5pt]
-\textbf{Note 14 fixed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L679}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak corrected}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Given any suggestion, the law of the opponent's action is an optimal strategy of the opponent. \\
-\addlinespace[5pt]
-\textbf{Not covered} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof. \\
-\bottomrule
-\end{tabularx}
-\rowcolors{1}{}{}
-
-\medskip
+\Needspace{0.4\textheight}
 \section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
 \renewcommand{\arraystretch}{1.35}
 \rowcolors{2}{bpRowAlt}{white}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-7.6cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \rowcolor{bpLibFill}
 \textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
 \midrule
+\endhead
+\bottomrule
+\endfoot
 \textbf{Probability spaces} & \textbf{Paper:} $\Gamma$ and $\Omega$ are finite.\newline \textbf{Lean:} Laws are finitely supported ({\footnotesize\texttt{StdSimplex $\mathbb{R}$ $\Omega$}}) on an arbitrary set; the space in the definition of a correlated equilibrium distribution is {\footnotesize\texttt{Fin n}}. & Contains the finite case. Priors that are not finitely supported are not covered. \\
 \addlinespace[5pt]
 \textbf{Zero-probability cells} & \textbf{Paper:} Conditional expectation given the information cell, with no convention for null cells.\newline \textbf{Lean:} {\footnotesize\texttt{IsRationalAt}} holds automatically at a state whose cell has prior probability zero. & Weakest reading of the hypothesis in the Main Theorem. The converse is given with all states of positive probability. \\
@@ -273,19 +286,17 @@
 \textbf{Common knowledge theorem} & \textbf{Paper:} Section 4(h) argues in words that one may restrict the model to the smallest common knowledge event.\newline \textbf{Lean:} The prior is conditioned on that event, and the true state is assumed to have positive prior probability. & The conclusion is about the conditional law of actions, not the law under the original prior. \\
 \addlinespace[5pt]
 \textbf{Zero-sum sign convention} & \textbf{Paper:} Payoffs to the row player.\newline \textbf{Lean:} GameTheoryLib's {\footnotesize\texttt{ZeroSumGame}} uses costs of the row player, so the matrix enters with a minus sign. & Only a change of sign; optimal pairs are the saddle points of the mixed extension. \\
-\bottomrule
-\end{tabularx}
+\end{longtable}
 \rowcolors{1}{}{}
 
-\medskip
-\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
 \textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
 
 \medskip
 \textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
 \end{tcolorbox}
 
-\clearpage
+\Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
 {\small\textbf{Audit protocol:} A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND\_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
@@ -405,10 +416,13 @@ A second AI session read the file without comments and with neutral names (for e
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
 \rowcolors{2}{bpRowAlt}{white}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.2cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{5.2cm}@{}}
 \rowcolor{bpLibFill}
 \textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
 \midrule
+\endhead
+\bottomrule
+\endfoot
 Def. 2.1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L87}{\texttt{Aum87.\allowbreak is\allowbreak CEDistribution\_\allowbreak iff}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:87} \\
 Prop. 2.3 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L98}{\texttt{Aum87.\allowbreak proposition\_\allowbreak 2\_\allowbreak 3}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:98} \\
 Info. system & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L146}{\texttt{Aum87.\allowbreak Information\allowbreak System}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:146} \\
@@ -422,9 +436,17 @@ Figs. 4--5 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum8
 Figs. 6--7 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L562}{\texttt{Aum87.\allowbreak figure7\_\allowbreak not\_\allowbreak is\allowbreak CEDistribution}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:562} \\
 Footnote 14 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L661}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak counterexample}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:661} \\
 Note 14 fixed & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L679}{\texttt{Aum87.\allowbreak footnote14\_\allowbreak corrected}} & \texttt{papers/\allowbreak Aum87/\allowbreak Aum87.\allowbreak lean:679} \\
-\bottomrule
-\end{tabularx}
+\end{longtable}
 \rowcolors{1}{}{}
 
+
+\normalsize
+\Needspace{0.25\textheight}
+\phantomsection\label{sec:references}
+\begin{thebibliography}{9}
+\bibitem{gametheorylib} Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. \emph{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}. Version 0.1.0, commit ccfc6ade, 2026. \href{https://doi.org/10.5281/zenodo.25460552}{doi:10.5281/zenodo.25460552}. \url{https://github.com/GameTheoryLib/GameTheoryLib}.
+\bibitem{paper} Robert J. Aumann. Correlated Equilibrium as an Expression of Bayesian Rationality. \emph{Econometrica} 55(1), 1--18, 1987. \href{https://doi.org/10.2307/1911154}{doi:10.2307/1911154}.
+\bibitem{formalization} Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. \emph{Lean 4 formalization of ``Correlated Equilibrium as an Expression of Bayesian Rationality''}. \url{https://github.com/GameTheoryLib/papers}.
+\end{thebibliography}
 
 \end{document}
