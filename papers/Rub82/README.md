@@ -4,7 +4,7 @@
 
 Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaining Model*, Econometrica, 50(1), 97–109, (1982), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
-[DOI](https://doi.org/10.2307/1912531) · [Interactive Audit Report](AUDIT_REPORT.html) · [Interactive Blueprint Graph](dep_graph.html) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
+[DOI](https://doi.org/10.2307/1912531) · [Interactive Audit Report](https://gametheorylib.org/papers/Rub82/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/Rub82/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
 
 ## Formalization scorecard
 
@@ -15,10 +15,10 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 ## Audit provenance & disclosure
 
 - **Paper version audited:** Published version, Econometrica 50(1), 97–109, January 1982 (scanned PDF) *(audited 2026-12-29)*
-- **Formalization model / tooling:** Claude Opus 5.6 (claude-opus-5-6)
-- **Blind audit model:** Claude Opus 5.6, separate agent without access to the paper or to code comments
-- **Human semantic review:** None. No human has reviewed this work yet.
-- **Non-vacuity witness:** `Rub82.main_theorem_half` — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.
+- **Formalization model / tooling:** Claude Opus 5.6
+- **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
+- **Human semantic review:** None yet. No human has reviewed this work.
+- **Non-vacuity witness:** [`Rub82.main_theorem_half`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212) — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.
 - **Errata / author status:** Found during formalization. Not reported to the author and not reviewed by a human.
 - **License:** Apache-2.0
 
@@ -44,9 +44,9 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 
 ## Dependency graph (classical Lean blueprint)
 
-[![Blueprint dependency graph](dep_graph.svg)](dep_graph.html)
+[![Blueprint dependency graph](dep_graph.svg)](https://gametheorylib.org/papers/Rub82/dep_graph.html)
 
-*Click the graph (or open [the interactive blueprint](dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
+*Click the graph (or open [the interactive blueprint](https://gametheorylib.org/papers/Rub82/dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
 
 > **Legend:** Rectangles = definitions & structures · Ellipses = theorems & lemmas · Green = proved as stated · Amber = proved with corrected hypothesis/formula · Red = refuted by counterexample · Dashed = out of scope · Purple = `GameTheoryLib` foundation.
 
@@ -54,33 +54,33 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 
 | Paper result | Status | Lean declaration | Notes |
 |---|---|---|---|
-| **Bargaining game** | ✅ Proved | `Rub82.outcome` | Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement. |
-| **Assumptions (A-1)–(A-5)** | 🔧 Proved (fixed) | `Rub82.Axioms` | Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions. |
-| **Nash equilibrium** | ✅ Proved | `Rub82.bargainingGame` | The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player. |
-| **Proposition (§3)** | ✅ Proved | `Rub82.nash_proposition` | Every partition is the outcome of some Nash equilibrium. |
-| **Perfect equilibrium** | ✅ Proved | `Rub82.IsPerfect` | The six conditions (P-1)–(P-6), after every sequence of rejected offers. |
-| **Subgame check** | ✅ Proved | `Rub82.IsPerfect.nash_subgame` | A perfect equilibrium is a Nash equilibrium after every history. |
-| **Agreement is reached** | ✅ Proved | `Rub82.IsPerfect.exists_agree` | No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it. |
-| **Lemma 1** | ✅ Proved | `Rub82.lemma1` | A better demand $b>a$ is countered by some $c\in B$. |
-| **Lemma 2** | ✅ Proved | `Rub82.lemma2` | The mirror image of Lemma 1 for player 2. |
-| **Lemma 3** | ✅ Proved | `Rub82.lemma3` | Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$. |
-| **Lemma 4** | ✅ Proved | `Rub82.lemma4` | The mirror image of Lemma 3 for player 2. |
-| **Candidate pairs** | ✅ Proved | `Rub82.Delta` | Pairs $(x,y)$ in which each player is just willing to accept today rather than wait. |
-| **Proposition 1** | ✅ Proved | `Rub82.proposition1` | Points of $\Delta$ give stationary perfect equilibria. |
-| **Proposition 2** | 🔧 Proved (fixed) | `Rub82.proposition2` | $\Delta$ is not empty, with continuity in both directions. |
-| **Proposition 3** | 🔧 Proved (fixed) | `Rub82.proposition3` | $\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions. |
-| **Proposition 4** | 🔧 Proved (fixed) | `Rub82.proposition4` | Every perfect equilibrium partition comes from $\Delta$. |
-| **Theorem** | 🔧 Proved (fixed) | `Rub82.main_theorem` | $A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$. |
-| **Theorem, weaker assumptions** | ✅ Proved | `Rub82.main_theorem_weak` | The same conclusion when delay is costless for one of the players. |
-| **Theorem as printed** | ❌ Counterexample | `Rub82.printed_theorem_fails` | With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$. |
-| **Conclusion 1 (1)** | 🔧 Proved (fixed) | `Rub82.conclusion1_gt` | If $c_1>c_2$, the only equilibrium partition is $\min(c_2,1)$. |
-| **Conclusion 1 (2)** | 🔧 Proved (fixed) | `Rub82.conclusion1_eq` | If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$. |
-| **Conclusion 1 (3)** | ✅ Proved | `Rub82.conclusion1_lt` | If $c_1<c_2$, player 1 gets the whole pie. |
-| **Conclusion 2** | 🔧 Proved (fixed) | `Rub82.conclusion2` | With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$. |
-| **Immediate agreement** | ✅ Proved | `Rub82.immediate_agreement` | If $A\cap B=\emptyset$, agreement comes in the first period. |
-| **Delayed agreement (§6)** | 🔧 Proved (fixed) | `Rub82.delayed_agreement` | With equal costs, some perfect equilibria waste one period. |
-| **Example: factors 1/2** | ✅ Proved | `Rub82.main_theorem_half` | The Theorem applied to a concrete game: player 1 gets two thirds. |
-| **Example (§3)** | ✅ Proved | `Rub82.half_not_perfect` | The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$. |
+| **Bargaining game** | ✅ Proved | [`Rub82.outcome`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L132) | Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement. |
+| **Assumptions (A-1)–(A-5)** | 🔧 Proved (fixed) | [`Rub82.Axioms`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L217) | Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions. |
+| **Nash equilibrium** | ✅ Proved | [`Rub82.bargainingGame`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L323) | The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player. |
+| **Proposition (§3)** | ✅ Proved | [`Rub82.nash_proposition`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L998) | Every partition is the outcome of some Nash equilibrium. |
+| **Perfect equilibrium** | ✅ Proved | [`Rub82.IsPerfect`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L141) | The six conditions (P-1)–(P-6), after every sequence of rejected offers. |
+| **Subgame check** | ✅ Proved | [`Rub82.IsPerfect.nash_subgame`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1043) | A perfect equilibrium is a Nash equilibrium after every history. |
+| **Agreement is reached** | ✅ Proved | [`Rub82.IsPerfect.exists_agree`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L717) | No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it. |
+| **Lemma 1** | ✅ Proved | [`Rub82.lemma1`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L807) | A better demand $b>a$ is countered by some $c\in B$. |
+| **Lemma 2** | ✅ Proved | [`Rub82.lemma2`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L815) | The mirror image of Lemma 1 for player 2. |
+| **Lemma 3** | ✅ Proved | [`Rub82.lemma3`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L825) | Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$. |
+| **Lemma 4** | ✅ Proved | [`Rub82.lemma4`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L834) | The mirror image of Lemma 3 for player 2. |
+| **Candidate pairs** | ✅ Proved | [`Rub82.Delta`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L172) | Pairs $(x,y)$ in which each player is just willing to accept today rather than wait. |
+| **Proposition 1** | ✅ Proved | [`Rub82.proposition1`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L973) | Points of $\Delta$ give stationary perfect equilibria. |
+| **Proposition 2** | 🔧 Proved (fixed) | [`Rub82.proposition2`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1405) | $\Delta$ is not empty, with continuity in both directions. |
+| **Proposition 3** | 🔧 Proved (fixed) | [`Rub82.proposition3`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1415) | $\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions. |
+| **Proposition 4** | 🔧 Proved (fixed) | [`Rub82.proposition4`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1423) | Every perfect equilibrium partition comes from $\Delta$. |
+| **Theorem** | 🔧 Proved (fixed) | [`Rub82.main_theorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1494) | $A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$. |
+| **Theorem, weaker assumptions** | ✅ Proved | [`Rub82.main_theorem_weak`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1446) | The same conclusion when delay is costless for one of the players. |
+| **Theorem as printed** | ❌ Counterexample | [`Rub82.printed_theorem_fails`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2158) | With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$. |
+| **Conclusion 1 (1)** | 🔧 Proved (fixed) | [`Rub82.conclusion1_gt`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1743) | If $c_1>c_2$, the only equilibrium partition is $\min(c_2,1)$. |
+| **Conclusion 1 (2)** | 🔧 Proved (fixed) | [`Rub82.conclusion1_eq`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1767) | If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$. |
+| **Conclusion 1 (3)** | ✅ Proved | [`Rub82.conclusion1_lt`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1798) | If $c_1<c_2$, player 1 gets the whole pie. |
+| **Conclusion 2** | 🔧 Proved (fixed) | [`Rub82.conclusion2`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1820) | With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$. |
+| **Immediate agreement** | ✅ Proved | [`Rub82.immediate_agreement`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L844) | If $A\cap B=\emptyset$, agreement comes in the first period. |
+| **Delayed agreement (§6)** | 🔧 Proved (fixed) | [`Rub82.delayed_agreement`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1915) | With equal costs, some perfect equilibria waste one period. |
+| **Example: factors 1/2** | ✅ Proved | [`Rub82.main_theorem_half`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212) | The Theorem applied to a concrete game: player 1 gets two thirds. |
+| **Example (§3)** | ✅ Proved | [`Rub82.half_not_perfect`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2235) | The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$. |
 | **Time-varying preferences** | ⏭️ Out of scope | — | Remarks on models whose preferences depend on the period. |
 
 ## Verify locally

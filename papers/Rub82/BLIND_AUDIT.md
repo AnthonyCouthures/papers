@@ -190,3 +190,12 @@ The code does not say which fact fails. If $\mathrm{PEP}_1 = \Delta_1$, then $\m
 - **Conclusion 1.** The paper has $c_2$ where the code has $\min(c_2,1)$, and $c$ where the code has $\min(c,1)$. The two agree when costs are at most $1$.
 - **Conclusion 2.** The formula agrees. The paper also asks for one strictly positive factor, which the code does not need.
 - **Delayed agreement.** The code follows the definition of $\varepsilon$ on p. 107. The inequality in the discussion on p. 108 has the opposite sign and is a misprint.
+
+## 7. Second blind reading
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 5. It checked the timing and parity of all six equilibrium conditions, solved the equations of both families again, and rebuilt the counterexample by hand. It found no error. It added these remarks:
+
+- The step from perfect equilibrium to Nash equilibrium in every subgame assumes that comparisons survive a common delay of any length. This does not follow from (A-1) to (A-5) as printed, but both families satisfy it.
+- The counterexample shows that two parts of the printed Theorem cannot both hold. It does not say which one fails.
+- The hypotheses of the example of delayed agreement force $c\le 1/3$.
+- Only pure strategies are considered, as in the paper.
