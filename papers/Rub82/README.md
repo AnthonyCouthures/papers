@@ -17,9 +17,9 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 - **Paper version audited:** Published version, Econometrica 50(1), 97–109, January 1982 (scanned PDF) *(audited 2026-12-29)*
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
-- **Human semantic review:** None yet. No human has reviewed this work.
+- **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
 - **Non-vacuity witness:** [`Rub82.main_theorem_half`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212) — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.
-- **Errata / author status:** Found during formalization. Not reported to the author and not reviewed by a human.
+- **Errata / author status:** Found during formalization. Not reported to the author and not checked against the paper by a human.
 - **License:** Apache-2.0
 
 ## Audit findings

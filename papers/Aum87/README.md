@@ -17,9 +17,9 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 - **Paper version audited:** Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987) *(audited 2026-12-29)*
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
-- **Human semantic review:** None yet. No human has reviewed this work.
+- **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
 - **Non-vacuity witness:** [`Aum87.chicken_mainTheorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476) — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).
-- **Errata / author status:** Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.
+- **Errata / author status:** Found by the AI formalizer and checked in Lean. Not checked against the paper by a human and not sent to the author or the journal.
 - **License:** Apache-2.0
 
 ## Audit findings

@@ -1,6 +1,6 @@
 # Blind LaTeX Audit (Aum87)
 
-A separate AI session wrote this translation from the Lean code with all comments removed. It had no access to the paper. The formalizing session then compared it with the paper, shortened it and added Section 5. No human has reviewed it yet. Lean names appear in parentheses.
+A separate AI session wrote this translation from the Lean code with all comments removed. It had no access to the paper. The formalizing session then compared it with the paper, shortened it and added Section 5. No human has checked it against the paper. Lean names appear in parentheses.
 
 ## 1. Definitions
 
