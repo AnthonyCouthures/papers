@@ -7,13 +7,14 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{longtable}
+\usepackage{needspace}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage[table]{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning}
-\usepackage[colorlinks=true,linkcolor=bpPlum,urlcolor=bpAccent]{hyperref}
+\usepackage[colorlinks=true,linkcolor=bpPlum,citecolor=bpPlum,urlcolor=bpAccent]{hyperref}
 
 \definecolor{bpPlum}{HTML}{4D227A}
 \definecolor{bpAccent}{HTML}{9C1963}
@@ -44,11 +45,14 @@
 
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{\medskipamount}
 
 \title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
 \textbf{Perfect Equilibrium in a Bargaining Model}}
 \author{Ariel Rubinstein\\{\small\emph{Econometrica, 50(1), 97--109, (1982)}}}
-\date{{\small Formalized by Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}}
+\date{\small Formalized by: Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor\\[2pt]
+Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 
 \begin{document}
 \sloppy
@@ -61,15 +65,15 @@
 \textbf{Scorecard:} & 17 proved as stated $\cdot$ 9 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 3 discrepancies $\cdot$ 1 strengthening $\cdot$ 2 routine cases completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
-\textbf{Paper edition:} & Published version, Econometrica 50(1), 97--109, January 1982 (scanned PDF) (audited 2026-12-29) \\
+\textbf{Paper edition:} & Published version, Econometrica 50(1), 97--109, January 1982 (scanned PDF)~\cite{paper} (audited 2026-12-29) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
 \textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}} --- Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found during formalization. Not reported to the author and not reviewed by a human. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Rub82/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Rub82/AUDIT_REPORT.html}{Interactive HTML Report} \\
-\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
 \textbf{Paper DOI:} & \href{https://doi.org/10.2307/1912531}{\texttt{10.2307/1912531}} \\
-\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})} $\cdot$ \hyperref[sec:references]{References (p.~\pageref{sec:references})}} \\
 \end{tabularx}
 \end{tcolorbox}
 
@@ -181,21 +185,94 @@
 \end{tikzpicture}
 \end{center}
 
-\clearpage
+\Needspace{0.3\textheight}
+\section*{Summary of Verified Paper Results}\label{sec:map}
+{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.1cm-4\tabcolsep\relax}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leavevmode\phantomsection\label{result:1}\textbf{Bargaining game}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L132}{\texttt{Rub82.\allowbreak outcome}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:2}\textbf{Assumptions (A-1)--(A-5)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L217}{\texttt{Rub82.\allowbreak Axioms}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:3}\textbf{Nash equilibrium}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L323}{\texttt{Rub82.\allowbreak bargaining\allowbreak Game}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:4}\textbf{Proposition (§3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L998}{\texttt{Rub82.\allowbreak nash\_\allowbreak proposition}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Every partition is the outcome of some Nash equilibrium. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:5}\textbf{Perfect equilibrium}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L141}{\texttt{Rub82.\allowbreak Is\allowbreak Perfect}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The six conditions (P-1)--(P-6), after every sequence of rejected offers. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:6}\textbf{Subgame check}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1043}{\texttt{nash\_\allowbreak subgame}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A perfect equilibrium is a Nash equilibrium after every history. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:7}\textbf{Agreement is reached}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L717}{\texttt{exists\_\allowbreak agree}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:4]{Finding 4 (p.~\pageref{finding:4})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:8}\textbf{Lemma 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L807}{\texttt{Rub82.\allowbreak lemma1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A better demand $b>a$ is countered by some $c\in B$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:9}\textbf{Lemma 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L815}{\texttt{Rub82.\allowbreak lemma2}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The mirror image of Lemma 1 for player 2. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:10}\textbf{Lemma 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L825}{\texttt{Rub82.\allowbreak lemma3}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:11}\textbf{Lemma 4}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L834}{\texttt{Rub82.\allowbreak lemma4}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The mirror image of Lemma 3 for player 2. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:12}\textbf{Candidate pairs}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L172}{\texttt{Rub82.\allowbreak Delta}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Pairs $(x,y)$ in which each player is just willing to accept today rather than wait. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:13}\textbf{Proposition 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L973}{\texttt{Rub82.\allowbreak proposition1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Points of $\Delta$ give stationary perfect equilibria. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:14}\textbf{Proposition 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1405}{\texttt{Rub82.\allowbreak proposition2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $\Delta$ is not empty, with continuity in both directions. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:15}\textbf{Proposition 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1415}{\texttt{Rub82.\allowbreak proposition3}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:16}\textbf{Proposition 4}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1423}{\texttt{Rub82.\allowbreak proposition4}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Every perfect equilibrium partition comes from $\Delta$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:17}\textbf{Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1494}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:18}\textbf{Theorem, weaker assumptions}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1446}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak weak}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The same conclusion when delay is costless for one of the players.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:6]{Finding 6 (p.~\pageref{finding:6})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:19}\textbf{Theorem as printed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2158}{\texttt{Rub82.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:20}\textbf{Conclusion 1 (1)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1743}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak gt}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If $c_1>c_2$, the only equilibrium partition is $\min(c_2,1)$.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:21}\textbf{Conclusion 1 (2)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1767}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak eq}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:22}\textbf{Conclusion 1 (3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1798}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak lt}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If $c_1<c_2$, player 1 gets the whole pie. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:23}\textbf{Conclusion 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1820}{\texttt{Rub82.\allowbreak conclusion2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:24}\textbf{Immediate agreement}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L844}{\texttt{Rub82.\allowbreak immediate\_\allowbreak agreement}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If $A\cap B=\emptyset$, agreement comes in the first period. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:25}\textbf{Delayed agreement (§6)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1915}{\texttt{Rub82.\allowbreak delayed\_\allowbreak agreement}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With equal costs, some perfect equilibria waste one period.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:5]{Finding 5 (p.~\pageref{finding:5})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:26}\textbf{Example: factors 1/2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Theorem applied to a concrete game: player 1 gets two thirds. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:27}\textbf{Example (§3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2235}{\texttt{Rub82.\allowbreak half\_\allowbreak not\_\allowbreak perfect}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:28}\textbf{Time-varying preferences} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & Remarks on models whose preferences depend on the period. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\Needspace{0.3\textheight}
 \section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
-{\small\color{bpMuted} All items below are stated in the paper's own mathematical notation; formal Lean witnesses appear in each card footer.}
+{\small\color{bpMuted} Each finding explains a result in the table above, in the paper's own notation. Formal Lean witnesses appear in each card footer.}
 
 \medskip
 \begin{tcolorbox}[
-  colback=bpCounterBg, colframe=bpCounterStroke,
+  colback=bpFixedBg, colframe=bpCounterStroke,
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Continuity (A-4) must hold in both directions},
+  title={\sffamily\bfseries Finding 1: Continuity (A-4) must hold in both directions},
+  phantomlabel={finding:1},
   subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{(A-4), p. 101; Propositions 2--3 and Theorem, pp. 105--106 $\cdot$ Counterexample proved}
+\tcbsubtitle{(A-4), p. 101; Propositions 2--3 and Theorem, pp. 105--106 $\cdot$ Counterexample proved $\cdot$ \hyperref[result:19]{Table entry: Theorem as printed}}
 \textbf{Printed in paper:} (A-4) is stated in one direction: if $r_n\to r$ and $(r_n,t_1)\succsim_i(s,t_2)$ for all $n$, then $(r,t_1)\succsim_i(s,t_2)$. The Theorem then claims that $A=\Delta_1$ is a closed interval.
 
 \medskip
@@ -214,11 +291,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Conclusion 1 (1) needs a cost of at most 1},
+  title={\sffamily\bfseries Finding 2: Conclusion 1 (1) needs a cost of at most 1},
+  phantomlabel={finding:2},
   subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Conclusion 1, p. 107 $\cdot$ Discrepancy / extra hypothesis}
+\tcbsubtitle{Conclusion 1, p. 107 $\cdot$ Discrepancy / extra hypothesis $\cdot$ \hyperref[result:20]{Table entry: Conclusion 1 (1)}}
 \textbf{Printed in paper:} If $c_1>c_2$, then $c_2$ is the only perfect equilibrium partition.
 
 \medskip
@@ -237,11 +315,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries A discounting factor of 1 is outside the assumptions},
+  title={\sffamily\bfseries Finding 3: A discounting factor of 1 is outside the assumptions},
+  phantomlabel={finding:3},
   subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Family II, p. 101; Conclusion 2, p. 108 $\cdot$ Routine case completed}
+\tcbsubtitle{Family II, p. 101; Conclusion 2, p. 108 $\cdot$ Routine case completed $\cdot$ \hyperref[result:23]{Table entry: Conclusion 2}}
 \textbf{Omitted in paper proof:} Family II allows $0<\delta_i\le 1$ and is said to satisfy the assumptions. Conclusion 2 only asks that one factor be below 1.
 
 \medskip
@@ -260,11 +339,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Every perfect equilibrium must be shown to reach agreement},
+  title={\sffamily\bfseries Finding 4: Every perfect equilibrium must be shown to reach agreement},
+  phantomlabel={finding:4},
   subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Lemmas 1--4, pp. 103--104 $\cdot$ Routine case completed}
+\tcbsubtitle{Lemmas 1--4, pp. 103--104 $\cdot$ Routine case completed $\cdot$ \hyperref[result:7]{Table entry: Agreement is reached}}
 \textbf{Omitted in paper proof:} The proofs use the agreed partition and its date in a continuation game. Section 4 says that (A-1) and (A-2) are enough.
 
 \medskip
@@ -283,11 +363,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries Reversed sign in the example of delayed agreement},
+  title={\sffamily\bfseries Finding 5: Reversed sign in the example of delayed agreement},
+  phantomlabel={finding:5},
   subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{§6, p. 108 $\cdot$ Discrepancy / extra hypothesis}
+\tcbsubtitle{§6, p. 108 $\cdot$ Discrepancy / extra hypothesis $\cdot$ \hyperref[result:25]{Table entry: Delayed agreement (§6)}}
 \textbf{Printed in paper:} The discussion of the example says that $\varepsilon(s^1)\ge s^1-c$ and that the last restriction is $x_0\ge 2c$.
 
 \medskip
@@ -306,11 +387,12 @@
   colbacklower=white,
   boxrule=0.8pt, arc=3.5pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
-  title={\sffamily\bfseries The Theorem holds under weaker assumptions},
+  title={\sffamily\bfseries Finding 6: The Theorem holds under weaker assumptions},
+  phantomlabel={finding:6},
   subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Theorem, p. 106 $\cdot$ Strengthening (weaker hypothesis)}
+\tcbsubtitle{Theorem, p. 106 $\cdot$ Strengthening (weaker hypothesis) $\cdot$ \hyperref[result:18]{Table entry: Theorem, weaker assumptions}}
 \textbf{Stated in paper:} Both players satisfy (A-1)--(A-5), including strict impatience and stationarity.
 
 \medskip
@@ -323,84 +405,17 @@
 \end{tcolorbox}
 
 
-\clearpage
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration.}
-
-\medskip
-\renewcommand{\arraystretch}{1.35}
-\rowcolors{2}{bpRowAlt}{white}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.1cm-4\tabcolsep\relax}@{}}
-\rowcolor{bpLibFill}
-\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
-\midrule
-\textbf{Bargaining game}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L132}{\texttt{Rub82.\allowbreak outcome}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement. \\
-\addlinespace[5pt]
-\textbf{Assumptions (A-1)--(A-5)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L217}{\texttt{Rub82.\allowbreak Axioms}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions. \\
-\addlinespace[5pt]
-\textbf{Nash equilibrium}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L323}{\texttt{Rub82.\allowbreak bargaining\allowbreak Game}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player. \\
-\addlinespace[5pt]
-\textbf{Proposition (§3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L998}{\texttt{Rub82.\allowbreak nash\_\allowbreak proposition}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Every partition is the outcome of some Nash equilibrium. \\
-\addlinespace[5pt]
-\textbf{Perfect equilibrium}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L141}{\texttt{Rub82.\allowbreak Is\allowbreak Perfect}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The six conditions (P-1)--(P-6), after every sequence of rejected offers. \\
-\addlinespace[5pt]
-\textbf{Subgame check}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1043}{\texttt{nash\_\allowbreak subgame}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A perfect equilibrium is a Nash equilibrium after every history. \\
-\addlinespace[5pt]
-\textbf{Agreement is reached}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L717}{\texttt{exists\_\allowbreak agree}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it. \\
-\addlinespace[5pt]
-\textbf{Lemma 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L807}{\texttt{Rub82.\allowbreak lemma1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A better demand $b>a$ is countered by some $c\in B$. \\
-\addlinespace[5pt]
-\textbf{Lemma 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L815}{\texttt{Rub82.\allowbreak lemma2}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The mirror image of Lemma 1 for player 2. \\
-\addlinespace[5pt]
-\textbf{Lemma 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L825}{\texttt{Rub82.\allowbreak lemma3}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$. \\
-\addlinespace[5pt]
-\textbf{Lemma 4}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L834}{\texttt{Rub82.\allowbreak lemma4}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The mirror image of Lemma 3 for player 2. \\
-\addlinespace[5pt]
-\textbf{Candidate pairs}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L172}{\texttt{Rub82.\allowbreak Delta}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Pairs $(x,y)$ in which each player is just willing to accept today rather than wait. \\
-\addlinespace[5pt]
-\textbf{Proposition 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L973}{\texttt{Rub82.\allowbreak proposition1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Points of $\Delta$ give stationary perfect equilibria. \\
-\addlinespace[5pt]
-\textbf{Proposition 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1405}{\texttt{Rub82.\allowbreak proposition2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $\Delta$ is not empty, with continuity in both directions. \\
-\addlinespace[5pt]
-\textbf{Proposition 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1415}{\texttt{Rub82.\allowbreak proposition3}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions. \\
-\addlinespace[5pt]
-\textbf{Proposition 4}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1423}{\texttt{Rub82.\allowbreak proposition4}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Every perfect equilibrium partition comes from $\Delta$. \\
-\addlinespace[5pt]
-\textbf{Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1494}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & $A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$. \\
-\addlinespace[5pt]
-\textbf{Theorem, weaker assumptions}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1446}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak weak}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The same conclusion when delay is costless for one of the players. \\
-\addlinespace[5pt]
-\textbf{Theorem as printed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2158}{\texttt{Rub82.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$. \\
-\addlinespace[5pt]
-\textbf{Conclusion 1 (1)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1743}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak gt}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If $c_1>c_2$, the only equilibrium partition is $\min(c_2,1)$. \\
-\addlinespace[5pt]
-\textbf{Conclusion 1 (2)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1767}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak eq}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$. \\
-\addlinespace[5pt]
-\textbf{Conclusion 1 (3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1798}{\texttt{Rub82.\allowbreak conclusion1\_\allowbreak lt}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If $c_1<c_2$, player 1 gets the whole pie. \\
-\addlinespace[5pt]
-\textbf{Conclusion 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1820}{\texttt{Rub82.\allowbreak conclusion2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$. \\
-\addlinespace[5pt]
-\textbf{Immediate agreement}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L844}{\texttt{Rub82.\allowbreak immediate\_\allowbreak agreement}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If $A\cap B=\emptyset$, agreement comes in the first period. \\
-\addlinespace[5pt]
-\textbf{Delayed agreement (§6)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1915}{\texttt{Rub82.\allowbreak delayed\_\allowbreak agreement}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With equal costs, some perfect equilibria waste one period. \\
-\addlinespace[5pt]
-\textbf{Example: factors 1/2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Theorem applied to a concrete game: player 1 gets two thirds. \\
-\addlinespace[5pt]
-\textbf{Example (§3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2235}{\texttt{Rub82.\allowbreak half\_\allowbreak not\_\allowbreak perfect}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$. \\
-\addlinespace[5pt]
-\textbf{Time-varying preferences} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & Remarks on models whose preferences depend on the period. \\
-\bottomrule
-\end{longtable}
-\rowcolors{1}{}{}
-
-\medskip
+\Needspace{0.4\textheight}
 \section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
 \renewcommand{\arraystretch}{1.35}
 \rowcolors{2}{bpRowAlt}{white}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-7.6cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \rowcolor{bpLibFill}
 \textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
 \midrule
+\endhead
+\bottomrule
+\endfoot
 \textbf{Strategies} & \textbf{Paper:} $F$ and $G$ are sequences of functions whose type depends on the parity of the period.\newline \textbf{Lean:} One type for both roles: a proposal and an answer after every list of rejected offers ({\footnotesize\texttt{Strategy}}). & The coordinates of the wrong parity are never read, so outcomes and equilibria are the same. \\
 \addlinespace[5pt]
 \textbf{Continuity (A-4)} & \textbf{Paper:} One direction is printed. The proofs use both.\newline \textbf{Lean:} {\footnotesize\texttt{Axioms}} asks for both. {\footnotesize\texttt{PrintedAxioms}} keeps the printed form and is used for Proposition 1, the §3 Proposition and the counterexample. & Needed for the Theorem, as the counterexample shows. \\
@@ -412,19 +427,17 @@
 \textbf{Stationarity across several periods} & \textbf{Paper:} After (A-3) the paper uses $(r,T)\succsim_i(s,0)$ for every gap $T$.\newline \textbf{Lean:} A separate hypothesis {\footnotesize\texttt{ShiftInvariant}}, used only for the subgame check and the delay example. & Both families satisfy it. The Theorem does not use it. \\
 \addlinespace[5pt]
 \textbf{Link with the library} & \textbf{Paper:} An infinite game with ordinal preferences.\newline \textbf{Lean:} Each subgame is a {\footnotesize\texttt{TwoPlayerGame}} with ranked outcomes as payoffs, and Nash equilibrium is the library's. & The library's extensive games are finite trees with real payoffs, so they do not apply. \\
-\bottomrule
-\end{tabularx}
+\end{longtable}
 \rowcolors{1}{}{}
 
-\medskip
-\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
 \textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
 
 \medskip
 \textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
 \end{tcolorbox}
 
-\clearpage
+\Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
 {\small\textbf{Audit protocol:} Sections 1--5 were written by a separate Claude Opus 5.6 agent that saw only the Lean code with comments and proofs removed, not the paper. Section 6 compares the result with the paper and was written by the formalizing agent. No human has checked either. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
@@ -656,10 +669,13 @@ A second AI session read the file without comments and with neutral names, so no
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
 \rowcolors{2}{bpRowAlt}{white}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.2cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{5.2cm}@{}}
 \rowcolor{bpLibFill}
 \textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
 \midrule
+\endhead
+\bottomrule
+\endfoot
 Bargaining game & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L132}{\texttt{Rub82.\allowbreak outcome}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:132} \\
 Assumptions (A-1)--(A-5) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L217}{\texttt{Rub82.\allowbreak Axioms}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:217} \\
 Nash equilibrium & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L323}{\texttt{Rub82.\allowbreak bargaining\allowbreak Game}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:323} \\
@@ -687,9 +703,17 @@ Immediate agreement & \href{https://github.com/GameTheoryLib/papers/blob/main/pa
 Delayed agreement (§6) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L1915}{\texttt{Rub82.\allowbreak delayed\_\allowbreak agreement}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:1915} \\
 Example: factors 1/2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:2212} \\
 Example (§3) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2235}{\texttt{Rub82.\allowbreak half\_\allowbreak not\_\allowbreak perfect}} & \texttt{papers/\allowbreak Rub82/\allowbreak Rub82.\allowbreak lean:2235} \\
-\bottomrule
-\end{tabularx}
+\end{longtable}
 \rowcolors{1}{}{}
 
+
+\normalsize
+\Needspace{0.25\textheight}
+\phantomsection\label{sec:references}
+\begin{thebibliography}{9}
+\bibitem{gametheorylib} Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. \emph{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}. Version 0.1.0, commit ccfc6ade, 2026. \href{https://doi.org/10.5281/zenodo.25460552}{doi:10.5281/zenodo.25460552}. \url{https://github.com/GameTheoryLib/GameTheoryLib}.
+\bibitem{paper} Ariel Rubinstein. Perfect Equilibrium in a Bargaining Model. \emph{Econometrica} 50(1), 97--109, 1982. \href{https://doi.org/10.2307/1912531}{doi:10.2307/1912531}.
+\bibitem{formalization} Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. \emph{Lean 4 formalization of ``Perfect Equilibrium in a Bargaining Model''}. \url{https://github.com/GameTheoryLib/papers}.
+\end{thebibliography}
 
 \end{document}

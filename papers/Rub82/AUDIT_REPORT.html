@@ -139,6 +139,10 @@
     .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
     .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
     .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-back { font-size: .8rem; margin-left: auto }
+    .finding-links { white-space: nowrap; font-size: .84rem; color: var(--muted) }
+    .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
+    .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
     .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
     .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
     .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
@@ -274,7 +278,8 @@
         <span>Audited 2026-12-29</span>
         <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
         <span>License <code>Apache-2.0</code></span>
-        <span>Formalized by <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
         <a href="https://doi.org/10.2307/1912531" target="_blank" rel="noopener">DOI ↗</a>
         <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
       </div>
@@ -566,6 +571,183 @@
       </div>
     </section>
 
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr id="result-1">
+      <td><button type="button" class="row-node-btn" data-open-node="model">Bargaining game</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L132" target="_blank" rel="noopener"><code>Rub82.outcome</code></a></td>
+      <td>Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement.</td>
+    </tr>
+<tr id="result-2">
+      <td><button type="button" class="row-node-btn" data-open-node="prefs">Assumptions (A-1)–(A-5)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L217" target="_blank" rel="noopener"><code>Rub82.Axioms</code></a></td>
+      <td>Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions.</td>
+    </tr>
+<tr id="result-3">
+      <td><button type="button" class="row-node-btn" data-open-node="nash">Nash equilibrium</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L323" target="_blank" rel="noopener"><code>Rub82.bargainingGame</code></a></td>
+      <td>The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player.</td>
+    </tr>
+<tr id="result-4">
+      <td><button type="button" class="row-node-btn" data-open-node="nashprop">Proposition (§3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L998" target="_blank" rel="noopener"><code>Rub82.nash_proposition</code></a></td>
+      <td>Every partition is the outcome of some Nash equilibrium.</td>
+    </tr>
+<tr id="result-5">
+      <td><button type="button" class="row-node-btn" data-open-node="pe">Perfect equilibrium</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L141" target="_blank" rel="noopener"><code>Rub82.IsPerfect</code></a></td>
+      <td>The six conditions (P-1)–(P-6), after every sequence of rejected offers.</td>
+    </tr>
+<tr id="result-6">
+      <td><button type="button" class="row-node-btn" data-open-node="sub">Subgame check</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1043" target="_blank" rel="noopener"><code>Rub82.IsPerfect.nash_subgame</code></a></td>
+      <td>A perfect equilibrium is a Nash equilibrium after every history.</td>
+    </tr>
+<tr id="result-7">
+      <td><button type="button" class="row-node-btn" data-open-node="agree">Agreement is reached</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L717" target="_blank" rel="noopener"><code>Rub82.IsPerfect.exists_agree</code></a></td>
+      <td>No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it. <span class="finding-links">See <a href="#erratum-disagreement">Finding 4</a>.</span></td>
+    </tr>
+<tr id="result-8">
+      <td><button type="button" class="row-node-btn" data-open-node="l1">Lemma 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L807" target="_blank" rel="noopener"><code>Rub82.lemma1</code></a></td>
+      <td>A better demand $b&gt;a$ is countered by some $c\in B$.</td>
+    </tr>
+<tr id="result-9">
+      <td><button type="button" class="row-node-btn" data-open-node="l2">Lemma 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L815" target="_blank" rel="noopener"><code>Rub82.lemma2</code></a></td>
+      <td>The mirror image of Lemma 1 for player 2.</td>
+    </tr>
+<tr id="result-10">
+      <td><button type="button" class="row-node-btn" data-open-node="l3">Lemma 3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L825" target="_blank" rel="noopener"><code>Rub82.lemma3</code></a></td>
+      <td>Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$.</td>
+    </tr>
+<tr id="result-11">
+      <td><button type="button" class="row-node-btn" data-open-node="l4">Lemma 4</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L834" target="_blank" rel="noopener"><code>Rub82.lemma4</code></a></td>
+      <td>The mirror image of Lemma 3 for player 2.</td>
+    </tr>
+<tr id="result-12">
+      <td><button type="button" class="row-node-btn" data-open-node="delta">Candidate pairs</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L172" target="_blank" rel="noopener"><code>Rub82.Delta</code></a></td>
+      <td>Pairs $(x,y)$ in which each player is just willing to accept today rather than wait.</td>
+    </tr>
+<tr id="result-13">
+      <td><button type="button" class="row-node-btn" data-open-node="p1">Proposition 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L973" target="_blank" rel="noopener"><code>Rub82.proposition1</code></a></td>
+      <td>Points of $\Delta$ give stationary perfect equilibria.</td>
+    </tr>
+<tr id="result-14">
+      <td><button type="button" class="row-node-btn" data-open-node="p2">Proposition 2</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1405" target="_blank" rel="noopener"><code>Rub82.proposition2</code></a></td>
+      <td>$\Delta$ is not empty, with continuity in both directions.</td>
+    </tr>
+<tr id="result-15">
+      <td><button type="button" class="row-node-btn" data-open-node="p3">Proposition 3</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1415" target="_blank" rel="noopener"><code>Rub82.proposition3</code></a></td>
+      <td>$\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions.</td>
+    </tr>
+<tr id="result-16">
+      <td><button type="button" class="row-node-btn" data-open-node="p4">Proposition 4</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1423" target="_blank" rel="noopener"><code>Rub82.proposition4</code></a></td>
+      <td>Every perfect equilibrium partition comes from $\Delta$.</td>
+    </tr>
+<tr id="result-17">
+      <td><button type="button" class="row-node-btn" data-open-node="thm">Theorem</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1494" target="_blank" rel="noopener"><code>Rub82.main_theorem</code></a></td>
+      <td>$A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$.</td>
+    </tr>
+<tr id="result-18">
+      <td><button type="button" class="row-node-btn" data-open-node="thmweak">Theorem, weaker assumptions</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1446" target="_blank" rel="noopener"><code>Rub82.main_theorem_weak</code></a></td>
+      <td>The same conclusion when delay is costless for one of the players. <span class="finding-links">See <a href="#erratum-weaker">Finding 6</a>.</span></td>
+    </tr>
+<tr id="result-19">
+      <td><button type="button" class="row-node-btn" data-open-node="ctr">Theorem as printed</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2158" target="_blank" rel="noopener"><code>Rub82.printed_theorem_fails</code></a></td>
+      <td>With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$. <span class="finding-links">See <a href="#erratum-continuity">Finding 1</a>.</span></td>
+    </tr>
+<tr id="result-20">
+      <td><button type="button" class="row-node-btn" data-open-node="c1gt">Conclusion 1 (1)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1743" target="_blank" rel="noopener"><code>Rub82.conclusion1_gt</code></a></td>
+      <td>If $c_1&gt;c_2$, the only equilibrium partition is $\min(c_2,1)$. <span class="finding-links">See <a href="#erratum-large-cost">Finding 2</a>.</span></td>
+    </tr>
+<tr id="result-21">
+      <td><button type="button" class="row-node-btn" data-open-node="c1eq">Conclusion 1 (2)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1767" target="_blank" rel="noopener"><code>Rub82.conclusion1_eq</code></a></td>
+      <td>If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$.</td>
+    </tr>
+<tr id="result-22">
+      <td><button type="button" class="row-node-btn" data-open-node="c1lt">Conclusion 1 (3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1798" target="_blank" rel="noopener"><code>Rub82.conclusion1_lt</code></a></td>
+      <td>If $c_1&lt;c_2$, player 1 gets the whole pie.</td>
+    </tr>
+<tr id="result-23">
+      <td><button type="button" class="row-node-btn" data-open-node="c2">Conclusion 2</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1820" target="_blank" rel="noopener"><code>Rub82.conclusion2</code></a></td>
+      <td>With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$. <span class="finding-links">See <a href="#erratum-delta-one">Finding 3</a>.</span></td>
+    </tr>
+<tr id="result-24">
+      <td><button type="button" class="row-node-btn" data-open-node="imm">Immediate agreement</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L844" target="_blank" rel="noopener"><code>Rub82.immediate_agreement</code></a></td>
+      <td>If $A\cap B=\emptyset$, agreement comes in the first period.</td>
+    </tr>
+<tr id="result-25">
+      <td><button type="button" class="row-node-btn" data-open-node="delay">Delayed agreement (§6)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1915" target="_blank" rel="noopener"><code>Rub82.delayed_agreement</code></a></td>
+      <td>With equal costs, some perfect equilibria waste one period. <span class="finding-links">See <a href="#erratum-delay-sign">Finding 5</a>.</span></td>
+    </tr>
+<tr id="result-26">
+      <td><button type="button" class="row-node-btn" data-open-node="half">Example: factors 1/2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212" target="_blank" rel="noopener"><code>Rub82.main_theorem_half</code></a></td>
+      <td>The Theorem applied to a concrete game: player 1 gets two thirds.</td>
+    </tr>
+<tr id="result-27">
+      <td><button type="button" class="row-node-btn" data-open-node="ex">Example (§3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2235" target="_blank" rel="noopener"><code>Rub82.half_not_perfect</code></a></td>
+      <td>The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$.</td>
+    </tr>
+<tr id="result-28">
+      <td><button type="button" class="row-node-btn" data-open-node="gen">Time-varying preferences</button></td>
+      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
+      <td>—</td>
+      <td>Remarks on models whose preferences depend on the period.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="errata">
       <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
       <div class="findings-strip"><span class="pill tag-fixed">3 discrepancies / counterexamples</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">2 routine cases completed</span></div>
@@ -573,7 +755,8 @@
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">(A-4), p. 101; Propositions 2–3 and Theorem, pp. 105–106</span>
-        <h3>Continuity (A-4) must hold in both directions</h3>
+        <a class="erratum-back" href="#result-19">Table entry: Theorem as printed</a>
+        <h3>Finding 1: Continuity (A-4) must hold in both directions</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -607,7 +790,8 @@
       <header class="erratum-head">
         <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">Conclusion 1, p. 107</span>
-        <h3>Conclusion 1 (1) needs a cost of at most 1</h3>
+        <a class="erratum-back" href="#result-20">Table entry: Conclusion 1 (1)</a>
+        <h3>Finding 2: Conclusion 1 (1) needs a cost of at most 1</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -640,7 +824,8 @@
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Family II, p. 101; Conclusion 2, p. 108</span>
-        <h3>A discounting factor of 1 is outside the assumptions</h3>
+        <a class="erratum-back" href="#result-23">Table entry: Conclusion 2</a>
+        <h3>Finding 3: A discounting factor of 1 is outside the assumptions</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -672,7 +857,8 @@
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Lemmas 1–4, pp. 103–104</span>
-        <h3>Every perfect equilibrium must be shown to reach agreement</h3>
+        <a class="erratum-back" href="#result-7">Table entry: Agreement is reached</a>
+        <h3>Finding 4: Every perfect equilibrium must be shown to reach agreement</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -705,7 +891,8 @@
       <header class="erratum-head">
         <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">§6, p. 108</span>
-        <h3>Reversed sign in the example of delayed agreement</h3>
+        <a class="erratum-back" href="#result-25">Table entry: Delayed agreement (§6)</a>
+        <h3>Finding 5: Reversed sign in the example of delayed agreement</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -740,7 +927,8 @@
       <header class="erratum-head">
         <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
         <span class="erratum-ref">Theorem, p. 106</span>
-        <h3>The Theorem holds under weaker assumptions</h3>
+        <a class="erratum-back" href="#result-18">Table entry: Theorem, weaker assumptions</a>
+        <h3>Finding 6: The Theorem holds under weaker assumptions</h3>
       </header>
       <div class="erratum-grid">
         <div class="erratum-col">
@@ -768,183 +956,6 @@
       </div>
     </details>
     </article></div>
-    </section>
-
-    <section id="paper-map">
-      <h2>Paper-to-Lean Result Map</h2>
-      <div style="overflow-x:auto">
-        <table class="map-table">
-          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
-          <tbody><tr>
-      <td><button type="button" class="row-node-btn" data-open-node="model">Bargaining game</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L132" target="_blank" rel="noopener"><code>Rub82.outcome</code></a></td>
-      <td>Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="prefs">Assumptions (A-1)–(A-5)</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L217" target="_blank" rel="noopener"><code>Rub82.Axioms</code></a></td>
-      <td>Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="nash">Nash equilibrium</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L323" target="_blank" rel="noopener"><code>Rub82.bargainingGame</code></a></td>
-      <td>The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="nashprop">Proposition (§3)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L998" target="_blank" rel="noopener"><code>Rub82.nash_proposition</code></a></td>
-      <td>Every partition is the outcome of some Nash equilibrium.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="pe">Perfect equilibrium</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L141" target="_blank" rel="noopener"><code>Rub82.IsPerfect</code></a></td>
-      <td>The six conditions (P-1)–(P-6), after every sequence of rejected offers.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="sub">Subgame check</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1043" target="_blank" rel="noopener"><code>Rub82.IsPerfect.nash_subgame</code></a></td>
-      <td>A perfect equilibrium is a Nash equilibrium after every history.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="agree">Agreement is reached</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L717" target="_blank" rel="noopener"><code>Rub82.IsPerfect.exists_agree</code></a></td>
-      <td>No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="l1">Lemma 1</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L807" target="_blank" rel="noopener"><code>Rub82.lemma1</code></a></td>
-      <td>A better demand $b&gt;a$ is countered by some $c\in B$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="l2">Lemma 2</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L815" target="_blank" rel="noopener"><code>Rub82.lemma2</code></a></td>
-      <td>The mirror image of Lemma 1 for player 2.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="l3">Lemma 3</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L825" target="_blank" rel="noopener"><code>Rub82.lemma3</code></a></td>
-      <td>Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="l4">Lemma 4</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L834" target="_blank" rel="noopener"><code>Rub82.lemma4</code></a></td>
-      <td>The mirror image of Lemma 3 for player 2.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="delta">Candidate pairs</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L172" target="_blank" rel="noopener"><code>Rub82.Delta</code></a></td>
-      <td>Pairs $(x,y)$ in which each player is just willing to accept today rather than wait.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="p1">Proposition 1</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L973" target="_blank" rel="noopener"><code>Rub82.proposition1</code></a></td>
-      <td>Points of $\Delta$ give stationary perfect equilibria.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="p2">Proposition 2</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1405" target="_blank" rel="noopener"><code>Rub82.proposition2</code></a></td>
-      <td>$\Delta$ is not empty, with continuity in both directions.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="p3">Proposition 3</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1415" target="_blank" rel="noopener"><code>Rub82.proposition3</code></a></td>
-      <td>$\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="p4">Proposition 4</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1423" target="_blank" rel="noopener"><code>Rub82.proposition4</code></a></td>
-      <td>Every perfect equilibrium partition comes from $\Delta$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="thm">Theorem</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1494" target="_blank" rel="noopener"><code>Rub82.main_theorem</code></a></td>
-      <td>$A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="thmweak">Theorem, weaker assumptions</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1446" target="_blank" rel="noopener"><code>Rub82.main_theorem_weak</code></a></td>
-      <td>The same conclusion when delay is costless for one of the players.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="ctr">Theorem as printed</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2158" target="_blank" rel="noopener"><code>Rub82.printed_theorem_fails</code></a></td>
-      <td>With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="c1gt">Conclusion 1 (1)</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1743" target="_blank" rel="noopener"><code>Rub82.conclusion1_gt</code></a></td>
-      <td>If $c_1&gt;c_2$, the only equilibrium partition is $\min(c_2,1)$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="c1eq">Conclusion 1 (2)</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1767" target="_blank" rel="noopener"><code>Rub82.conclusion1_eq</code></a></td>
-      <td>If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="c1lt">Conclusion 1 (3)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1798" target="_blank" rel="noopener"><code>Rub82.conclusion1_lt</code></a></td>
-      <td>If $c_1&lt;c_2$, player 1 gets the whole pie.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="c2">Conclusion 2</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1820" target="_blank" rel="noopener"><code>Rub82.conclusion2</code></a></td>
-      <td>With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="imm">Immediate agreement</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L844" target="_blank" rel="noopener"><code>Rub82.immediate_agreement</code></a></td>
-      <td>If $A\cap B=\emptyset$, agreement comes in the first period.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="delay">Delayed agreement (§6)</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1915" target="_blank" rel="noopener"><code>Rub82.delayed_agreement</code></a></td>
-      <td>With equal costs, some perfect equilibria waste one period.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="half">Example: factors 1/2</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212" target="_blank" rel="noopener"><code>Rub82.main_theorem_half</code></a></td>
-      <td>The Theorem applied to a concrete game: player 1 gets two thirds.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="ex">Example (§3)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2235" target="_blank" rel="noopener"><code>Rub82.half_not_perfect</code></a></td>
-      <td>The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$.</td>
-    </tr>
-<tr>
-      <td><button type="button" class="row-node-btn" data-open-node="gen">Time-varying preferences</button></td>
-      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
-      <td>—</td>
-      <td>Remarks on models whose preferences depend on the period.</td>
-    </tr></tbody>
-        </table>
-      </div>
     </section>
 
     <section id="modeling-scope">
@@ -1290,6 +1301,15 @@ lake env lean Check.lean    # print axioms of headline theorems">Copy commands</
 lake build                  # verify 0 sorry (-EhasSorry)
 lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       </div>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol class="references">
+        <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit ccfc6ade, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
+        <li id="ref-paper"><span>[2]</span><span>Ariel Rubinstein. Perfect Equilibrium in a Bargaining Model. <em>Econometrica</em> 50(1), 97–109, 1982. <a href="https://doi.org/10.2307/1912531" target="_blank" rel="noopener">doi:10.2307/1912531</a>.</span></li>
+        <li id="ref-formalization"><span>[3]</span><span>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. <em>Lean 4 formalization of “Perfect Equilibrium in a Bargaining Model”</em>. <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">https://github.com/GameTheoryLib/papers</a>.</span></li>
+      </ol>
     </section>
   </main>
 

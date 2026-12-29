@@ -76,9 +76,3 @@ file proves beyond the paper. No human has reviewed them yet.
 
 - The remarks on generalized models with preferences that change over time (pp. 101 and 103).
 - The comparative statics in the remark after Conclusion 2.
-
-## Report files
-
-The generator puts the summary of results in a table that cannot break across pages, so its
-last rows fell off the page. In `AUDIT_REPORT.tex` that one table was changed by hand from
-`tabularx` to `longtable`. Running the generator again undoes this change.
