@@ -1,0 +1,49 @@
+digraph blueprint {
+  rankdir=TB;
+  bgcolor="transparent";
+  graph [fontname="Helvetica", pad="0.25", nodesep="0.4", ranksep="0.55"];
+  node [fontname="Helvetica", fontsize="11", penwidth="1.6"];
+  edge [color="#6b6375", arrowsize="0.75", penwidth="1.2"];
+  subgraph cluster_gtl {
+    label="GameTheoryLib foundations";
+    style="rounded,filled"; color="#cbbbc8"; fillcolor="#faf7fc"; fontcolor="#4d227a"; fontsize="10";
+    "lib:GameTheoryLib.MathlibExtras.condOn" [label="Conditional law", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.StrategicGame" [label="Strategic game", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium" [label="Correlated\\nequilibrium (law)", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.ZeroSumGame.mixedExtension" [label="Mixed zero-sum game", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+  }
+  "ced" [label="Def. 2.1", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "prop23" [label="Prop. 2.3", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "infosys" [label="Info. system", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "rational" [label="Rationality", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "main" [label="Main Theorem", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "converse" [label="Converse", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "def1974" [label="§4(g)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "ck" [label="§4(h)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "subjective" [label="§5, priors", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "chicken" [label="Figs. 4–5", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "fig7" [label="Figs. 6–7", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "fn14" [label="Footnote 14", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "fn14fix" [label="Note 14 fixed", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "infinite" [label="Not covered", shape=ellipse, style="filled,dashed", fillcolor="#f8fafc", color="#64748b", fontcolor="#475569"];
+  "ced" -> "prop23";
+  "ced" -> "subjective";
+  "converse" -> "def1974";
+  "infosys" -> "rational";
+  "lib:GameTheoryLib.MathlibExtras.condOn" -> "rational";
+  "lib:GameTheoryLib.StrategicGame" -> "ced";
+  "lib:GameTheoryLib.StrategicGame" -> "infosys";
+  "lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium" -> "ced";
+  "lib:GameTheoryLib.ZeroSumGame.mixedExtension" -> "fn14";
+  "lib:GameTheoryLib.ZeroSumGame.mixedExtension" -> "fn14fix";
+  "main" -> "chicken";
+  "main" -> "ck";
+  "main" -> "def1974";
+  "main" -> "infinite";
+  "prop23" -> "fn14";
+  "prop23" -> "fn14fix";
+  "rational" -> "subjective";
+  "subjective" -> "converse";
+  "subjective" -> "fig7";
+  "subjective" -> "main";
+}

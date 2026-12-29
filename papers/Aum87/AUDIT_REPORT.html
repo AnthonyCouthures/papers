@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Formalization Audit Report · Correlated Equilibrium as an Expression of Bayesian Rationality</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --paper: #fcf9fb; --paper-alt: #f5f0f5;
+      --ink: #000000; --muted: #404046; --line: #e4dae2; --line-strong: #cbbbc8;
+      --plum: #4d227a; --plum-fill: #4d227a; --heading: #8f185d; --accent: #9c1963; --wash-plum: #f0eaf7;
+      --mark: #4a237a; --mark-dot: #b01e6e;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #6b6375;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
+        --plum: #c3a6f0; --plum-fill: #6b3aa3; --heading: #f08cc0; --accent: #f285bd; --wash-plum: #2e2340;
+        --mark: #c3a6f0; --mark-dot: #f285bd;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+        --edge: #a79cb5;
+      }
+      :root[data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      :root[data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      :root[data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      :root[data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      :root[data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      :root[data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      :root[data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      :root[data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { text-decoration: underline }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .12em .35em; border-radius: 4px }
+    .wrap { width: min(1080px, 91vw); margin: 0 auto }
+
+    /* Native GameTheoryLib topbar */
+    header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
+    .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 1.04rem/1 var(--sans); letter-spacing: -.025em; color: var(--ink); white-space: nowrap }
+    .brand:hover { color: var(--accent); text-decoration: none }
+    .brand .mark { color: var(--mark); flex-shrink: 0 }
+    .brand .mark-dot { fill: var(--mark-dot) }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
+    .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
+    .top-nav a:hover { color: var(--accent); text-decoration: none }
+    .top-nav a[aria-current="page"] { color: var(--heading); font-weight: 600 }
+    .top-nav a[aria-current="page"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mark-dot) }
+    .top-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .top-nav a.nav-back:hover { color: var(--accent) }
+    .top-tools { display: flex; align-items: center; gap: 10px }
+    .top-btn { border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 5px 11px; font: 600 .82rem var(--sans); cursor: pointer }
+    .top-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #theme { display: inline-flex; align-items: center; padding: 5px; border: 0; background: none; color: var(--ink); cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Subpage banner matching GameTheoryLib .page-header.subpage-header */
+    .hero { background: linear-gradient(125deg, #321963 0%, #6e1b6e 52%, #b01e6e 100%); color: #fff; padding: 26px 0 28px }
+    .eyebrow { font: 700 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; opacity: .88; margin-bottom: 8px; display: block }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.24 }
+    .hero-meta { margin: 0; opacity: .92; font-size: .95rem }
+    .hero code { background: rgba(255, 255, 255, .2); color: #fff }
+    .cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-size: .85rem }
+    .cert-ok { background: #146c43; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-warn { background: #be123c; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px }
+
+    main { padding: 26px 0 64px; display: grid; gap: 34px }
+    section h2 { margin: 0 0 12px; font-size: clamp(1.24rem, 1.8vw, 1.42rem); color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 6px }
+
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+    .score-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; background: var(--surface) }
+    .score-card strong { display: block; font-size: 1.9rem; line-height: 1.15 }
+    .score-card span { font-size: .84rem; color: var(--muted); font-weight: 600 }
+    .sc-proved strong { color: var(--good) }
+    .sc-fixed strong { color: var(--fixed) }
+    .sc-counter strong { color: var(--counter) }
+    .sc-scope strong { color: var(--scope) }
+    .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
+    .cov-seg { height: 100% }
+
+    /* Classical Blueprint Graph Panel */
+    .bp-shell { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); overflow: hidden }
+    .bp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: .84rem }
+    .bp-toolbar input, .bp-toolbar select, .bp-toolbar button { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--surface); color: var(--ink); font: 600 .82rem var(--sans) }
+    .bp-toolbar input[type="search"] { min-width: 220px }
+    .bp-toolbar button { cursor: pointer }
+    .bp-toolbar button:hover { border-color: var(--accent); color: var(--accent) }
+    .bp-open-full { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--wash-plum); color: var(--plum); font: 600 .82rem var(--sans); text-decoration: none }
+    .bp-open-full:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .bp-stage { position: relative; min-height: 360px; max-height: 640px; overflow: hidden; background: var(--bg); cursor: grab; user-select: none }
+    .bp-stage.panning { cursor: grabbing }
+    .bp-canvas { transform-origin: 0 0; display: inline-block; padding: 12px }
+    .bp-svg { display: block }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; color: var(--edge); transition: opacity .15s, stroke .15s }
+    .bp-node { cursor: pointer; transition: opacity .15s }
+    .bp-node:hover .bp-shape, .bp-node:focus-visible .bp-shape { stroke-width: 3px }
+    .bp-node.is-dimmed, .bp-edge.is-dimmed { opacity: .16 }
+    .bp-node.is-selected .bp-shape { stroke-width: 3.4px; filter: drop-shadow(0 2px 6px rgba(77, 34, 122, .35)) }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.2; marker-end: url(#bp-arrow-accent) }
+    .bp-label { font: 600 11.5px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+
+    .bp-legend { position: absolute; top: 10px; left: 10px; z-index: 10; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 11px; font-size: .78rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); max-width: 280px }
+    .bp-legend summary { cursor: pointer; font-weight: 700; color: var(--plum); list-style: none }
+    .bp-legend-rows { display: grid; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line) }
+    .bp-legend-row { display: flex; align-items: center; gap: 8px }
+
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
+    .errata-list { display: grid; gap: 16px }
+    .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
+    .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
+    .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
+    .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
+    .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
+    .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
+    .erratum-col h4 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+    .erratum-col p { margin: 0 0 6px }
+    .erratum-col p:last-child { margin-bottom: 0 }
+    .fix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+    .fix-head h4 { margin: 0 }
+    .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
+    .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
+
+    /* Pills & Table */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
+    .prov-card { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); margin-bottom: 14px }
+    .prov-card h3 { margin: 0 0 10px; font-size: .92rem; color: var(--plum) }
+    .prov-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .88rem }
+    .prov-grid dt { font: 700 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px }
+    .prov-grid dd { margin: 0; overflow-wrap: anywhere }
+
+    .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
+    .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
+    .map-table thead th { background: var(--paper-alt); font-size: .8rem }
+    .row-node-btn { background: none; border: 0; padding: 0; font: 700 .91rem var(--sans); color: var(--plum); cursor: pointer; text-align: left }
+    .row-node-btn:hover { color: var(--accent); text-decoration: underline }
+
+    /* Blueprint Statement Modal */
+    dialog.bp-modal { width: min(680px, 94vw); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 22px 60px rgba(0,0,0,.28) }
+    dialog.bp-modal::backdrop { background: rgba(20, 12, 32, .5); backdrop-filter: blur(2px) }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--paper); border-bottom: 1px solid var(--line) }
+    .modal-head h3 { margin: 0; font-size: 1.12rem }
+    .modal-close { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-weight: 700 }
+    .modal-body { padding: 16px 20px 20px; display: grid; gap: 12px; font-size: .94rem }
+    .modal-stmt { padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0 }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px }
+    .modal-chip { border: 1px solid var(--line-strong); background: var(--paper-alt); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; cursor: pointer }
+    .modal-chip:hover { border-color: var(--accent); color: var(--accent) }
+    .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line) }
+
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
+    .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
+    .math-block { overflow-x: auto; margin: 10px 0 }
+
+    @media (max-width: 860px) {
+      .score-grid { grid-template-columns: repeat(2, 1fr) }
+      .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: 1fr }
+    }
+    @media print {
+      header.topbar, .bp-toolbar, .copy-btn, dialog.bp-modal { display: none !important }
+      .bp-stage { max-height: none; overflow: visible }
+      .bp-canvas { transform: none !important }
+      body { font-size: 11pt }
+      .erratum-card, .bp-shell { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="https://gametheorylib.org/"><svg class="mark" aria-hidden="true" width="24" height="24" viewBox="0 0 42 42"><path d="M5 30 18 5l19 11-13 21L5 30l32-14M18 5l6 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/><circle cx="18" cy="5" r="4.3" fill="currentColor"/><circle cx="37" cy="16" r="4.3" fill="currentColor"/><circle cx="24" cy="37" r="4.3" fill="currentColor"/><circle cx="5" cy="30" r="4.3" fill="currentColor"/><circle cx="21.4" cy="22.8" r="4.3" class="mark-dot"/></svg><span>GameTheoryLib</span></a>
+      <nav class="top-nav" aria-label="Paper navigation">
+        <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+        <a href="#" aria-current="page">Audit Report</a>
+        <a href="dep_graph.html">Dependency graph</a>
+        <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">Paper DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="btn-print">Print / PDF</button>
+        <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+  <svg class="theme-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="theme-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">GameTheoryLib · Formalization Audit Report</span>
+      <h1>Correlated Equilibrium as an Expression of Bayesian Rationality</h1>
+      <p class="hero-meta">Robert J. Aumann — <em>Econometrica, 55(1), 1–18, (1987)</em></p>
+      <div class="cert-bar">
+        <span class="cert-ok">✓ 0 sorry · Standard axioms only</span>
+        <span>Lean v4.36.0</span>
+        <span>GameTheoryLib <code>ccfc6ade</code></span>
+        <span>Audited 2026-12-29</span>
+        <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
+        <span>License <code>Apache-2.0</code></span>
+        <span>Formalized by <strong>Claude (AI), run by Anthony Couthures</strong></span>
+        <a href="https://doi.org/10.2307/1911154" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="scorecard">
+      <h2>Verification Scorecard</h2>
+      <div class="score-grid">
+        <div class="score-card sc-proved"><strong>11</strong><span>Proved as stated</span></div>
+        <div class="score-card sc-fixed"><strong>1</strong><span>Proved (fixed / qualified)</span></div>
+        <div class="score-card sc-counter"><strong>1</strong><span>Refuted (counterexample)</span></div>
+        <div class="score-card sc-scope"><strong>1</strong><span>Out of scope</span></div>
+      </div>
+      <div class="cov-bar" aria-label="Coverage breakdown">
+        <div class="cov-seg" style="width:78.6%;background:#1a7f37" title="Proved: 11"></div>
+        <div class="cov-seg" style="width:7.1%;background:#d97706" title="Fixed: 1"></div>
+        <div class="cov-seg" style="width:7.1%;background:#be123c" title="Counterexamples: 1"></div>
+        <div class="cov-seg" style="width:7.1%;background:#94a3b8" title="Out of scope: 1"></div>
+      </div>
+    </section>
+
+    <section id="blueprint-graph">
+      <h2>Dependency Graph (Classical Lean Blueprint)</h2>
+      <div class="bp-shell">
+        <div class="bp-toolbar">
+          <input type="search" id="bp-search" placeholder="Find theorem or definition…">
+          <select id="bp-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="proved">Proved as stated</option>
+            <option value="fixed">Proved (fixed)</option>
+            <option value="counterexample">Counterexample</option>
+            <option value="out_of_scope">Out of scope</option>
+            <option value="library">GameTheoryLib</option>
+          </select>
+          <button type="button" id="bp-zoom-in" title="Zoom in">+</button>
+          <button type="button" id="bp-zoom-out" title="Zoom out">−</button>
+          <button type="button" id="bp-fit">Fit</button>
+          <button type="button" id="bp-reset">Reset focus</button>
+          <a class="bp-open-full" href="dep_graph.html">Full-screen graph ↗</a>
+          <span style="margin-left:auto;color:var(--muted)">Click any box or ellipse to inspect its statement</span>
+        </div>
+        <div class="bp-stage" id="bp-stage">
+          <details class="bp-legend">
+            <summary>Blueprint Legend ▾</summary>
+            <div class="bp-legend-rows">
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Definition / assumption</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Theorem / lemma / remark</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.5"/></svg> Proved as stated</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/></svg> Proved (fixed / qualified)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/></svg> Refuted (counterexample)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/></svg> Out of scope / conjecture</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.5"/></svg> GameTheoryLib foundation</div>
+            </div>
+          </details>
+          <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791 610" width="791" height="610" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="14.0" y="6.0" width="763.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="24.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="ced" data-to="prop23" d="M 327.5 179.0 C 327.5 201.0, 472.5 208.5, 472.5 230.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="ced" data-to="subjective" d="M 309.5 179.0 C 278.9 243.6, 192.4 268.2, 223.0 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="converse" data-to="def1974" d="M 400.0 485.0 C 400.0 507.0, 636.5 514.7, 636.5 536.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="infosys" data-to="rational" d="M 472.5 179.0 C 472.5 201.0, 327.5 208.5, 327.5 230.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.MathlibExtras.condOn" data-to="rational" d="M 264.0 74.0 C 216.4 139.7, 261.9 164.8, 309.5 230.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="ced" d="M 87.0 74.0 C 87.0 96.9, 309.5 105.6, 309.5 128.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="infosys" d="M 105.0 74.0 C 105.0 96.9, 472.5 105.6, 472.5 128.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium" data-to="ced" d="M 462.5 77.0 C 462.5 99.0, 327.5 106.5, 327.5 128.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.ZeroSumGame.mixedExtension" data-to="fn14" d="M 667.0 74.0 C 738.6 146.0, 467.6 260.7, 396.0 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.ZeroSumGame.mixedExtension" data-to="fn14fix" d="M 685.0 74.0 C 685.0 146.0, 559.5 260.7, 559.5 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="chicken" d="M 232.5 485.0 C 232.5 507.0, 317.5 514.5, 317.5 536.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="ck" d="M 214.5 485.0 C 214.5 507.0, 163.5 514.5, 163.5 536.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="def1974" d="M 268.5 485.0 C 268.5 507.0, 618.5 514.7, 618.5 536.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="infinite" d="M 250.5 485.0 C 250.5 507.0, 472.5 514.5, 472.5 536.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prop23" data-to="fn14" d="M 463.5 281.0 C 463.5 303.0, 378.0 310.7, 378.0 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prop23" data-to="fn14fix" d="M 481.5 281.0 C 481.5 303.0, 541.5 310.7, 541.5 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="rational" data-to="subjective" d="M 318.5 281.0 C 318.5 303.0, 241.0 310.7, 241.0 332.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="subjective" data-to="converse" d="M 232.0 383.0 C 232.0 405.0, 400.0 412.5, 400.0 434.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="subjective" data-to="fig7" d="M 250.0 383.0 C 250.0 405.0, 554.0 412.5, 554.0 434.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="subjective" data-to="main" d="M 214.0 383.0 C 214.0 405.0, 241.5 412.5, 241.5 434.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="ced" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Def. 2.1 (Proved)">
+    <title>Def. 2.1 — Proved as stated (Aum87.isCEDistribution_iff)</title>
+    <rect class="bp-shape" x="255.5" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="318.5" y="155.0" fill="#0b3d1a">Def. 2.1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="prop23" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Prop. 2.3 (Proved)">
+    <title>Prop. 2.3 — Proved as stated (Aum87.proposition_2_3)</title>
+    <ellipse class="bp-shape" cx="472.5" cy="257.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="472.5" y="257.0" fill="#0b3d1a">Prop. 2.3</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="infosys" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Info. system (Proved)">
+    <title>Info. system — Proved as stated (Aum87.InformationSystem)</title>
+    <rect class="bp-shape" x="409.5" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="472.5" y="155.0" fill="#0b3d1a">Info. system</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="rational" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Rationality (Proved)">
+    <title>Rationality — Proved as stated (Aum87.InformationSystem.IsRationalAt)</title>
+    <rect class="bp-shape" x="255.5" y="234.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="318.5" y="257.0" fill="#0b3d1a">Rationality</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="main" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Main Theorem (Proved)">
+    <title>Main Theorem — Proved as stated (Aum87.mainTheorem)</title>
+    <ellipse class="bp-shape" cx="241.5" cy="461.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="241.5" y="461.0" fill="#0b3d1a">Main Theorem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="converse" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Converse (Proved)">
+    <title>Converse — Proved as stated (Aum87.converse)</title>
+    <ellipse class="bp-shape" cx="400.0" cy="461.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="400.0" y="461.0" fill="#0b3d1a">Converse</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="def1974" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="§4(g) (Proved)">
+    <title>§4(g) — Proved as stated (Aum87.isCEDistribution_iff_1974)</title>
+    <ellipse class="bp-shape" cx="627.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="627.5" y="563.0" fill="#0b3d1a">§4(g)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ck" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="§4(h) (Proved)">
+    <title>§4(h) — Proved as stated (Aum87.mainTheorem_commonKnowledge)</title>
+    <ellipse class="bp-shape" cx="163.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="163.5" y="563.0" fill="#0b3d1a">§4(h)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="subjective" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="§5, priors (Proved)">
+    <title>§5, priors — Proved as stated (Aum87.mainTheorem_subjective)</title>
+    <ellipse class="bp-shape" cx="232.0" cy="359.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="232.0" y="359.0" fill="#0b3d1a">§5, priors</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="chicken" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Figs. 4–5 (Proved)">
+    <title>Figs. 4–5 — Proved as stated (Aum87.chicken_mainTheorem)</title>
+    <ellipse class="bp-shape" cx="317.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="317.5" y="563.0" fill="#0b3d1a">Figs. 4–5</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="fig7" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Figs. 6–7 (Proved)">
+    <title>Figs. 6–7 — Proved as stated (Aum87.figure7_not_isCEDistribution)</title>
+    <ellipse class="bp-shape" cx="554.0" cy="461.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="554.0" y="461.0" fill="#0b3d1a">Figs. 6–7</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="fn14" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Footnote 14 (Counterexample)">
+    <title>Footnote 14 — Refuted (counterexample proved) (Aum87.footnote14_counterexample)</title>
+    <ellipse class="bp-shape" cx="387.0" cy="359.0" rx="64.0" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="387.0" y="359.0" fill="#6b0b22">Footnote 14</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="fn14fix" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Note 14 fixed (Fixed)">
+    <title>Note 14 fixed — Proved (corrected / extra hypothesis) (Aum87.footnote14_corrected)</title>
+    <ellipse class="bp-shape" cx="550.5" cy="359.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="550.5" y="359.0" fill="#5c2b06">Note 14 fixed</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope" data-node-id="infinite" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="Not covered (Out of scope)">
+    <title>Not covered — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="472.5" cy="563.0" rx="64.0" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="472.5" y="563.0" fill="#475569">Not covered</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.MathlibExtras.condOn" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Conditional law (GameTheoryLib)">
+    <title>Conditional law — GameTheoryLib foundation (GameTheoryLib.MathlibExtras.condOn)</title>
+    <rect class="bp-shape" x="192.0" y="27.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="264.0" y="50.0" fill="#321963">Conditional law</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Strategic game (GameTheoryLib)">
+    <title>Strategic game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
+    <rect class="bp-shape" x="28.0" y="27.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="96.0" y="50.0" fill="#321963">Strategic game</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Correlated equilibrium (law) (GameTheoryLib)">
+    <title>Correlated equilibrium (law) — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium)</title>
+    <rect class="bp-shape" x="364.0" y="24.0" width="197.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="462.5" y="43.0" fill="#321963">Correlated equilibrium</text>
+    <text class="bp-label" x="462.5" y="57.0" fill="#321963">(law)</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.ZeroSumGame.mixedExtension" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Mixed zero-sum game (GameTheoryLib)">
+    <title>Mixed zero-sum game — GameTheoryLib foundation (GameTheoryLib.ZeroSumGame.mixedExtension)</title>
+    <rect class="bp-shape" x="589.0" y="27.0" width="174.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="676.0" y="50.0" fill="#321963">Mixed zero-sum game</text>
+  </g>
+</g>
+</svg>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="errata">
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">1 discrepancy / counterexample</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">1 routine case completed</span></div>
+      <div class="errata-list"><article class="erratum-card tag-counter" id="erratum-footnote14">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">Footnote 14, p. 14</span>
+        <h3>Correlated equilibria of zero-sum games need not mix optimal pairs</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>The footnote claims, for every two-person zero-sum game, that each correlated equilibrium is a convex combination of pairs of optimal strategies.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Machine-checked counterexample</h4>
+          <p>Row payoffs $M=\begin{pmatrix}0&amp;0&amp;-1&amp;2\\0&amp;0&amp;2&amp;-1\\1&amp;-2&amp;0&amp;0\\-2&amp;1&amp;0&amp;0\end{pmatrix}$, value $0$. Take $\mu=\frac13$ on $(1,1)$ and $(2,2)$, and $\frac16$ on $(1,2)$ and $(2,1)$. This is a correlated equilibrium distribution. Optimal strategies use only the first two actions, each with probability in $[\frac13,\frac23]$, so every optimal pair satisfies $x_1y_1+x_2y_2\le\frac59$, and so does every mixture. But $\mu(1,1)+\mu(2,2)=\frac23&gt;\frac59$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661" target="_blank" rel="noopener" title="Aum87.footnote14_counterexample"><code>Aum87.footnote14_counterexample</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="More generally, in any 2-person 0-sum game, for every correlated equilibrium and every action suggested with positive probability, the conditional distribution of the other player&#39;s action is an optimal strategy of the other player.">Copy LaTeX</button>
+          </div>
+          <p>More generally, in any 2-person 0-sum game, for every correlated equilibrium and every action suggested with positive probability, the conditional distribution of the other player&#39;s action is an optimal strategy of the other player.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Aum87/Aum87.lean:661</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem footnote14_counterexample :
+    ¬ ∃ (T : Type) (w : StdSimplex ℝ T) (x y : T → MixedStrategy (Fin 4)),
+      (∀ t, footnote14Game.mixedExtension.IsSaddlePoint (x t) (y t)) ∧
+      ∀ j k, footnote14Law.weights (j, k) =
+        w.iConvexComb fun t =&gt; (x t).weights j * (y t).weights k</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-null-cells">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Section 3, p. 7 and Section 4(d), p. 11</span>
+        <h3>States whose information cell has probability zero</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>Bayes rationality is required at each state, through the conditional expectation given the player&#39;s information cell. The converse takes the equilibrium&#39;s own probability space as the state space.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>No statement fails. The Main Theorem is proved with no requirement on such cells, which is the weakest hypothesis. The converse is proved with a state space in which every state has positive probability, so no convention is needed.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349" target="_blank" rel="noopener" title="Aum87.converse"><code>Aum87.converse</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="Add to Section 3: we assume without loss of generality that $p(\omega)&gt;0$ for each $\omega\in\Omega$ (or: Bayes rationality is required only where the information cell has positive probability).">Copy LaTeX</button>
+          </div>
+          <p>Add to Section 3: we assume without loss of generality that $p(\omega)&gt;0$ for each $\omega\in\Omega$ (or: Bayes rationality is required only where the information cell has positive probability).</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Aum87/Aum87.lean:349</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem converse {μ : StdSimplex ℝ G.Profile} (h : IsCEDistribution G μ) :
+    ∃ (n : ℕ) (I : InformationSystem G (Fin n)) (p : StdSimplex ℝ (Fin n)),
+      I.HasCommonPrior p ∧ (∀ ω, 0 &lt; p.weights ω) ∧ I.IsRational ∧ p.map I.action = μ</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-finiteness">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Section 3, p. 6 and Section 4(c), p. 10</span>
+        <h3>Only the support of the prior has to be finite</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>The game has $n$ players and the set $\Omega$ of states is finite.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result proved in Lean</h4>
+          <p>The players, the actions and the states may be infinite in number, provided the prior has finite support.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317" target="_blank" rel="noopener" title="Aum87.mainTheorem"><code>Aum87.mainTheorem</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="No correction needed. One may remark that $\Omega$ can be any set and $p$ any probability with finite support.">Copy LaTeX</button>
+          </div>
+          <p>No correction needed. One may remark that $\Omega$ can be any set and $p$ any probability with finite support.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Aum87/Aum87.lean:317</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem mainTheorem (I : InformationSystem G Ω) {p : StdSimplex ℝ Ω}
+    (hp : I.HasCommonPrior p) (h : I.IsRational) : IsCEDistribution G (p.map I.action)</code></pre></div>
+      </div>
+    </details>
+    </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr>
+      <td><button type="button" class="row-node-btn" data-open-node="ced">Def. 2.1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L87" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff</code></a></td>
+      <td>Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib&#39;s condition on the law.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="prop23">Prop. 2.3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L98" target="_blank" rel="noopener"><code>Aum87.proposition_2_3</code></a></td>
+      <td>In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5).</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="infosys">Info. system</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L146" target="_blank" rel="noopener"><code>Aum87.InformationSystem</code></a></td>
+      <td>States, a prior and an information partition for each player, and the actions chosen at each state.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="rational">Rationality</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L171" target="_blank" rel="noopener"><code>Aum87.InformationSystem.IsRationalAt</code></a></td>
+      <td>The chosen action maximizes expected payoff given the player&#39;s information, if that has positive probability.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="main">Main Theorem</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317" target="_blank" rel="noopener"><code>Aum87.mainTheorem</code></a></td>
+      <td>With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="converse">Converse</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349" target="_blank" rel="noopener"><code>Aum87.converse</code></a></td>
+      <td>§4(d): every correlated equilibrium distribution arises this way, with all states of positive probability.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="def1974">§4(g)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L381" target="_blank" rel="noopener"><code>Aum87.isCEDistribution_iff_1974</code></a></td>
+      <td>The 1974 definition, with extra private information, gives the same distributions.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="ck">§4(h)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L397" target="_blank" rel="noopener"><code>Aum87.mainTheorem_commonKnowledge</code></a></td>
+      <td>Common knowledge of rationality at one state suffices for the conditional action law.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="subjective">§5, priors</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L305" target="_blank" rel="noopener"><code>Aum87.mainTheorem_subjective</code></a></td>
+      <td>With distinct priors the same argument gives a subjective correlated equilibrium.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="chicken">Figs. 4–5</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener"><code>Aum87.chicken_mainTheorem</code></a></td>
+      <td>The Main Theorem applied to chicken. Each player expects $5$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="fig7">Figs. 6–7</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L562" target="_blank" rel="noopener"><code>Aum87.figure7_not_isCEDistribution</code></a></td>
+      <td>With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="fn14">Footnote 14</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661" target="_blank" rel="noopener"><code>Aum87.footnote14_counterexample</code></a></td>
+      <td>A $4\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="fn14fix">Note 14 fixed</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L679" target="_blank" rel="noopener"><code>Aum87.footnote14_corrected</code></a></td>
+      <td>Given any suggestion, the law of the opponent&#39;s action is an optimal strategy of the opponent.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="infinite">Not covered</button></td>
+      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
+      <td>—</td>
+      <td>General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>Probability spaces</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $\Gamma$ and $\Omega$ are finite.</p><p class="delta-line"><strong>Lean:</strong> Laws are finitely supported (<code>StdSimplex ℝ Ω</code>) on an arbitrary set; the space in the definition of a correlated equilibrium distribution is <code>Fin n</code>.</p></td>
+      <td>Contains the finite case. Priors that are not finitely supported are not covered.</td>
+    </tr>
+<tr>
+      <td><strong>Zero-probability cells</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Conditional expectation given the information cell, with no convention for null cells.</p><p class="delta-line"><strong>Lean:</strong> <code>IsRationalAt</code> holds automatically at a state whose cell has prior probability zero.</p></td>
+      <td>Weakest reading of the hypothesis in the Main Theorem. The converse is given with all states of positive probability.</td>
+    </tr>
+<tr>
+      <td><strong>Partitions and common knowledge</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Partitions $\mathcal P^i$ of $\Omega$ and their meet.</p><p class="delta-line"><strong>Lean:</strong> Equivalence relations (<code>Setoid Ω</code>); the meet is the generated equivalence relation, and an event is common knowledge at a state when it contains the state&#39;s cell in the meet (Aumann 1976).</p></td>
+      <td>Same objects. Lean orders partitions the other way, so the meet is written as a supremum.</td>
+    </tr>
+<tr>
+      <td><strong>Common knowledge theorem</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Section 4(h) argues in words that one may restrict the model to the smallest common knowledge event.</p><p class="delta-line"><strong>Lean:</strong> The prior is conditioned on that event, and the true state is assumed to have positive prior probability.</p></td>
+      <td>The conclusion is about the conditional law of actions, not the law under the original prior.</td>
+    </tr>
+<tr>
+      <td><strong>Zero-sum sign convention</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Payoffs to the row player.</p><p class="delta-line"><strong>Lean:</strong> GameTheoryLib&#39;s <code>ZeroSumGame</code> uses costs of the row player, so the matrix enters with a minus sign.</p></td>
+      <td>Only a change of sign; optimal pairs are the saddle points of the mixed extension.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Machine-checked by Lean 4</h3>
+          <ul>
+            <li>Every proved theorem follows logically from the formalized definitions with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+            <li>Every counterexample is a constructive, kernel-verified refutation of the formalized claim.</li>
+            <li>All dependency edges and library foundations match the compiled Lean environment.</li>
+          </ul>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the Lean definitions faithfully capture the paper’s informal mathematical prose or economic interpretation (audited via the Blind LaTeX Audit below).</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="blind-audit">
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind LaTeX Audit (Aum87)</h2>
+<p>A separate AI session wrote this translation from the Lean code with all comments removed. It had no access to the paper. The formalizing session then compared it with the paper, shortened it and added Section 5. No human has reviewed it yet. Lean names appear in parentheses.</p>
+<h3>1. Definitions</h3>
+<p>A game $G$ has players $i \in N$, action sets $S^i$ and payoffs $h^i : S \to \mathbb{R}$ with $S = \prod_i S^i$. The sets $N$ and $S^i$ may be infinite. All probability laws have finite support, so all expectations are finite sums.</p>
+<ul>
+<li><strong>Subjective correlated equilibrium</strong> (<code>IsSubjectiveCE</code>): a set $\Gamma$, one law $p^i$ on $\Gamma$ per player, and a map $f : \Gamma \to S$ such that $E_{p^i} h^i(f^{-i}, g) \le E_{p^i} h^i(f)$ for each $i$ and each $g = \varphi \circ f^i$ with $\varphi : S^i \to S^i$.
+</li>
+<li><strong>Correlated equilibrium</strong> (<code>IsCE</code>): the same with a single law $p$ for all players.
+</li>
+<li><strong>Correlated equilibrium distribution</strong> (<code>IsCEDistribution</code>): the law of $f$ under $p$, for some correlated equilibrium on a finite set $\Gamma$.
+</li>
+<li><strong>Information system</strong> (<code>InformationSystem</code>): a set $\Omega$ of states and, for each player, a prior $p^i$, a partition $\mathcal{P}^i$ of $\Omega$ and an action function $s^i : \Omega \to S^i$ that is constant on the cells of $\mathcal{P}^i$.
+</li>
+<li><strong>Bayes rational at a state</strong> (<code>IsRationalAt</code>): if the cell $P$ of $\omega$ in $\mathcal{P}^i$ has $p^i(P) &gt; 0$, then for every action $a \in S^i$
+</li>
+</ul>
+<div class="math-block">$$
+E_{p^i}\bigl(h^i(s^{-i}, a) \mid P\bigr) \le E_{p^i}\bigl(h^i(s) \mid P\bigr).
+$$</div>
+<p>  Nothing is required when $p^i(P) = 0$.</p>
+<ul>
+<li><strong>Common prior</strong> (<code>HasCommonPrior</code>): $p^i = p$ for each $i$.
+</li>
+<li><strong>Common knowledge of an event at a state</strong> (<code>IsCommonKnowledgeAt</code>): the event contains the cell $M(\omega)$ of $\omega$ in the finest partition that is coarser than every $\mathcal{P}^i$ (<code>publicCell</code>).
+</li>
+<li><strong>Equilibrium with explicit information</strong> (<code>IsCE1974</code>): a law $p$ on $\Gamma$ and partitions $\mathcal{J}^i$ such that $f^i$ is $\mathcal{J}^i$-measurable and no $\mathcal{J}^i$-measurable deviation raises $E_p h^i(f)$.
+</li>
+</ul>
+<h3>2. Main Formalized Statements</h3>
+<ul>
+<li><strong>Equivalence with the condition on laws</strong> (<code>isCEDistribution_iff</code>): $\mu$ is a correlated equilibrium distribution if and only if $E_\mu h^i(s^{-i}, \varphi(s^i)) \le E_\mu h^i(s)$ for all $i$ and all $\varphi : S^i \to S^i$.
+</li>
+<li><strong>Linear inequalities</strong> (<code>proposition_2_3</code>): in a finite two-person game, a law $(p_{jk})$ on action pairs is a correlated equilibrium distribution if and only if, for all $j, q$ and all $k, r$,
+</li>
+</ul>
+<div class="math-block">$$
+\sum_k (h^1_{jk} - h^1_{qk})\, p_{jk} \ge 0, \qquad \sum_j (h^2_{jk} - h^2_{jr})\, p_{jk} \ge 0.
+$$</div>
+<ul>
+<li><strong>Interim and ex ante optimality</strong> (<code>InformationSystem.isRational_iff_exAnte</code>): all players are Bayes rational at all states if and only if $E_{p^i} h^i(s^{-i}, g) \le E_{p^i} h^i(s)$ for each $i$ and each $\mathcal{P}^i$-measurable $g$.
+</li>
+<li><strong>Main Theorem</strong> (<code>mainTheorem</code>): with a common prior $p$, if all players are Bayes rational at all states, the law of $s$ under $p$ is a correlated equilibrium distribution.
+</li>
+<li><strong>Distinct priors</strong> (<code>mainTheorem_subjective</code>): with arbitrary priors, the same hypothesis makes $s$ a subjective correlated equilibrium.
+</li>
+<li><strong>Converse</strong> (<code>converse</code>): every correlated equilibrium distribution is the law of $s$ in some information system with finitely many states, a common prior that is positive at every state, and Bayes rational players.
+</li>
+<li><strong>Explicit information</strong> (<code>isCEDistribution_iff_1974</code>): the laws of equilibria with explicit information are exactly the correlated equilibrium distributions.
+</li>
+<li><strong>Common knowledge</strong> (<code>mainTheorem_commonKnowledge</code>): with a common prior $p$ and $p(\omega) &gt; 0$, if it is common knowledge at $\omega$ that all players are Bayes rational, the law of $s$ under $p(\cdot \mid M(\omega))$ is a correlated equilibrium distribution.
+</li>
+</ul>
+<h3>3. Concrete Games</h3>
+<p><strong>Chicken</strong> (<code>chicken</code>). Three equally likely states with action pairs (top, left), (top, right) and (bottom, left). The row player sees only whether the third state holds, and the column player only whether the second does. Both players are Bayes rational at all states (<code>chicken_isRational</code>). The Main Theorem applies (<code>chicken_mainTheorem</code>) and each player expects $5$ (<code>chicken_payoff</code>).</p>
+<div class="math-block">$$
+\begin{pmatrix} 6,6 &amp; 2,7 \\ 7,2 &amp; 0,0 \end{pmatrix}, \qquad \mu = \begin{pmatrix} 1/3 &amp; 1/3 \\ 1/3 &amp; 0 \end{pmatrix}.
+$$</div>
+<p><strong>A zero-sum game with distinct priors</strong> (<code>figure6</code>, <code>figure7Prior</code>). Play uses only the last two rows and columns. The row player puts $1/3$ on each diagonal pair and $1/6$ on each other pair. The column player believes the reverse. Both are Bayes rational (<code>figure7_isRational</code>) and each expects $3$ (<code>figure7_payoff</code>). Neither player&#39;s law is a correlated equilibrium distribution (<code>figure7_not_isCEDistribution</code>). The row player&#39;s payoffs are</p>
+<div class="math-block">$$
+\begin{pmatrix} 1 &amp; 2 &amp; 2 \\ -2 &amp; 9 &amp; -9 \\ -2 &amp; -9 &amp; 9 \end{pmatrix}.
+$$</div>
+<p><strong>A 4 × 4 zero-sum game</strong> (<code>footnote14Game</code>). The row player&#39;s payoffs $M$ and a law $\mu$ on action pairs (<code>footnote14Law</code>) are</p>
+<div class="math-block">$$
+M = \begin{pmatrix} 0 &amp; 0 &amp; -1 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; -1 \\ 1 &amp; -2 &amp; 0 &amp; 0 \\ -2 &amp; 1 &amp; 0 &amp; 0 \end{pmatrix}, \qquad
+\mu = \begin{pmatrix} 1/3 &amp; 1/6 &amp; 0 &amp; 0 \\ 1/6 &amp; 1/3 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{pmatrix}.
+$$</div>
+<ul>
+<li>$\mu$ is a correlated equilibrium distribution (<code>footnote14_isCEDistribution</code>).
+</li>
+<li>Every pair $(x, y)$ of optimal strategies satisfies $x_1 y_1 + x_2 y_2 \le 5/9$ (<code>footnote14_agreement_le</code>).
+</li>
+<li>$\mu$ is not a convex combination of products $x_t \otimes y_t$ of optimal strategies (<code>footnote14_counterexample</code>), since $\mu_{11} + \mu_{22} = 2/3$.
+</li>
+</ul>
+<p><strong>A general statement on zero-sum games</strong> (<code>footnote14_corrected</code>). Let $v$ be the value of a finite zero-sum game with row payoffs $M$. The Lean statement uses costs $-M$. For every correlated equilibrium distribution $(p_{jk})$,</p>
+<div class="math-block">$$
+\sum_k M_{qk}\, p_{jk} \le v \sum_k p_{jk} \quad (\text{all } j, q), \qquad \sum_j M_{jr}\, p_{jk} \ge v \sum_j p_{jk} \quad (\text{all } k, r).
+$$</div>
+<p>So, given any suggestion of positive probability, the law of the opponent&#39;s action is an optimal strategy of the opponent.</p>
+<h3>4. Points Raised by the Blind Session</h3>
+<ul>
+<li>It found no wrong sign or index, no false numerical claim and no vacuous main theorem. It checked the concrete games by hand.
+</li>
+<li>Rationality is not required on cells of probability zero, so the theorems that assume it are slightly stronger.
+</li>
+<li>Common knowledge is not taken modulo states of probability zero. Such a state can link cells and enlarge $M(\omega)$.
+</li>
+<li>The common knowledge theorem concerns the conditional law on $M(\omega)$, not the law under $p$.
+</li>
+<li>Only finitely supported laws and mixtures are covered.
+</li>
+<li>The general zero-sum statement is one direction only, and it assumes that an optimal pair is given.
+</li>
+</ul>
+<h3>5. Comparison with the Paper</h3>
+<ul>
+<li>The definitions, Proposition 2.3, the Main Theorem, the converse and the remarks of Sections 4(d), 4(g), 4(h) and 5 match the paper. The treatment of cells of probability zero is added.
+</li>
+<li>The $4 \times 4$ game contradicts footnote 14. The general zero-sum statement is the proposed replacement.
+</li>
+<li>Every result depends only on Lean&#39;s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+</li>
+</ul></div>
+      </details>
+    </section>
+
+    <section id="verification">
+      <h2>Verification, Provenance &amp; Reproducibility</h2>
+      <div class="prov-card">
+        <h3>Audit Provenance &amp; AI Disclosure</h3>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)</dd></div><div><dt>Audit date</dt><dd>2026-12-29</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6 (claude-opus-5-6)</dd></div><div><dt>Blind audit model</dt><dd>Separate Claude session without access to the paper (launched by the formalizer; default model, expected Claude Opus 5.6)</dd></div><div><dt>Human semantic review</dt><dd>None. No human has reviewed this work yet.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476" target="_blank" rel="noopener" title="Aum87.chicken_mainTheorem"><code>Aum87.chicken_mainTheorem</code> ↗</a> — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).</dd></div><div><dt>Errata / author status</dt><dd>Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+      </div>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/StdSimplex.html#GameTheoryLib.MathlibExtras.condOn" target="_blank" rel="noopener" title="GameTheoryLib.MathlibExtras.condOn"><code>condOn</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame"><code>GameTheoryLib.StrategicGame</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Correlated.html#GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium"><code>IsCorrelatedEquilibrium</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/MixedStrategy.html#GameTheoryLib.ZeroSumGame.mixedExtension" target="_blank" rel="noopener" title="GameTheoryLib.ZeroSumGame.mixedExtension"><code>mixedExtension</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View verbatim <code>#print axioms</code> audit (13 declarations) ▾</span>
+          <span class="pill pill-proved">Machine-extracted via InspectPaper.lean</span>
+        </summary>
+        <pre><code>&#39;Aum87.isCEDistribution_iff&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.proposition_2_3&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.InformationSystem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.InformationSystem.IsRationalAt&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.mainTheorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.converse&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.isCEDistribution_iff_1974&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.mainTheorem_commonKnowledge&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.mainTheorem_subjective&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.chicken_mainTheorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.figure7_not_isCEDistribution&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.footnote14_counterexample&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Aum87.footnote14_corrected&#39; depends on axioms: [Classical.choice, Quot.sound, propext]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib ccfc6ade)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="bp-modal" id="bp-modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+  (() => {
+    const DATA = {"nodes":{"ced":{"id":"ced","label":"Def. 2.1","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.isCEDistribution_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L87","sourceLabel":"papers/Aum87/Aum87.lean:87","blueprintUrl":null,"summary":"Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib's condition on the law.","statement":"$\\mu\\in\\Delta(S)$ is the law of a correlated equilibrium on some finite probability space if and only if $E_\\mu h^i(s^{-i},\\varphi(s^i))\\le E_\\mu h^i(s)$ for every $i$ and every $\\varphi:S^i\\to S^i$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame","lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium"],"succs":["prop23","subjective"],"isLibrary":false},"prop23":{"id":"prop23","label":"Prop. 2.3","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.proposition_2_3","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L98","sourceLabel":"papers/Aum87/Aum87.lean:98","blueprintUrl":null,"summary":"In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5).","statement":"$(p_{jk})$ is a correlated equilibrium distribution if and only if $\\sum_k(h^1_{jk}-h^1_{qk})p_{jk}\\ge0$ for all $j,q\\in S^1$ and $\\sum_j(h^2_{jk}-h^2_{jr})p_{jk}\\ge0$ for all $k,r\\in S^2$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["ced"],"succs":["fn14","fn14fix"],"isLibrary":false},"infosys":{"id":"infosys","label":"Info. system","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.InformationSystem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L146","sourceLabel":"papers/Aum87/Aum87.lean:146","blueprintUrl":null,"summary":"States, a prior and an information partition for each player, and the actions chosen at each state.","statement":"A set $\\Omega$ of states, priors $p^i$, partitions $\\mathcal P^i$ of $\\Omega$, and $s:\\Omega\\to S$ such that each $s^i$ is $\\mathcal P^i$-measurable. The common prior assumption says $p^1=\\dots=p^n=p$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame"],"succs":["rational"],"isLibrary":false},"rational":{"id":"rational","label":"Rationality","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.InformationSystem.IsRationalAt","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L171","sourceLabel":"papers/Aum87/Aum87.lean:171","blueprintUrl":null,"summary":"The chosen action maximizes expected payoff given the player's information, if that has positive probability.","statement":"Player $i$ is Bayes rational at $\\omega$ if $E(h^i(s)\\mid\\mathcal P^i)(\\omega)\\ge E(h^i(s^{-i},a)\\mid\\mathcal P^i)(\\omega)$ for every $a\\in S^i$, whenever the cell of $\\omega$ in $\\mathcal P^i$ has positive prior probability.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["infosys","lib:GameTheoryLib.MathlibExtras.condOn"],"succs":["subjective"],"isLibrary":false},"main":{"id":"main","label":"Main Theorem","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.mainTheorem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L317","sourceLabel":"papers/Aum87/Aum87.lean:317","blueprintUrl":null,"summary":"With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution.","statement":"If all priors equal $p$ and each player is Bayes rational at each $\\omega\\in\\Omega$, then the law of $s$ under $p$ is a correlated equilibrium distribution of $G$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["finiteness"],"preds":["subjective"],"succs":["chicken","ck","def1974","infinite"],"isLibrary":false},"converse":{"id":"converse","label":"Converse","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.converse","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L349","sourceLabel":"papers/Aum87/Aum87.lean:349","blueprintUrl":null,"summary":"§4(d): every correlated equilibrium distribution arises this way, with all states of positive probability.","statement":"If $\\mu$ is a correlated equilibrium distribution, there are a finite $\\Omega$, a common prior $p$ with $p(\\omega)>0$ for all $\\omega$, and an information system in which all players are Bayes rational at all states and $s$ has law $\\mu$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["null-cells"],"preds":["subjective"],"succs":["def1974"],"isLibrary":false},"def1974":{"id":"def1974","label":"§4(g)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.isCEDistribution_iff_1974","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L381","sourceLabel":"papers/Aum87/Aum87.lean:381","blueprintUrl":null,"summary":"The 1974 definition, with extra private information, gives the same distributions.","statement":"$\\mu$ is a correlated equilibrium distribution if and only if it is the law of some $f$ on a finite $(\\Gamma,p)$ with partitions $\\mathcal J^i$ such that $f^i$ is $\\mathcal J^i$-measurable and no $\\mathcal J^i$-measurable deviation raises $E\\,h^i$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["converse","main"],"succs":[],"isLibrary":false},"ck":{"id":"ck","label":"§4(h)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.mainTheorem_commonKnowledge","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L397","sourceLabel":"papers/Aum87/Aum87.lean:397","blueprintUrl":null,"summary":"Common knowledge of rationality at one state suffices for the conditional action law.","statement":"Let $M(\\omega)$ be the cell of $\\omega$ in the meet $\\bigwedge\\mathcal P^i$. If $p(\\omega)>0$ and all players are Bayes rational throughout $M(\\omega)$, then the law of $s$ under $p(\\cdot\\mid M(\\omega))$ is a correlated equilibrium distribution.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["main"],"succs":[],"isLibrary":false},"subjective":{"id":"subjective","label":"§5, priors","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.mainTheorem_subjective","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L305","sourceLabel":"papers/Aum87/Aum87.lean:305","blueprintUrl":null,"summary":"With distinct priors the same argument gives a subjective correlated equilibrium.","statement":"If each player is Bayes rational at each state under their own prior $p^i$, then $E^i h^i(s^{-i},g^i)\\le E^i h^i(s)$ for each $i$ and each $g^i$ that is a function of $s^i$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["ced","rational"],"succs":["converse","fig7","main"],"isLibrary":false},"chicken":{"id":"chicken","label":"Figs. 4–5","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.chicken_mainTheorem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476","sourceLabel":"papers/Aum87/Aum87.lean:476","blueprintUrl":null,"summary":"The Main Theorem applied to chicken. Each player expects $5$.","statement":"In chicken with payoffs $\\begin{pmatrix}6,6&2,7\\\\7,2&0,0\\end{pmatrix}$, probability $1/3$ on each of (top, left), (top, right), (bottom, left) is a correlated equilibrium distribution.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["main"],"succs":[],"isLibrary":false},"fig7":{"id":"fig7","label":"Figs. 6–7","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Aum87.figure7_not_isCEDistribution","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L562","sourceLabel":"papers/Aum87/Aum87.lean:562","blueprintUrl":null,"summary":"With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution.","statement":"For the priors of Figure 7 on the game of Figure 6, all players are Bayes rational at all states and $E^1h^1(s)=E^2h^2(s)=3$. The law of $s$ under $p^i$ is not a correlated equilibrium distribution for $i=1,2$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["subjective"],"succs":[],"isLibrary":false},"fn14":{"id":"fn14","label":"Footnote 14","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Aum87.footnote14_counterexample","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L661","sourceLabel":"papers/Aum87/Aum87.lean:661","blueprintUrl":null,"summary":"A $4\\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs.","statement":"There are a zero-sum game and a correlated equilibrium distribution $\\mu$ such that $\\mu\\ne\\sum_t w_t\\,x_t\\otimes y_t$ for all weights $w$ and all pairs $(x_t,y_t)$ of optimal strategies.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["footnote14"],"preds":["lib:GameTheoryLib.ZeroSumGame.mixedExtension","prop23"],"succs":[],"isLibrary":false},"fn14fix":{"id":"fn14fix","label":"Note 14 fixed","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Aum87.footnote14_corrected","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L679","sourceLabel":"papers/Aum87/Aum87.lean:679","blueprintUrl":null,"summary":"Given any suggestion, the law of the opponent's action is an optimal strategy of the opponent.","statement":"Let $v$ be the value and $M$ the row player's payoff matrix. For every correlated equilibrium distribution $(p_{jk})$, $\\sum_k M_{qk}p_{jk}\\le v\\sum_kp_{jk}$ for all $j,q$, and $\\sum_jM_{jr}p_{jk}\\ge v\\sum_jp_{jk}$ for all $k,r$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.ZeroSumGame.mixedExtension","prop23"],"succs":[],"isLibrary":false},"infinite":{"id":"infinite","label":"Not covered","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof.","statement":"Version of the Main Theorem for priors that are general probability measures and information given by $\\sigma$-fields. Not formalized; priors here have finite support. Also not formalized: the convex hull comparison for Figure 5, compactness of the set of correlated equilibrium distributions, mixed actions (§4(f)), the general claims on subjective equilibria in games without weakly dominated actions (§5), and the three-person game of Figure 9 (§6).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["main"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.MathlibExtras.condOn":{"id":"lib:GameTheoryLib.MathlibExtras.condOn","label":"Conditional law","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.MathlibExtras.condOn","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/StdSimplex.html#GameTheoryLib.MathlibExtras.condOn","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"The law $p(\\cdot\\mid A)$ of a finitely supported $p$ given an event $A$.","statement":"The law $p(\\cdot\\mid A)$ of a finitely supported $p$ given an event $A$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["rational"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame":{"id":"lib:GameTheoryLib.StrategicGame","label":"Strategic game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"Players, action sets $S^i$ and payoffs $h^i:S\\to\\mathbb R$, where higher is better.","statement":"Players, action sets $S^i$ and payoffs $h^i:S\\to\\mathbb R$, where higher is better.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["ced","infosys"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium","label":"Correlated equilibrium (law)","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Correlated.html#GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"No departure function $\\varphi:S^i\\to S^i$ raises player $i$'s expected payoff under $\\mu$.","statement":"No departure function $\\varphi:S^i\\to S^i$ raises player $i$'s expected payoff under $\\mu$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["ced"],"isLibrary":true},"lib:GameTheoryLib.ZeroSumGame.mixedExtension":{"id":"lib:GameTheoryLib.ZeroSumGame.mixedExtension","label":"Mixed zero-sum game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ZeroSumGame.mixedExtension","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ZeroSum/MixedStrategy.html#GameTheoryLib.ZeroSumGame.mixedExtension","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"Expected cost under a pair of mixed strategies. Its saddle points are the pairs of optimal strategies.","statement":"Expected cost under a pair of mixed strategies. Its saddle points are the pairs of optimal strategies.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["fn14","fn14fix"],"isLibrary":true}},"errata":{"footnote14":{"id":"footnote14","kind":"counterexample","title":"Correlated equilibria of zero-sum games need not mix optimal pairs","paperRef":"Footnote 14, p. 14","resultId":"fn14","leanDecl":"Aum87.footnote14_counterexample","file":"papers/Aum87/Aum87.lean","line":661,"printed":"The footnote claims, for every two-person zero-sum game, that each correlated equilibrium is a convex combination of pairs of optimal strategies.","issue":"The failing claim is $\\mu\\in\\mathrm{conv}\\{x\\otimes y: x,y\\text{ optimal}\\}$. A correlated equilibrium only requires each conditional law of the opponent's action to be optimal, which is weaker. The Main Theorem does not use the footnote. The remark it is attached to (a unique pair of optimal strategies, both pure, is the only correlated equilibrium) follows by hand from the corrected statement.","counterexample":"Row payoffs $M=\\begin{pmatrix}0&0&-1&2\\\\0&0&2&-1\\\\1&-2&0&0\\\\-2&1&0&0\\end{pmatrix}$, value $0$. Take $\\mu=\\frac13$ on $(1,1)$ and $(2,2)$, and $\\frac16$ on $(1,2)$ and $(2,1)$. This is a correlated equilibrium distribution. Optimal strategies use only the first two actions, each with probability in $[\\frac13,\\frac23]$, so every optimal pair satisfies $x_1y_1+x_2y_2\\le\\frac59$, and so does every mixture. But $\\mu(1,1)+\\mu(2,2)=\\frac23>\\frac59$.","latexFix":"More generally, in any 2-person 0-sum game, for every correlated equilibrium and every action suggested with positive probability, the conditional distribution of the other player's action is an optimal strategy of the other player.","leanSnippet":"theorem footnote14_counterexample :\n    ¬ ∃ (T : Type) (w : StdSimplex ℝ T) (x y : T → MixedStrategy (Fin 4)),\n      (∀ t, footnote14Game.mixedExtension.IsSaddlePoint (x t) (y t)) ∧\n      ∀ j k, footnote14Law.weights (j, k) =\n        w.iConvexComb fun t => (x t).weights j * (y t).weights k"},"null-cells":{"id":"null-cells","kind":"omitted_case","title":"States whose information cell has probability zero","paperRef":"Section 3, p. 7 and Section 4(d), p. 11","resultId":"converse","leanDecl":"Aum87.converse","file":"papers/Aum87/Aum87.lean","line":349,"printed":"Bayes rationality is required at each state, through the conditional expectation given the player's information cell. The converse takes the equilibrium's own probability space as the state space.","issue":"The paper does not say what happens at cells of prior probability zero, where the conditional expectation is undefined. Condition (2.2) says nothing about suggestions of probability zero, so the converse needs a convention there.","counterexample":"No statement fails. The Main Theorem is proved with no requirement on such cells, which is the weakest hypothesis. The converse is proved with a state space in which every state has positive probability, so no convention is needed.","latexFix":"Add to Section 3: we assume without loss of generality that $p(\\omega)>0$ for each $\\omega\\in\\Omega$ (or: Bayes rationality is required only where the information cell has positive probability).","leanSnippet":"theorem converse {μ : StdSimplex ℝ G.Profile} (h : IsCEDistribution G μ) :\n    ∃ (n : ℕ) (I : InformationSystem G (Fin n)) (p : StdSimplex ℝ (Fin n)),\n      I.HasCommonPrior p ∧ (∀ ω, 0 \u003c p.weights ω) ∧ I.IsRational ∧ p.map I.action = μ"},"finiteness":{"id":"finiteness","kind":"strengthening","title":"Only the support of the prior has to be finite","paperRef":"Section 3, p. 6 and Section 4(c), p. 10","resultId":"main","leanDecl":"Aum87.mainTheorem","file":"papers/Aum87/Aum87.lean","line":317,"printed":"The game has $n$ players and the set $\\Omega$ of states is finite.","issue":"The proof uses finiteness only to sum over cells of positive probability.","counterexample":"The players, the actions and the states may be infinite in number, provided the prior has finite support.","latexFix":"No correction needed. One may remark that $\\Omega$ can be any set and $p$ any probability with finite support.","leanSnippet":"theorem mainTheorem (I : InformationSystem G Ω) {p : StdSimplex ℝ Ω}\n    (hp : I.HasCommonPrior p) (h : I.IsRational) : IsCEDistribution G (p.map I.action)"}}};
+    const stage = document.getElementById('bp-stage');
+    const canvas = document.getElementById('bp-canvas');
+    const modal = document.getElementById('bp-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const nodes = [...document.querySelectorAll('.bp-node')];
+    const edges = [...document.querySelectorAll('.bp-edge')];
+    let scale = 1, tx = 0, ty = 0;
+
+    function applyTransform() { canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+    function fitGraph() {
+      const svg = canvas.querySelector('svg');
+      if (!svg) return;
+      const w = parseFloat(svg.getAttribute('width')) || 800;
+      const h = parseFloat(svg.getAttribute('height')) || 400;
+      const sw = stage.clientWidth - 24, sh = Math.max(340, stage.clientHeight - 24);
+      scale = Math.min(1.15, sw / w, sh / h);
+      tx = Math.max(12, (stage.clientWidth - w * scale) / 2);
+      ty = 12;
+      applyTransform();
+    }
+    fitGraph();
+
+    document.getElementById('bp-zoom-in').onclick = () => { scale = Math.min(2.4, scale * 1.18); applyTransform(); };
+    document.getElementById('bp-zoom-out').onclick = () => { scale = Math.max(0.35, scale / 1.18); applyTransform(); };
+    document.getElementById('bp-fit').onclick = fitGraph;
+    document.getElementById('btn-print').onclick = () => window.print();
+    const themeEl = document.getElementById('theme');
+    if (themeEl) themeEl.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    };
+
+    let drag = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.bp-node, .bp-legend')) return;
+      drag = { x: e.clientX - tx, y: e.clientY - ty };
+      stage.classList.add('panning');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTransform();
+    });
+    window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('panning'); });
+
+    function collectCone(startId) {
+      const keep = new Set([startId]);
+      const walk = (id, key) => {
+        for (const nxt of (DATA.nodes[id]?.[key] || [])) {
+          if (!keep.has(nxt)) { keep.add(nxt); walk(nxt, key); }
+        }
+      };
+      walk(startId, 'preds'); walk(startId, 'succs');
+      return keep;
+    }
+
+    function focusNode(id) {
+      const keep = collectCone(id);
+      for (const el of nodes) {
+        const nid = el.dataset.nodeId;
+        el.classList.toggle('is-dimmed', !keep.has(nid));
+        el.classList.toggle('is-selected', nid === id);
+      }
+      for (const el of edges) {
+        const on = keep.has(el.dataset.from) && keep.has(el.dataset.to);
+        el.classList.toggle('is-dimmed', !on);
+        el.classList.toggle('is-focused', on);
+        el.setAttribute('marker-end', on ? 'url(#bp-arrow-accent)' : 'url(#bp-arrow)');
+      }
+    }
+
+    function clearFocus() {
+      for (const el of nodes) el.classList.remove('is-dimmed', 'is-selected');
+      for (const el of edges) {
+        el.classList.remove('is-dimmed', 'is-focused');
+        el.setAttribute('marker-end', 'url(#bp-arrow)');
+      }
+    }
+    document.getElementById('bp-reset').onclick = () => {
+      document.getElementById('bp-search').value = '';
+      document.getElementById('bp-filter').value = 'all';
+      clearFocus();
+    };
+
+    function applyFilter() {
+      const q = document.getElementById('bp-search').value.trim().toLowerCase();
+      const st = document.getElementById('bp-filter').value;
+      if (!q && st === 'all') { clearFocus(); return; }
+      const match = new Set();
+      for (const el of nodes) {
+        const n = DATA.nodes[el.dataset.nodeId];
+        const okSt = st === 'all' || n.status === st;
+        const okQ = !q || (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
+        if (okSt && okQ) match.add(n.id);
+      }
+      for (const el of nodes) el.classList.toggle('is-dimmed', !match.has(el.dataset.nodeId));
+      for (const el of edges) el.classList.toggle('is-dimmed', !(match.has(el.dataset.from) && match.has(el.dataset.to)));
+    }
+    document.getElementById('bp-search').oninput = applyFilter;
+    document.getElementById('bp-filter').onchange = applyFilter;
+
+    function typeset(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtStmt(s) {
+      return escHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function openModal(id) {
+      const n = DATA.nodes[id];
+      if (!n) return;
+      modalTitle.textContent = n.label;
+      const axBadge = n.unexpectedAxioms.length
+        ? '<span class="pill pill-counterexample">Unexpected axioms: ' + escHtml(n.unexpectedAxioms.join(', ')) + '</span>'
+        : (n.leanDecl ? '<span class="pill pill-proved">Standard axioms only</span>' : '');
+      const errHtml = n.errataIds.map(eid => {
+        const e = DATA.errata[eid];
+        return e ? '<div class="modal-stmt"><strong>' + escHtml(e.title) + ':</strong> ' + fmtStmt(e.issue) + (e.latexFix ? '<br><em>Fix:</em> ' + fmtStmt(e.latexFix) : '') + '</div>' : '';
+      }).join('');
+      const chips = (ids, label) => ids.length ? '<div><strong>' + label + ':</strong><div class="modal-chips">' +
+        ids.map(cid => '<button type="button" class="modal-chip" data-jump="' + escHtml(cid) + '">' + escHtml(DATA.nodes[cid]?.label || cid) + '</button>').join('') +
+        '</div></div>' : '';
+      modalBody.innerHTML =
+        '<div><span class="pill pill-' + escHtml(n.status) + '">' + escHtml(n.statusLabel) + '</span> ' +
+        '<span class="pill pill-out_of_scope">' + escHtml(n.kind) + '</span> ' + axBadge + '</div>' +
+        '<div class="modal-stmt">' + fmtStmt(n.statement || n.summary) + '</div>' +
+        errHtml +
+        (n.leanDecl ? '<div id="modal-decl"><strong>Lean declaration:</strong> <code>' + escHtml(n.leanDecl) + '</code></div>' : '') +
+        chips(n.preds, 'Uses (prerequisites)') +
+        chips(n.succs, 'Used by') +
+        '<div class="modal-foot"><button type="button" class="modal-chip" id="modal-focus">Focus ancestors &amp; dependents</button></div>';
+      if (n.leanDecl) {
+        const row = document.getElementById('modal-decl');
+        if (n.blueprintUrl) {
+          const bpEl = document.createElement('a');
+          bpEl.href = n.blueprintUrl;
+          bpEl.target = '_blank';
+          bpEl.rel = 'noopener';
+          bpEl.textContent = 'GameTheoryLib Blueprint ↗';
+          row.append(' · ', bpEl);
+        }
+        if (n.sourceUrl) {
+          const linkEl = document.createElement('a');
+          linkEl.href = n.sourceUrl;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener';
+          linkEl.textContent = (n.sourceLabel || 'Source') + ' ↗';
+          row.append(' · ', linkEl);
+        }
+      }
+      for (const b of modalBody.querySelectorAll('[data-jump]')) b.onclick = () => openModal(b.dataset.jump);
+      document.getElementById('modal-focus').onclick = () => { focusNode(id); modal.close(); };
+      typeset(modalBody);
+      if (!modal.open) modal.showModal();
+    }
+
+    document.getElementById('modal-close').onclick = () => modal.close();
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    for (const el of nodes) {
+      el.addEventListener('click', () => openModal(el.dataset.nodeId));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(el.dataset.nodeId); } });
+    }
+    for (const btn of document.querySelectorAll('[data-open-node]')) {
+      btn.addEventListener('click', () => openModal(btn.dataset.openNode));
+    }
+    for (const btn of document.querySelectorAll('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
+        catch { btn.textContent = 'Copy failed'; }
+      });
+    }
+    window.addEventListener('load', () => typeset(document.body));
+  })();
+  </script>
+</body>
+</html>
