@@ -936,7 +936,7 @@
 
     <section id="blind-audit">
       <h2>Blind LaTeX Audit (Technical Appendix)</h2>
-      <p class="protocol-note"><strong>Audit protocol:</strong> A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <p class="protocol-note"><strong>Audit protocol:</strong> A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
       <details class="audit-details">
         <summary>
           <span>Expand full Blind LaTeX Audit ▾</span>
@@ -1072,6 +1072,18 @@ $$</div>
 </li>
 <li>One small lemma was added after the blind reading: leaving everybody unassigned is never unstable in the narrow sense (<code>not_isUnstableAsPrinted_none</code>). The auditor did not see it.
 </li>
+</ul>
+<h3>5. Second blind reading</h3>
+<p>A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked all examples by hand and again with its own simulation of the procedure, including the ten stages of the example on p. 13. It found no error. It added these remarks:</p>
+<ul>
+<li>Theorem 2 uses the completed definition of stability. The two definitions are proved equivalent only when every applicant is assigned and every quota is filled.
+</li>
+<li>The version of Theorem 2 for the printed definition says nothing about problems in which no assignment places every applicant.
+</li>
+<li>Applicants never apply to a college that does not list them. If they applied and were refused, the outcome should be the same, but the number of stages could differ.
+</li>
+<li>Nothing is claimed about whether applicants could gain by misreporting their preferences.
+</li>
 </ul></div>
       </details>
     </section>
@@ -1080,7 +1092,7 @@ $$</div>
       <h2>Verification, Provenance &amp; Reproducibility</h2>
       <div class="prov-card">
         <h3>Audit Provenance &amp; AI Disclosure</h3>
-        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (separate session, not given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185" target="_blank" rel="noopener" title="GS62.theorem2_sample"><code>GS62.theorem2_sample</code> ↗</a> — Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in <code>theorem1_example1</code>.</dd></div><div><dt>Errata / author status</dt><dd>Findings not yet reviewed by a human</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185" target="_blank" rel="noopener" title="GS62.theorem2_sample"><code>GS62.theorem2_sample</code> ↗</a> — Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in <code>theorem1_example1</code>.</dd></div><div><dt>Errata / author status</dt><dd>Findings not yet reviewed by a human</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
       </div>
       <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
       <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame"><code>GameTheoryLib.StrategicGame</code> ↗</a>

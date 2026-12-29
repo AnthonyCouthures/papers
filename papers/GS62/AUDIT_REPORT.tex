@@ -66,7 +66,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Findings:} & 2 discrepancies $\cdot$ 3 strengthenings $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
 \textbf{Paper edition:} & Published PDF (The American Mathematical Monthly 69(1), 9--15, 1962; JSTOR scan)~\cite{paper} (audited 2026-12-30) \\
-\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (separate session, not given the paper) \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
 \textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}} --- Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in {\footnotesize\texttt{theorem1\_\allowbreak example1}}. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet reviewed by a human \\
@@ -410,7 +410,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
 \end{tcolorbox}
 
 \medskip
@@ -509,6 +509,16 @@ The auditor did not compile the code. The formalizing session did. Every theorem
   \item Fair assignments and the application game are not in the paper.
   \item The remark on a college-optimal assignment (p. 14) is not formalized.
   \item One small lemma was added after the blind reading: leaving everybody unassigned is never unstable in the narrow sense ({\footnotesize\texttt{not\_\allowbreak isUnstableAsPrinted\_\allowbreak none}}). The auditor did not see it.
+\end{itemize}
+\subsection*{5. Second blind reading}
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked all examples by hand and again with its own simulation of the procedure, including the ten stages of the example on p. 13. It found no error. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Theorem 2 uses the completed definition of stability. The two definitions are proved equivalent only when every applicant is assigned and every quota is filled.
+  \item The version of Theorem 2 for the printed definition says nothing about problems in which no assignment places every applicant.
+  \item Applicants never apply to a college that does not list them. If they applied and were refused, the outcome should be the same, but the number of stages could differ.
+  \item Nothing is claimed about whether applicants could gain by misreporting their preferences.
 \end{itemize}
 
 

@@ -16,7 +16,7 @@ Lean 4 formalization of **D. Gale, L. S. Shapley**, *College Admissions and the 
 
 - **Paper version audited:** Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan) *(audited 2026-12-30)*
 - **Formalization model / tooling:** Claude Opus 5.6
-- **Blind audit model:** Claude Opus 5.6 (separate session, not given the paper)
+- **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** None yet. No human has reviewed this work.
 - **Non-vacuity witness:** [`GS62.theorem2_sample`](https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185) — Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in `theorem1_example1`.
 - **Errata / author status:** Findings not yet reviewed by a human

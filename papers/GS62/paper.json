@@ -512,12 +512,12 @@
       "boundary": "The second condition is added. Without it, a college with an empty list admits nobody."
     }
   ],
-  "blindAuditProtocol": "A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper.",
+  "blindAuditProtocol": "A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
   "provenance": {
     "auditDate": "2026-12-30",
     "paperVersion": "Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan)",
     "formalizerModel": "Claude Opus 5.6",
-    "blindAuditModel": "Claude Opus 5.6 (separate session, not given the paper)",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
     "humanReviewedBy": "None yet. No human has reviewed this work.",
     "nonVacuityWitness": {
       "leanDecl": "GS62.theorem2_sample",

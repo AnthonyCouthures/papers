@@ -89,3 +89,12 @@ The auditor did not compile the code. The formalizing session did. Every theorem
 - Fair assignments and the application game are not in the paper.
 - The remark on a college-optimal assignment (p. 14) is not formalized.
 - One small lemma was added after the blind reading: leaving everybody unassigned is never unstable in the narrow sense (`not_isUnstableAsPrinted_none`). The auditor did not see it.
+
+## 5. Second blind reading
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked all examples by hand and again with its own simulation of the procedure, including the ten stages of the example on p. 13. It found no error. It added these remarks:
+
+- Theorem 2 uses the completed definition of stability. The two definitions are proved equivalent only when every applicant is assigned and every quota is filled.
+- The version of Theorem 2 for the printed definition says nothing about problems in which no assignment places every applicant.
+- Applicants never apply to a college that does not list them. If they applied and were refused, the outcome should be the same, but the number of stages could differ.
+- Nothing is claimed about whether applicants could gain by misreporting their preferences.
