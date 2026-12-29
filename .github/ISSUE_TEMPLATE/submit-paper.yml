@@ -1,14 +1,23 @@
-name: Submit a paper to the archive
-description: Request archival of a Lean 4 paper formalization built on GameTheoryLib (if you prefer not to open a PR directly).
+name: Submit or list a paper
+description: Archive a Lean 4 paper formalization in GameTheoryLib/papers or list an external paper repository on gametheorylib.org.
 title: "[Paper]: "
 labels: ["paper-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form if you built a Lean 4 formalization on **GameTheoryLib** and would like it archived in `GameTheoryLib/papers` (with published Audit Report and Blueprint Graph).
+        Use this form to submit a Lean 4 formalization built on **GameTheoryLib** — either to archive it inside `GameTheoryLib/papers` (hosted at `gametheorylib.org/papers/<Key>/`) or to list your own external repository on `gametheorylib.org/papers.html`.
         If you are comfortable with Git, you can also open a pull request directly following [CONTRIBUTING.md](https://github.com/GameTheoryLib/papers/blob/main/CONTRIBUTING.md).
         All submissions are reviewed by maintainers and are not auto-merged.
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: Hosting preference
+      options:
+        - Archive in GameTheoryLib/papers (published at gametheorylib.org/papers/<Key>/)
+        - Keep in my own repository (list on gametheorylib.org/papers.html)
+    validations:
+      required: true
   - type: input
     id: title
     attributes:
