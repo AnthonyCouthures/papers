@@ -1,0 +1,11 @@
+name = "Aum87"
+defaultTargets = ["Aum87"]
+
+[[require]]
+name = "GameTheoryLib"
+git = "https://github.com/GameTheoryLib/GameTheoryLib"
+rev = "ccfc6adecdd517a9ce74f7296123c7f1a5ad5423"  # a commit SHA of GameTheoryLib, not of your own repository
+
+[[lean_lib]]
+name = "Aum87"
+moreLeanArgs = ["-EhasSorry"]

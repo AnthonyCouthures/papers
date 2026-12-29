@@ -1,0 +1,371 @@
+{
+  "key": "Aum87",
+  "title": "Correlated Equilibrium as an Expression of Bayesian Rationality",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "lean": "4.36.0",
+  "gtlRev": "ccfc6adecdd517a9ce74f7296123c7f1a5ad5423",
+  "checkFile": "Check.lean",
+  "graphUrl": "https://gametheorylib.org/papers/Aum87/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "Correlated Equilibrium as an Expression of Bayesian Rationality",
+    "authors": [
+      "Robert J. Aumann"
+    ],
+    "journal": "Econometrica",
+    "volume": 55,
+    "number": 1,
+    "pages": "1–18",
+    "year": 1987,
+    "doi": "10.2307/1911154"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.StrategicGame",
+      "label": "Strategic game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "summary": "Players, action sets $S^i$ and payoffs $h^i:S\\to\\mathbb R$, where higher is better."
+    },
+    {
+      "id": "GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium",
+      "label": "Correlated equilibrium (law)",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Correlated",
+      "summary": "No departure function $\\varphi:S^i\\to S^i$ raises player $i$'s expected payoff under $\\mu$."
+    },
+    {
+      "id": "GameTheoryLib.MathlibExtras.condOn",
+      "label": "Conditional law",
+      "kind": "definition",
+      "module": "GameTheoryLib.MathlibExtras.StdSimplex",
+      "summary": "The law $p(\\cdot\\mid A)$ of a finitely supported $p$ given an event $A$."
+    },
+    {
+      "id": "GameTheoryLib.ZeroSumGame.mixedExtension",
+      "label": "Mixed zero-sum game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.ZeroSum.MixedStrategy",
+      "summary": "Expected cost under a pair of mixed strategies. Its saddle points are the pairs of optimal strategies."
+    }
+  ],
+  "results": [
+    {
+      "id": "ced",
+      "label": "Def. 2.1",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Aum87.isCEDistribution_iff",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 87,
+      "summary": "Correlated equilibrium distributions as laws of random action profiles, shown equivalent to GameTheoryLib's condition on the law.",
+      "statement": "$\\mu\\in\\Delta(S)$ is the law of a correlated equilibrium on some finite probability space if and only if $E_\\mu h^i(s^{-i},\\varphi(s^i))\\le E_\\mu h^i(s)$ for every $i$ and every $\\varphi:S^i\\to S^i$.",
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame",
+        "GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium"
+      ]
+    },
+    {
+      "id": "prop23",
+      "label": "Prop. 2.3",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.proposition_2_3",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 98,
+      "summary": "In finite two-person games they are the laws that satisfy the linear inequalities (2.4) and (2.5).",
+      "statement": "$(p_{jk})$ is a correlated equilibrium distribution if and only if $\\sum_k(h^1_{jk}-h^1_{qk})p_{jk}\\ge0$ for all $j,q\\in S^1$ and $\\sum_j(h^2_{jk}-h^2_{jr})p_{jk}\\ge0$ for all $k,r\\in S^2$.",
+      "dependsOn": [
+        "ced"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium"
+      ]
+    },
+    {
+      "id": "infosys",
+      "label": "Info. system",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Aum87.InformationSystem",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 146,
+      "summary": "States, a prior and an information partition for each player, and the actions chosen at each state.",
+      "statement": "A set $\\Omega$ of states, priors $p^i$, partitions $\\mathcal P^i$ of $\\Omega$, and $s:\\Omega\\to S$ such that each $s^i$ is $\\mathcal P^i$-measurable. The common prior assumption says $p^1=\\dots=p^n=p$.",
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame"
+      ]
+    },
+    {
+      "id": "rational",
+      "label": "Rationality",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Aum87.InformationSystem.IsRationalAt",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 171,
+      "summary": "The chosen action maximizes expected payoff given the player's information, if that has positive probability.",
+      "statement": "Player $i$ is Bayes rational at $\\omega$ if $E(h^i(s)\\mid\\mathcal P^i)(\\omega)\\ge E(h^i(s^{-i},a)\\mid\\mathcal P^i)(\\omega)$ for every $a\\in S^i$, whenever the cell of $\\omega$ in $\\mathcal P^i$ has positive prior probability.",
+      "dependsOn": [
+        "infosys"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.MathlibExtras.condOn"
+      ]
+    },
+    {
+      "id": "main",
+      "label": "Main Theorem",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.mainTheorem",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 317,
+      "summary": "With a common prior, Bayes rationality at every state makes the action law a correlated equilibrium distribution.",
+      "statement": "If all priors equal $p$ and each player is Bayes rational at each $\\omega\\in\\Omega$, then the law of $s$ under $p$ is a correlated equilibrium distribution of $G$.",
+      "dependsOn": [
+        "subjective",
+        "ced"
+      ]
+    },
+    {
+      "id": "converse",
+      "label": "Converse",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.converse",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 349,
+      "summary": "§4(d): every correlated equilibrium distribution arises this way, with all states of positive probability.",
+      "statement": "If $\\mu$ is a correlated equilibrium distribution, there are a finite $\\Omega$, a common prior $p$ with $p(\\omega)>0$ for all $\\omega$, and an information system in which all players are Bayes rational at all states and $s$ has law $\\mu$.",
+      "dependsOn": [
+        "rational",
+        "ced"
+      ]
+    },
+    {
+      "id": "def1974",
+      "label": "§4(g)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.isCEDistribution_iff_1974",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 381,
+      "summary": "The 1974 definition, with extra private information, gives the same distributions.",
+      "statement": "$\\mu$ is a correlated equilibrium distribution if and only if it is the law of some $f$ on a finite $(\\Gamma,p)$ with partitions $\\mathcal J^i$ such that $f^i$ is $\\mathcal J^i$-measurable and no $\\mathcal J^i$-measurable deviation raises $E\\,h^i$.",
+      "dependsOn": [
+        "main",
+        "converse"
+      ]
+    },
+    {
+      "id": "ck",
+      "label": "§4(h)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.mainTheorem_commonKnowledge",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 397,
+      "summary": "Common knowledge of rationality at one state suffices for the conditional action law.",
+      "statement": "Let $M(\\omega)$ be the cell of $\\omega$ in the meet $\\bigwedge\\mathcal P^i$. If $p(\\omega)>0$ and all players are Bayes rational throughout $M(\\omega)$, then the law of $s$ under $p(\\cdot\\mid M(\\omega))$ is a correlated equilibrium distribution.",
+      "dependsOn": [
+        "main"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.MathlibExtras.condOn"
+      ]
+    },
+    {
+      "id": "subjective",
+      "label": "§5, priors",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.mainTheorem_subjective",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 305,
+      "summary": "With distinct priors the same argument gives a subjective correlated equilibrium.",
+      "statement": "If each player is Bayes rational at each state under their own prior $p^i$, then $E^i h^i(s^{-i},g^i)\\le E^i h^i(s)$ for each $i$ and each $g^i$ that is a function of $s^i$.",
+      "dependsOn": [
+        "rational",
+        "ced"
+      ]
+    },
+    {
+      "id": "chicken",
+      "label": "Figs. 4–5",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.chicken_mainTheorem",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 476,
+      "summary": "The Main Theorem applied to chicken. Each player expects $5$.",
+      "statement": "In chicken with payoffs $\\begin{pmatrix}6,6&2,7\\\\7,2&0,0\\end{pmatrix}$, probability $1/3$ on each of (top, left), (top, right), (bottom, left) is a correlated equilibrium distribution.",
+      "dependsOn": [
+        "main"
+      ]
+    },
+    {
+      "id": "fig7",
+      "label": "Figs. 6–7",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Aum87.figure7_not_isCEDistribution",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 562,
+      "summary": "With distinct priors, rational players of a zero-sum game both expect $3$, and neither law is a correlated equilibrium distribution.",
+      "statement": "For the priors of Figure 7 on the game of Figure 6, all players are Bayes rational at all states and $E^1h^1(s)=E^2h^2(s)=3$. The law of $s$ under $p^i$ is not a correlated equilibrium distribution for $i=1,2$.",
+      "dependsOn": [
+        "subjective",
+        "ced"
+      ]
+    },
+    {
+      "id": "fn14",
+      "label": "Footnote 14",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Aum87.footnote14_counterexample",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 661,
+      "summary": "A $4\\times4$ zero-sum game has a correlated equilibrium that is not a mixture of optimal pairs.",
+      "statement": "There are a zero-sum game and a correlated equilibrium distribution $\\mu$ such that $\\mu\\ne\\sum_t w_t\\,x_t\\otimes y_t$ for all weights $w$ and all pairs $(x_t,y_t)$ of optimal strategies.",
+      "dependsOn": [
+        "prop23"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.ZeroSumGame.mixedExtension"
+      ]
+    },
+    {
+      "id": "fn14fix",
+      "label": "Note 14 fixed",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Aum87.footnote14_corrected",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 679,
+      "summary": "Given any suggestion, the law of the opponent's action is an optimal strategy of the opponent.",
+      "statement": "Let $v$ be the value and $M$ the row player's payoff matrix. For every correlated equilibrium distribution $(p_{jk})$, $\\sum_k M_{qk}p_{jk}\\le v\\sum_kp_{jk}$ for all $j,q$, and $\\sum_jM_{jr}p_{jk}\\ge v\\sum_jp_{jk}$ for all $k,r$.",
+      "dependsOn": [
+        "prop23"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.ZeroSumGame.mixedExtension"
+      ]
+    },
+    {
+      "id": "infinite",
+      "label": "Not covered",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "General priors (§4(c)) and side remarks of §§2, 4(f), 5 and 6 stated without a full proof.",
+      "statement": "Version of the Main Theorem for priors that are general probability measures and information given by $\\sigma$-fields. Not formalized; priors here have finite support. Also not formalized: the convex hull comparison for Figure 5, compactness of the set of correlated equilibrium distributions, mixed actions (§4(f)), the general claims on subjective equilibria in games without weakly dominated actions (§5), and the three-person game of Figure 9 (§6).",
+      "dependsOn": [
+        "main"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "footnote14",
+      "kind": "counterexample",
+      "title": "Correlated equilibria of zero-sum games need not mix optimal pairs",
+      "paperRef": "Footnote 14, p. 14",
+      "resultId": "fn14",
+      "leanDecl": "Aum87.footnote14_counterexample",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 661,
+      "printed": "The footnote claims, for every two-person zero-sum game, that each correlated equilibrium is a convex combination of pairs of optimal strategies.",
+      "issue": "The failing claim is $\\mu\\in\\mathrm{conv}\\{x\\otimes y: x,y\\text{ optimal}\\}$. A correlated equilibrium only requires each conditional law of the opponent's action to be optimal, which is weaker. The Main Theorem does not use the footnote. The remark it is attached to (a unique pair of optimal strategies, both pure, is the only correlated equilibrium) follows by hand from the corrected statement.",
+      "counterexample": "Row payoffs $M=\\begin{pmatrix}0&0&-1&2\\\\0&0&2&-1\\\\1&-2&0&0\\\\-2&1&0&0\\end{pmatrix}$, value $0$. Take $\\mu=\\frac13$ on $(1,1)$ and $(2,2)$, and $\\frac16$ on $(1,2)$ and $(2,1)$. This is a correlated equilibrium distribution. Optimal strategies use only the first two actions, each with probability in $[\\frac13,\\frac23]$, so every optimal pair satisfies $x_1y_1+x_2y_2\\le\\frac59$, and so does every mixture. But $\\mu(1,1)+\\mu(2,2)=\\frac23>\\frac59$.",
+      "latexFix": "More generally, in any 2-person 0-sum game, for every correlated equilibrium and every action suggested with positive probability, the conditional distribution of the other player's action is an optimal strategy of the other player.",
+      "leanSnippet": "theorem footnote14_counterexample :\n    ¬ ∃ (T : Type) (w : StdSimplex ℝ T) (x y : T → MixedStrategy (Fin 4)),\n      (∀ t, footnote14Game.mixedExtension.IsSaddlePoint (x t) (y t)) ∧\n      ∀ j k, footnote14Law.weights (j, k) =\n        w.iConvexComb fun t => (x t).weights j * (y t).weights k"
+    },
+    {
+      "id": "null-cells",
+      "kind": "omitted_case",
+      "title": "States whose information cell has probability zero",
+      "paperRef": "Section 3, p. 7 and Section 4(d), p. 11",
+      "resultId": "converse",
+      "leanDecl": "Aum87.converse",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 349,
+      "printed": "Bayes rationality is required at each state, through the conditional expectation given the player's information cell. The converse takes the equilibrium's own probability space as the state space.",
+      "issue": "The paper does not say what happens at cells of prior probability zero, where the conditional expectation is undefined. Condition (2.2) says nothing about suggestions of probability zero, so the converse needs a convention there.",
+      "counterexample": "No statement fails. The Main Theorem is proved with no requirement on such cells, which is the weakest hypothesis. The converse is proved with a state space in which every state has positive probability, so no convention is needed.",
+      "latexFix": "Add to Section 3: we assume without loss of generality that $p(\\omega)>0$ for each $\\omega\\in\\Omega$ (or: Bayes rationality is required only where the information cell has positive probability).",
+      "leanSnippet": "theorem converse {μ : StdSimplex ℝ G.Profile} (h : IsCEDistribution G μ) :\n    ∃ (n : ℕ) (I : InformationSystem G (Fin n)) (p : StdSimplex ℝ (Fin n)),\n      I.HasCommonPrior p ∧ (∀ ω, 0 < p.weights ω) ∧ I.IsRational ∧ p.map I.action = μ"
+    },
+    {
+      "id": "finiteness",
+      "kind": "strengthening",
+      "title": "Only the support of the prior has to be finite",
+      "paperRef": "Section 3, p. 6 and Section 4(c), p. 10",
+      "resultId": "main",
+      "leanDecl": "Aum87.mainTheorem",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 317,
+      "printed": "The game has $n$ players and the set $\\Omega$ of states is finite.",
+      "issue": "The proof uses finiteness only to sum over cells of positive probability.",
+      "counterexample": "The players, the actions and the states may be infinite in number, provided the prior has finite support.",
+      "latexFix": "No correction needed. One may remark that $\\Omega$ can be any set and $p$ any probability with finite support.",
+      "leanSnippet": "theorem mainTheorem (I : InformationSystem G Ω) {p : StdSimplex ℝ Ω}\n    (hp : I.HasCommonPrior p) (h : I.IsRational) : IsCEDistribution G (p.map I.action)"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "Probability spaces",
+      "paper": "$\\Gamma$ and $\\Omega$ are finite.",
+      "lean": "Laws are finitely supported (`StdSimplex ℝ Ω`) on an arbitrary set; the space in the definition of a correlated equilibrium distribution is `Fin n`.",
+      "boundary": "Contains the finite case. Priors that are not finitely supported are not covered."
+    },
+    {
+      "scope": "Zero-probability cells",
+      "paper": "Conditional expectation given the information cell, with no convention for null cells.",
+      "lean": "`IsRationalAt` holds automatically at a state whose cell has prior probability zero.",
+      "boundary": "Weakest reading of the hypothesis in the Main Theorem. The converse is given with all states of positive probability."
+    },
+    {
+      "scope": "Partitions and common knowledge",
+      "paper": "Partitions $\\mathcal P^i$ of $\\Omega$ and their meet.",
+      "lean": "Equivalence relations (`Setoid Ω`); the meet is the generated equivalence relation, and an event is common knowledge at a state when it contains the state's cell in the meet (Aumann 1976).",
+      "boundary": "Same objects. Lean orders partitions the other way, so the meet is written as a supremum."
+    },
+    {
+      "scope": "Common knowledge theorem",
+      "paper": "Section 4(h) argues in words that one may restrict the model to the smallest common knowledge event.",
+      "lean": "The prior is conditioned on that event, and the true state is assumed to have positive prior probability.",
+      "boundary": "The conclusion is about the conditional law of actions, not the law under the original prior."
+    },
+    {
+      "scope": "Zero-sum sign convention",
+      "paper": "Payoffs to the row player.",
+      "lean": "GameTheoryLib's `ZeroSumGame` uses costs of the row player, so the matrix enters with a minus sign.",
+      "boundary": "Only a change of sign; optimal pairs are the saddle points of the mixed extension."
+    }
+  ],
+  "blindAuditProtocol": "A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
+  "provenance": {
+    "auditDate": "2026-12-29",
+    "paperVersion": "Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "Aum87.chicken_mainTheorem",
+      "file": "papers/Aum87/Aum87.lean",
+      "line": 476,
+      "note": "Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5)."
+    },
+    "errataStatus": "Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.",
+    "license": "Apache-2.0"
+  },
+  "pdfUrl": "AUDIT_REPORT.pdf"
+}
