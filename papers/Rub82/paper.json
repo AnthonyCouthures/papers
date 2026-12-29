@@ -586,14 +586,14 @@
     "paperVersion": "Published version, Econometrica 50(1), 97–109, January 1982 (scanned PDF)",
     "formalizerModel": "Claude Opus 5.6",
     "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
-    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "humanReviewedBy": "One colleague of the contributor read this report. No human has checked the Lean statements against the paper.",
     "nonVacuityWitness": {
       "leanDecl": "Rub82.main_theorem_half",
       "file": "papers/Rub82/Rub82.lean",
       "line": 2212,
       "note": "Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3."
     },
-    "errataStatus": "Found during formalization. Not reported to the author and not reviewed by a human.",
+    "errataStatus": "Found during formalization. Not reported to the author and not checked against the paper by a human.",
     "license": "Apache-2.0"
   },
   "repo": "https://github.com/GameTheoryLib/papers",

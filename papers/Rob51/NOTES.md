@@ -42,4 +42,4 @@ The Lean file is `Rob51.lean`.
 - The remark that the two bounds need not become equal is not formalized.
 - Footnote 2, on a problem from the RAND series, is not formalized.
 
-No human has reviewed this work yet.
+One colleague has read the audit report. No human has checked the Lean file against the paper.

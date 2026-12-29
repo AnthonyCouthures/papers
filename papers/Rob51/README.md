@@ -17,9 +17,9 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 - **Paper version audited:** Published PDF (Annals of Mathematics 54(2), 296–301, 1951; JSTOR scan) *(audited 2026-12-29)*
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
-- **Human semantic review:** None yet. No human has reviewed this work.
+- **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
 - **Non-vacuity witness:** [`Rob51.main_theorem_pennies`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075) — Applies the Theorem to an explicit vector system of period 8 in matching pennies.
-- **Errata / author status:** Findings not yet reviewed by a human
+- **Errata / author status:** Findings not yet checked against the paper by a human
 - **License:** Apache-2.0
 
 ## Audit findings

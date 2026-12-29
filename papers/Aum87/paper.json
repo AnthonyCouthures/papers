@@ -357,14 +357,14 @@
     "paperVersion": "Published PDF from JSTOR (Econometrica 55(1), 1–18, 1987)",
     "formalizerModel": "Claude Opus 5.6",
     "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
-    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "humanReviewedBy": "One colleague of the contributor read this report. No human has checked the Lean statements against the paper.",
     "nonVacuityWitness": {
       "leanDecl": "Aum87.chicken_mainTheorem",
       "file": "papers/Aum87/Aum87.lean",
       "line": 476,
       "note": "Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5)."
     },
-    "errataStatus": "Found by the AI formalizer and checked in Lean. Not reviewed by a human and not sent to the author or the journal.",
+    "errataStatus": "Found by the AI formalizer and checked in Lean. Not checked against the paper by a human and not sent to the author or the journal.",
     "license": "Apache-2.0"
   },
   "pdfUrl": "AUDIT_REPORT.pdf"

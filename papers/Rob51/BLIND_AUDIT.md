@@ -3,7 +3,7 @@
 A separate AI session translated the Lean code back into mathematics. It received the code without comments and was told
 not to open the paper. File and directory names still hinted at the source, and it ran the same model that wrote the
 formalization. The text below edits its report for length. The comparison in section 4 was then made by the formalizing
-session, which had the paper. No human has reviewed either part yet.
+session, which had the paper. No human has checked either part against the paper.
 
 ## 1. Definitions
 

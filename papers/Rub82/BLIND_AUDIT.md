@@ -1,6 +1,6 @@
 # Blind LaTeX Audit
 
-Sections 1 to 5 were written from the compiled code alone, with comments and proofs removed, by an agent that did not open the paper. They report what the code says. Section 6 was added afterwards by the formalizing agent, which had read the paper. No human has reviewed this audit.
+Sections 1 to 5 were written from the compiled code alone, with comments and proofs removed, by an agent that did not open the paper. They report what the code says. Section 6 was added afterwards by the formalizing agent, which had read the paper. No human has checked this audit against the paper.
 
 ## 1. Model
 
