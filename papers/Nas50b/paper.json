@@ -390,12 +390,12 @@
       "boundary": "The strip is not compact. Such a set $S$ exists for every barter set (`exists_money_problem`). The remark that money must change hands is not formalized."
     }
   ],
-  "blindAuditProtocol": "Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part.",
+  "blindAuditProtocol": "Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
   "provenance": {
     "auditDate": "2026-12-30",
     "paperVersion": "Published version, Econometrica 18(2), 155–162, April 1950 (scanned PDF)",
     "formalizerModel": "Claude Opus 5.6",
-    "blindAuditModel": "Claude Opus 5.6 (separate session, not given the paper)",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
     "humanReviewedBy": "None yet. No human has reviewed this work.",
     "nonVacuityWitness": {
       "leanDecl": "Nas50b.hypotheses_hold_together",
@@ -405,5 +405,10 @@
     },
     "errataStatus": "Found during formalization. Not reviewed by a human.",
     "license": "Apache-2.0"
-  }
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/Nas50b/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Nas50b/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
 }

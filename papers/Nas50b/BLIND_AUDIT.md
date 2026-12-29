@@ -54,3 +54,12 @@ q_1 q_2 \le c_1(S)\, c_2(S), \qquad c(S) \in S, \quad c_1(S) \ge 0, \quad c_2(S)
 - Strict substitution is not in the paper. Without it, the claim on p. 157 that assumptions (1)-(5) give a utility function is false, even after the misprint is corrected.
 - Compactness is an assumption in the paper as well (p. 158).
 - The converse, that the product rule satisfies (6), (7) and (8), is not discussed in the paper.
+
+## 5. Second blind reading
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked the examples by hand and compared all 512 deals of the barter example. It found no false or empty theorem. It added these remarks:
+
+- The main theorem concerns rules defined on all bargaining problems, including sets with negative coordinates. Nothing is proved for rules on a smaller class of problems.
+- The utility theory and the bargaining theorem are not joined. No theorem shows that the graph of a situation is compact or offers both individuals a gain. The paper assumes both.
+- The barter construction asks for a single deal from which both individuals gain. A lottery between two deals would be a weaker condition.
+- In the second counterexample to the utility assumptions, the corrected assumption (4) holds because no three anticipations are strictly ordered.
