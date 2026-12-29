@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Formalization Audit Report · Perfect Equilibrium in a Bargaining Model</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --paper: #fcf9fb; --paper-alt: #f5f0f5;
+      --ink: #000000; --muted: #404046; --line: #e4dae2; --line-strong: #cbbbc8;
+      --plum: #4d227a; --plum-fill: #4d227a; --heading: #8f185d; --accent: #9c1963; --wash-plum: #f0eaf7;
+      --mark: #4a237a; --mark-dot: #b01e6e;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #6b6375;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
+        --plum: #c3a6f0; --plum-fill: #6b3aa3; --heading: #f08cc0; --accent: #f285bd; --wash-plum: #2e2340;
+        --mark: #c3a6f0; --mark-dot: #f285bd;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+        --edge: #a79cb5;
+      }
+      :root[data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      :root[data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      :root[data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      :root[data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      :root[data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      :root[data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      :root[data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      :root[data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      :root[data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      :root[data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { text-decoration: underline }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .12em .35em; border-radius: 4px }
+    .wrap { width: min(1080px, 91vw); margin: 0 auto }
+
+    /* Native GameTheoryLib topbar */
+    header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
+    .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 1.04rem/1 var(--sans); letter-spacing: -.025em; color: var(--ink); white-space: nowrap }
+    .brand:hover { color: var(--accent); text-decoration: none }
+    .brand .mark { color: var(--mark); flex-shrink: 0 }
+    .brand .mark-dot { fill: var(--mark-dot) }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
+    .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
+    .top-nav a:hover { color: var(--accent); text-decoration: none }
+    .top-nav a[aria-current="page"] { color: var(--heading); font-weight: 600 }
+    .top-nav a[aria-current="page"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mark-dot) }
+    .top-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .top-nav a.nav-back:hover { color: var(--accent) }
+    .top-tools { display: flex; align-items: center; gap: 10px }
+    .top-btn { border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 5px 11px; font: 600 .82rem var(--sans); cursor: pointer }
+    .top-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #theme { display: inline-flex; align-items: center; padding: 5px; border: 0; background: none; color: var(--ink); cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Subpage banner matching GameTheoryLib .page-header.subpage-header */
+    .hero { background: linear-gradient(125deg, #321963 0%, #6e1b6e 52%, #b01e6e 100%); color: #fff; padding: 26px 0 28px }
+    .eyebrow { font: 700 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; opacity: .88; margin-bottom: 8px; display: block }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.24 }
+    .hero-meta { margin: 0; opacity: .92; font-size: .95rem }
+    .hero code { background: rgba(255, 255, 255, .2); color: #fff }
+    .cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-size: .85rem }
+    .cert-ok { background: #146c43; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-warn { background: #be123c; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px }
+
+    main { padding: 26px 0 64px; display: grid; gap: 34px }
+    section h2 { margin: 0 0 12px; font-size: clamp(1.24rem, 1.8vw, 1.42rem); color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 6px }
+
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+    .score-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; background: var(--surface) }
+    .score-card strong { display: block; font-size: 1.9rem; line-height: 1.15 }
+    .score-card span { font-size: .84rem; color: var(--muted); font-weight: 600 }
+    .sc-proved strong { color: var(--good) }
+    .sc-fixed strong { color: var(--fixed) }
+    .sc-counter strong { color: var(--counter) }
+    .sc-scope strong { color: var(--scope) }
+    .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
+    .cov-seg { height: 100% }
+
+    /* Classical Blueprint Graph Panel */
+    .bp-shell { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); overflow: hidden }
+    .bp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: .84rem }
+    .bp-toolbar input, .bp-toolbar select, .bp-toolbar button { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--surface); color: var(--ink); font: 600 .82rem var(--sans) }
+    .bp-toolbar input[type="search"] { min-width: 220px }
+    .bp-toolbar button { cursor: pointer }
+    .bp-toolbar button:hover { border-color: var(--accent); color: var(--accent) }
+    .bp-open-full { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--wash-plum); color: var(--plum); font: 600 .82rem var(--sans); text-decoration: none }
+    .bp-open-full:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .bp-stage { position: relative; min-height: 360px; max-height: 640px; overflow: hidden; background: var(--bg); cursor: grab; user-select: none }
+    .bp-stage.panning { cursor: grabbing }
+    .bp-canvas { transform-origin: 0 0; display: inline-block; padding: 12px }
+    .bp-svg { display: block }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; color: var(--edge); transition: opacity .15s, stroke .15s }
+    .bp-node { cursor: pointer; transition: opacity .15s }
+    .bp-node:hover .bp-shape, .bp-node:focus-visible .bp-shape { stroke-width: 3px }
+    .bp-node.is-dimmed, .bp-edge.is-dimmed { opacity: .16 }
+    .bp-node.is-selected .bp-shape { stroke-width: 3.4px; filter: drop-shadow(0 2px 6px rgba(77, 34, 122, .35)) }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.2; marker-end: url(#bp-arrow-accent) }
+    .bp-label { font: 600 11.5px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+
+    .bp-legend { position: absolute; top: 10px; left: 10px; z-index: 10; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 11px; font-size: .78rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); max-width: 280px }
+    .bp-legend summary { cursor: pointer; font-weight: 700; color: var(--plum); list-style: none }
+    .bp-legend-rows { display: grid; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line) }
+    .bp-legend-row { display: flex; align-items: center; gap: 8px }
+
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
+    .errata-list { display: grid; gap: 16px }
+    .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
+    .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
+    .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
+    .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
+    .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
+    .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
+    .erratum-col h4 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+    .erratum-col p { margin: 0 0 6px }
+    .erratum-col p:last-child { margin-bottom: 0 }
+    .fix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+    .fix-head h4 { margin: 0 }
+    .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
+    .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
+
+    /* Pills & Table */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
+    .prov-card { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); margin-bottom: 14px }
+    .prov-card h3 { margin: 0 0 10px; font-size: .92rem; color: var(--plum) }
+    .prov-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .88rem }
+    .prov-grid dt { font: 700 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px }
+    .prov-grid dd { margin: 0; overflow-wrap: anywhere }
+
+    .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
+    .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
+    .map-table thead th { background: var(--paper-alt); font-size: .8rem }
+    .row-node-btn { background: none; border: 0; padding: 0; font: 700 .91rem var(--sans); color: var(--plum); cursor: pointer; text-align: left }
+    .row-node-btn:hover { color: var(--accent); text-decoration: underline }
+
+    /* Blueprint Statement Modal */
+    dialog.bp-modal { width: min(680px, 94vw); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 22px 60px rgba(0,0,0,.28) }
+    dialog.bp-modal::backdrop { background: rgba(20, 12, 32, .5); backdrop-filter: blur(2px) }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--paper); border-bottom: 1px solid var(--line) }
+    .modal-head h3 { margin: 0; font-size: 1.12rem }
+    .modal-close { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-weight: 700 }
+    .modal-body { padding: 16px 20px 20px; display: grid; gap: 12px; font-size: .94rem }
+    .modal-stmt { padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0 }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px }
+    .modal-chip { border: 1px solid var(--line-strong); background: var(--paper-alt); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; cursor: pointer }
+    .modal-chip:hover { border-color: var(--accent); color: var(--accent) }
+    .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line) }
+
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
+    .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
+    .math-block { overflow-x: auto; margin: 10px 0 }
+
+    @media (max-width: 860px) {
+      .score-grid { grid-template-columns: repeat(2, 1fr) }
+      .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: 1fr }
+    }
+    @media print {
+      header.topbar, .bp-toolbar, .copy-btn, dialog.bp-modal { display: none !important }
+      .bp-stage { max-height: none; overflow: visible }
+      .bp-canvas { transform: none !important }
+      body { font-size: 11pt }
+      .erratum-card, .bp-shell { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="https://gametheorylib.org/"><svg class="mark" aria-hidden="true" width="24" height="24" viewBox="0 0 42 42"><path d="M5 30 18 5l19 11-13 21L5 30l32-14M18 5l6 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/><circle cx="18" cy="5" r="4.3" fill="currentColor"/><circle cx="37" cy="16" r="4.3" fill="currentColor"/><circle cx="24" cy="37" r="4.3" fill="currentColor"/><circle cx="5" cy="30" r="4.3" fill="currentColor"/><circle cx="21.4" cy="22.8" r="4.3" class="mark-dot"/></svg><span>GameTheoryLib</span></a>
+      <nav class="top-nav" aria-label="Paper navigation">
+        <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+        <a href="#" aria-current="page">Audit Report</a>
+        <a href="dep_graph.html">Dependency graph</a>
+        <a href="https://doi.org/10.2307/1912531" target="_blank" rel="noopener">Paper DOI ↗</a>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="btn-print">Print / PDF</button>
+        <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+  <svg class="theme-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="theme-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">GameTheoryLib · Formalization Audit Report</span>
+      <h1>Perfect Equilibrium in a Bargaining Model</h1>
+      <p class="hero-meta">Ariel Rubinstein — <em>Econometrica, 50(1), 97–109, (1982)</em></p>
+      <div class="cert-bar">
+        <span class="cert-ok">✓ 0 sorry · Standard axioms only</span>
+        <span>Lean v4.36.0</span>
+        <span>GameTheoryLib <code>ccfc6ade</code></span>
+        <span>Audited 2026-12-29</span>
+        <span>✓ Non-vacuity witness</span>
+        <span>License <code>Apache-2.0</code></span>
+        <span>Formalized by <strong>Anthony Couthures, with Claude Opus 5.6</strong></span>
+        <a href="https://doi.org/10.2307/1912531" target="_blank" rel="noopener">DOI ↗</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="scorecard">
+      <h2>Verification Scorecard</h2>
+      <div class="score-grid">
+        <div class="score-card sc-proved"><strong>17</strong><span>Proved as stated</span></div>
+        <div class="score-card sc-fixed"><strong>9</strong><span>Proved (fixed / qualified)</span></div>
+        <div class="score-card sc-counter"><strong>1</strong><span>Refuted (counterexample)</span></div>
+        <div class="score-card sc-scope"><strong>1</strong><span>Out of scope</span></div>
+      </div>
+      <div class="cov-bar" aria-label="Coverage breakdown">
+        <div class="cov-seg" style="width:60.7%;background:#1a7f37" title="Proved: 17"></div>
+        <div class="cov-seg" style="width:32.1%;background:#d97706" title="Fixed: 9"></div>
+        <div class="cov-seg" style="width:3.6%;background:#be123c" title="Counterexamples: 1"></div>
+        <div class="cov-seg" style="width:3.6%;background:#94a3b8" title="Out of scope: 1"></div>
+      </div>
+    </section>
+
+    <section id="blueprint-graph">
+      <h2>Dependency Graph (Classical Lean Blueprint)</h2>
+      <div class="bp-shell">
+        <div class="bp-toolbar">
+          <input type="search" id="bp-search" placeholder="Find theorem or definition…">
+          <select id="bp-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="proved">Proved as stated</option>
+            <option value="fixed">Proved (fixed)</option>
+            <option value="counterexample">Counterexample</option>
+            <option value="out_of_scope">Out of scope</option>
+            <option value="library">GameTheoryLib</option>
+          </select>
+          <button type="button" id="bp-zoom-in" title="Zoom in">+</button>
+          <button type="button" id="bp-zoom-out" title="Zoom out">−</button>
+          <button type="button" id="bp-fit">Fit</button>
+          <button type="button" id="bp-reset">Reset focus</button>
+          <a class="bp-open-full" href="dep_graph.html">Full-screen graph ↗</a>
+          <span style="margin-left:auto;color:var(--muted)">Click any box or ellipse to inspect its statement</span>
+        </div>
+        <div class="bp-stage" id="bp-stage">
+          <details class="bp-legend">
+            <summary>Blueprint Legend ▾</summary>
+            <div class="bp-legend-rows">
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Definition / assumption</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Theorem / lemma / remark</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.5"/></svg> Proved as stated</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/></svg> Proved (fixed / qualified)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/></svg> Refuted (counterexample)</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/></svg> Out of scope / conjecture</div>
+              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.5"/></svg> GameTheoryLib foundation</div>
+            </div>
+          </details>
+          <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 952" width="1168" height="952" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="315.0" y="6.0" width="538.0" height="88.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="325.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="agree" data-to="l1" d="M 455.0 401.0 C 455.0 425.1, 250.5 434.4, 250.5 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="agree" data-to="l2" d="M 527.0 401.0 C 527.0 425.1, 746.5 434.4, 746.5 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="agree" data-to="p2" d="M 473.0 401.0 C 473.0 425.2, 404.0 434.5, 404.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="agree" data-to="p3" d="M 509.0 401.0 C 509.0 425.2, 575.0 434.5, 575.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="agree" data-to="thmweak" d="M 491.0 401.0 C 460.4 468.1, 493.4 493.6, 524.0 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c1lt" data-to="ex" d="M 394.0 725.0 C 394.0 789.5, 472.0 814.0, 472.0 878.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="half" d="M 572.5 725.0 C 620.0 789.5, 704.0 814.1, 656.5 878.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="delta" data-to="p1" d="M 707.0 401.0 C 707.0 425.2, 900.0 434.5, 900.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="delta" data-to="p2" d="M 671.0 401.0 C 671.0 425.2, 422.0 434.5, 422.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="delta" data-to="p3" d="M 689.0 401.0 C 689.0 425.2, 593.0 434.5, 593.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="l1" data-to="l4" d="M 250.5 509.0 C 250.5 533.1, 209.0 542.4, 209.0 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="l2" data-to="l3" d="M 746.5 509.0 C 746.5 533.1, 363.0 542.4, 363.0 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="l3" data-to="p4" d="M 363.0 617.0 C 363.0 641.1, 211.5 650.4, 211.5 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="l4" data-to="p4" d="M 209.0 617.0 C 209.0 641.5, 193.5 650.8, 193.5 675.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="nash" d="M 405.0 77.0 C 405.0 145.3, 542.0 171.3, 542.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.TwoPlayerGame" data-to="nash" d="M 581.0 77.0 C 511.2 145.3, 490.2 171.3, 560.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff" data-to="nashprop" d="M 751.0 83.0 C 681.3 155.0, 59.3 279.0, 129.0 351.0" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff" data-to="sub" d="M 769.0 83.0 C 806.4 155.0, 348.9 279.2, 311.5 351.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="nash" d="M 584.0 185.0 C 584.0 207.9, 578.0 216.6, 578.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="pe" d="M 602.0 185.0 C 602.0 207.9, 751.0 216.6, 751.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="prefs" d="M 566.0 185.0 C 566.0 207.0, 393.0 214.5, 393.0 236.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="nash" data-to="nashprop" d="M 551.0 290.0 C 551.0 315.4, 111.0 325.1, 111.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="nash" data-to="sub" d="M 569.0 290.0 C 569.0 315.7, 275.5 325.5, 275.5 351.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="nashprop" data-to="ex" d="M 111.0 401.0 C 3.3 473.0, 346.3 807.3, 454.0 879.3" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p1" data-to="ctr" d="M 927.0 509.0 C 927.0 533.1, 931.5 542.4, 931.5 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p1" data-to="delay" d="M 909.0 509.0 C 909.0 531.0, 735.5 538.7, 735.5 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p1" data-to="thmweak" d="M 891.0 509.0 C 891.0 531.0, 542.0 538.7, 542.0 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p2" data-to="thm" d="M 413.0 509.0 C 366.5 581.0, 537.5 704.5, 584.0 776.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p3" data-to="p4" d="M 584.0 509.0 C 622.4 578.8, 267.9 605.4, 229.5 675.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="p4" data-to="thm" d="M 211.5 725.0 C 211.5 747.0, 566.0 755.4, 566.0 777.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="pe" data-to="agree" d="M 742.0 290.0 C 742.0 315.5, 500.0 325.1, 500.0 350.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="pe" data-to="imm" d="M 778.0 290.0 C 778.0 315.4, 1046.0 325.1, 1046.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="pe" data-to="p1" d="M 760.0 290.0 C 695.0 360.8, 853.0 387.8, 918.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="pe" data-to="sub" d="M 724.0 290.0 C 724.0 315.4, 293.5 325.1, 293.5 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prefs" data-to="agree" d="M 384.2 293.0 C 384.2 317.2, 482.0 326.4, 482.0 350.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prefs" data-to="delta" d="M 401.8 293.0 C 401.8 317.1, 689.0 326.4, 689.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prefs" data-to="gen" d="M 419.5 293.0 C 419.5 315.0, 856.5 322.5, 856.5 344.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="prefs" data-to="nashprop" d="M 366.5 293.0 C 366.5 317.4, 93.0 326.7, 93.0 351.0" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sub" data-to="delay" d="M 293.5 401.0 C 262.9 468.1, 686.9 493.6, 717.5 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm" data-to="ex" d="M 575.0 827.0 C 575.0 849.0, 490.0 857.3, 490.0 879.3" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm" data-to="half" d="M 593.0 827.0 C 593.0 849.0, 674.5 856.6, 674.5 878.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmweak" data-to="c1eq" d="M 566.2 623.0 C 566.2 645.0, 945.0 652.5, 945.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmweak" data-to="c1gt" d="M 549.6 623.0 C 549.6 645.0, 751.0 652.5, 751.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmweak" data-to="c1lt" d="M 499.8 623.0 C 499.8 645.0, 394.0 652.5, 394.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmweak" data-to="c2" d="M 516.4 623.0 C 516.4 645.0, 572.5 652.5, 572.5 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmweak" data-to="thm" d="M 533.0 623.0 C 459.2 687.9, 528.2 712.6, 602.0 777.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="model" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Bargaining game (Proved)">
+    <title>Bargaining game — Proved as stated (Rub82.outcome)</title>
+    <rect class="bp-shape" x="512.0" y="138.0" width="144.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="161.0" fill="#0b3d1a">Bargaining game</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="prefs" data-status="fixed" data-kind="definition" tabindex="0" role="button" aria-label="Assumptions (A-1)–(A-5) (Fixed)">
+    <title>Assumptions (A-1)–(A-5) — Proved (corrected / extra hypothesis) (Rub82.Axioms)</title>
+    <rect class="bp-shape" x="330.0" y="240.0" width="126.0" height="52.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="393.0" y="259.0" fill="#5c2b06">Assumptions</text>
+    <text class="bp-label" x="393.0" y="273.0" fill="#5c2b06">(A-1)–(A-5)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="nash" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Nash equilibrium (Proved)">
+    <title>Nash equilibrium — Proved as stated (Rub82.bargainingGame)</title>
+    <rect class="bp-shape" x="484.0" y="243.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="560.0" y="266.0" fill="#0b3d1a">Nash equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="nashprop" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Proposition (§3) (Proved)">
+    <title>Proposition (§3) — Proved as stated (Rub82.nash_proposition)</title>
+    <ellipse class="bp-shape" cx="111.0" cy="377.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="111.0" y="377.0" fill="#0b3d1a">Proposition (§3)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="pe" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Perfect equilibrium (Proved)">
+    <title>Perfect equilibrium — Proved as stated (Rub82.IsPerfect)</title>
+    <rect class="bp-shape" x="664.0" y="243.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="751.0" y="266.0" fill="#0b3d1a">Perfect equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="sub" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Subgame check (Proved)">
+    <title>Subgame check — Proved as stated (Rub82.IsPerfect.nash_subgame)</title>
+    <ellipse class="bp-shape" cx="293.5" cy="377.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="293.5" y="377.0" fill="#0b3d1a">Subgame check</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="agree" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Agreement is reached (Proved)">
+    <title>Agreement is reached — Proved as stated (Rub82.IsPerfect.exists_agree)</title>
+    <ellipse class="bp-shape" cx="491.0" cy="377.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="491.0" y="377.0" fill="#0b3d1a">Agreement is reached</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="l1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 1 (Proved)">
+    <title>Lemma 1 — Proved as stated (Rub82.lemma1)</title>
+    <ellipse class="bp-shape" cx="250.5" cy="485.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="250.5" y="485.0" fill="#0b3d1a">Lemma 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="l2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 2 (Proved)">
+    <title>Lemma 2 — Proved as stated (Rub82.lemma2)</title>
+    <ellipse class="bp-shape" cx="746.5" cy="485.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="746.5" y="485.0" fill="#0b3d1a">Lemma 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="l3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 3 (Proved)">
+    <title>Lemma 3 — Proved as stated (Rub82.lemma3)</title>
+    <ellipse class="bp-shape" cx="363.0" cy="593.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="363.0" y="593.0" fill="#0b3d1a">Lemma 3</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="l4" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma 4 (Proved)">
+    <title>Lemma 4 — Proved as stated (Rub82.lemma4)</title>
+    <ellipse class="bp-shape" cx="209.0" cy="593.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="209.0" y="593.0" fill="#0b3d1a">Lemma 4</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="delta" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Candidate pairs (Proved)">
+    <title>Candidate pairs — Proved as stated (Rub82.Delta)</title>
+    <rect class="bp-shape" x="617.0" y="354.0" width="144.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="689.0" y="377.0" fill="#0b3d1a">Candidate pairs</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="p1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Proposition 1 (Proved)">
+    <title>Proposition 1 — Proved as stated (Rub82.proposition1)</title>
+    <ellipse class="bp-shape" cx="909.0" cy="485.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="909.0" y="485.0" fill="#0b3d1a">Proposition 1</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="p2" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Proposition 2 (Fixed)">
+    <title>Proposition 2 — Proved (corrected / extra hypothesis) (Rub82.proposition2)</title>
+    <ellipse class="bp-shape" cx="413.0" cy="485.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="413.0" y="485.0" fill="#5c2b06">Proposition 2</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="p3" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Proposition 3 (Fixed)">
+    <title>Proposition 3 — Proved (corrected / extra hypothesis) (Rub82.proposition3)</title>
+    <ellipse class="bp-shape" cx="584.0" cy="485.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="485.0" fill="#5c2b06">Proposition 3</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="p4" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Proposition 4 (Fixed)">
+    <title>Proposition 4 — Proved (corrected / extra hypothesis) (Rub82.proposition4)</title>
+    <ellipse class="bp-shape" cx="211.5" cy="701.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="211.5" y="701.0" fill="#5c2b06">Proposition 4</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="thm" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem (Fixed)">
+    <title>Theorem — Proved (corrected / extra hypothesis) (Rub82.main_theorem)</title>
+    <ellipse class="bp-shape" cx="584.0" cy="803.0" rx="63.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="803.0" fill="#5c2b06">Theorem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="thmweak" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem, weaker assumptions (Proved)">
+    <title>Theorem, weaker assumptions — Proved as stated (Rub82.main_theorem_weak)</title>
+    <ellipse class="bp-shape" cx="533.0" cy="593.0" rx="79.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="533.0" y="586.0" fill="#0b3d1a">Theorem, weaker</text>
+    <text class="bp-label" x="533.0" y="600.0" fill="#0b3d1a">assumptions</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="ctr" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem as printed (Counterexample)">
+    <title>Theorem as printed — Refuted (counterexample proved) (Rub82.printed_theorem_fails)</title>
+    <ellipse class="bp-shape" cx="931.5" cy="593.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="931.5" y="593.0" fill="#6b0b22">Theorem as printed</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="c1gt" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Conclusion 1 (1) (Fixed)">
+    <title>Conclusion 1 (1) — Proved (corrected / extra hypothesis) (Rub82.conclusion1_gt)</title>
+    <ellipse class="bp-shape" cx="751.0" cy="701.0" rx="83.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="751.0" y="701.0" fill="#5c2b06">Conclusion 1 (1)</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="c1eq" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Conclusion 1 (2) (Fixed)">
+    <title>Conclusion 1 (2) — Proved (corrected / extra hypothesis) (Rub82.conclusion1_eq)</title>
+    <ellipse class="bp-shape" cx="945.0" cy="701.0" rx="83.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="945.0" y="701.0" fill="#5c2b06">Conclusion 1 (2)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="c1lt" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Conclusion 1 (3) (Proved)">
+    <title>Conclusion 1 (3) — Proved as stated (Rub82.conclusion1_lt)</title>
+    <ellipse class="bp-shape" cx="394.0" cy="701.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="394.0" y="701.0" fill="#0b3d1a">Conclusion 1 (3)</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="c2" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Conclusion 2 (Fixed)">
+    <title>Conclusion 2 — Proved (corrected / extra hypothesis) (Rub82.conclusion2)</title>
+    <ellipse class="bp-shape" cx="572.5" cy="701.0" rx="67.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="572.5" y="701.0" fill="#5c2b06">Conclusion 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="imm" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Immediate agreement (Proved)">
+    <title>Immediate agreement — Proved as stated (Rub82.immediate_agreement)</title>
+    <ellipse class="bp-shape" cx="1046.0" cy="377.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1046.0" y="377.0" fill="#0b3d1a">Immediate agreement</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="delay" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Delayed agreement (§6) (Fixed)">
+    <title>Delayed agreement (§6) — Proved (corrected / extra hypothesis) (Rub82.delayed_agreement)</title>
+    <ellipse class="bp-shape" cx="726.5" cy="593.0" rx="86.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="726.5" y="586.0" fill="#5c2b06">Delayed agreement</text>
+    <text class="bp-label" x="726.5" y="600.0" fill="#5c2b06">(§6)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="half" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example: factors 1/2 (Proved)">
+    <title>Example: factors 1/2 — Proved as stated (Rub82.main_theorem_half)</title>
+    <ellipse class="bp-shape" cx="665.5" cy="905.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="665.5" y="905.0" fill="#0b3d1a">Example: factors 1/2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example (§3) (Proved)">
+    <title>Example (§3) — Proved as stated (Rub82.half_not_perfect)</title>
+    <ellipse class="bp-shape" cx="472.0" cy="905.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="472.0" y="905.0" fill="#0b3d1a">Example (§3)</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope" data-node-id="gen" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="Time-varying preferences (Out of scope)">
+    <title>Time-varying preferences — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="856.5" cy="377.0" rx="67.5" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="856.5" y="370.0" fill="#475569">Time-varying</text>
+    <text class="bp-label" x="856.5" y="384.0" fill="#475569">preferences</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Nash equilibrium (GameTheoryLib)">
+    <title>Nash equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="329.0" y="30.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="405.0" y="53.0" fill="#321963">Nash equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.TwoPlayerGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Two-player game (GameTheoryLib)">
+    <title>Two-player game — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame)</title>
+    <rect class="bp-shape" x="509.0" y="30.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="581.0" y="53.0" fill="#321963">Two-player game</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff" data-status="library" data-kind="theorem" tabindex="0" role="button" aria-label="Two-player Nash criterion (GameTheoryLib)">
+    <title>Two-player Nash criterion — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff)</title>
+    <ellipse class="bp-shape" cx="760.0" cy="53.0" rx="79.0" ry="29.0" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="760.0" y="46.0" fill="#321963">Two-player Nash</text>
+    <text class="bp-label" x="760.0" y="60.0" fill="#321963">criterion</text>
+  </g>
+</g>
+</svg>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="errata">
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">3 discrepancies / counterexamples</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span> <span class="pill tag-omitted">2 routine cases completed</span></div>
+      <div class="errata-list"><article class="erratum-card tag-counter" id="erratum-continuity">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">(A-4), p. 101; Propositions 2–3 and Theorem, pp. 105–106</span>
+        <h3>Continuity (A-4) must hold in both directions</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>(A-4) is stated in one direction: if $r_n\to r$ and $(r_n,t_1)\succsim_i(s,t_2)$ for all $n$, then $(r,t_1)\succsim_i(s,t_2)$. The Theorem then claims that $A=\Delta_1$ is a closed interval.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Machine-checked counterexample</h4>
+          <p>Give portion $s$ today the value $v(s)=s$ if $s&lt;1/4$ and $v(s)=s+1$ otherwise. One period of delay changes a value $v$ to $v-3/2$ if $v&lt;3/2$ and to $v-5/4$ otherwise. This player 1 satisfies (A-1)–(A-5) as printed, and $d_1(x)$ jumps from $0$ to $1/4$ at $x=1/2$. Let player 2 have the fixed cost $2/5$. Then $\Delta=\{(2/5,0),(13/20,1/4)\}$, both first coordinates lie in $A$, and $1/2\notin\Delta_1$. The failing claim is that $A=\Delta_1$ is an interval.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.printed_theorem_fails">Rub82.printed_theorem_fails</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Add to (A-4): if $r_n\to r$ and $(s,t_2)\succsim_i(r_n,t_1)$ for all $n$, then $(s,t_2)\succsim_i(r,t_1)$.">Copy LaTeX</button>
+          </div>
+          <p>Add to (A-4): if $r_n\to r$ and $(s,t_2)\succsim_i(r_n,t_1)$ for all $n$, then $(s,t_2)\succsim_i(r,t_1)$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:2158</code></span></div><pre><code>theorem printed_theorem_fails :
+    ∃ R : Player → Pref, (∀ i, PrintedAxioms i (R i)) ∧
+      (∀ x, x ∈ Delta₁ R ↔ (x : ℝ) = 2 / 5 ∨ (x : ℝ) = 13 / 20) ∧
+      Delta₁ R ⊆ PEP R .row ∧ ¬ Conclusion R</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-fixed" id="erratum-large-cost">
+      <header class="erratum-head">
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
+        <span class="erratum-ref">Conclusion 1, p. 107</span>
+        <h3>Conclusion 1 (1) needs a cost of at most 1</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>If $c_1&gt;c_2$, then $c_2$ is the only perfect equilibrium partition.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Exact gap &amp; diagnosis</h4>
+          <p>For $c_1=3$ and $c_2=2$ the only perfect equilibrium partition is $1$, so the claimed equality $x=c_2$ fails ($1\neq 2$).</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.printed_conclusion1_fails">Rub82.printed_conclusion1_fails</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Replace $c_2$ by $\min\{c_2,1\}$ in part (1) and $c_1\le x\le 1$ by $\min\{c_1,1\}\le x\le 1$ in part (2), or assume $c_1,c_2\le 1$.">Copy LaTeX</button>
+          </div>
+          <p>Replace $c_2$ by $\min\{c_2,1\}$ in part (1) and $c_1\le x\le 1$ by $\min\{c_1,1\}\le x\le 1$ in part (2), or assume $c_1,c_2\le 1$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:2189</code></span></div><pre><code>theorem printed_conclusion1_fails :
+    ∃ R : Player → Pref, IsFixedCost .row 3 (R .row) ∧ IsFixedCost .col 2 (R .col) ∧
+      (∀ s, s ∈ PEP R .row ↔ s = 1) ∧ ¬ ∃ s ∈ PEP R .row, (s : ℝ) = 2</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-delta-one">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Family II, p. 101; Conclusion 2, p. 108</span>
+        <h3>A discounting factor of 1 is outside the assumptions</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>Family II allows $0&lt;\delta_i\le 1$ and is said to satisfy the assumptions. Conclusion 2 only asks that one factor be below 1.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>With $\delta_i=1$ player $i$ is indifferent to delay, so (A-2) fails and the Theorem does not apply. Conclusion 2 is still true. We prove it from a version of the Theorem in which only one player needs to be impatient.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.discount_one_violates_time">Rub82.discount_one_violates_time</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="State family II for $0&lt;\delta_i&lt;1$, and note that the Theorem still holds when (A-2) is weakened to $(s,t_1)\succsim_i(s,t_2)$ for one of the players.">Copy LaTeX</button>
+          </div>
+          <p>State family II for $0&lt;\delta_i&lt;1$, and note that the Theorem still holds when (A-2) is weakened to $(s,t_1)\succsim_i(s,t_2)$ for one of the players.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:2202</code></span></div><pre><code>theorem discount_one_violates_time {i : Player} {R : Pref} (h : IsDiscounting i 1 R) :
+    ¬ PrintedAxioms i R</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-disagreement">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Lemmas 1–4, pp. 103–104</span>
+        <h3>Every perfect equilibrium must be shown to reach agreement</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>The proofs use the agreed partition and its date in a continuation game. Section 4 says that (A-1) and (A-2) are enough.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>A continuation could be perpetual disagreement, where neither exists. We rule this out using continuity and the impatience of one player. Continuity is also used for a player whose portion is zero, a case on which (A-2) is silent. We have not settled whether the lemmas can fail from (A-1) and (A-2) alone.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.IsPerfect.exists_agree">exists_agree</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="Add a lemma before Lemma 1: under (A-1), (A-2) and (A-4), every perfect equilibrium $(\hat f,\hat g)$ has $T(\hat f,\hat g)&lt;\infty$.">Copy LaTeX</button>
+          </div>
+          <p>Add a lemma before Lemma 1: under (A-1), (A-2) and (A-4), every perfect equilibrium $(\hat f,\hat g)$ has $T(\hat f,\hat g)&lt;\infty$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:717</code></span></div><pre><code>theorem IsPerfect.exists_agree {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))
+    {k : Player} (hk : Impatient k (R k)) {i : Player} {p q : Strategy}
+    (h : IsPerfect R i p q) : ∃ s t, outcome p q = .agree s t ∧ 1 ≤ t</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-fixed" id="erratum-delay-sign">
+      <header class="erratum-head">
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
+        <span class="erratum-ref">§6, p. 108</span>
+        <h3>Reversed sign in the example of delayed agreement</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>The discussion of the example says that $\varepsilon(s^1)\ge s^1-c$ and that the last restriction is $x_0\ge 2c$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Exact gap &amp; diagnosis</h4>
+          <p>Player 2 rejects $s^1$ only if $1-\varepsilon(s^1)-c\ge 1-s^1$, which means $\varepsilon(s^1)\le s^1-c$. This agrees with the definition of $\varepsilon$ on p. 107. The last restriction concerns $\varepsilon(x_0)$. The partition that both players prefer to reach at once is $\varepsilon(x_0)$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.delayed_agreement">Rub82.delayed_agreement</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Write $\varepsilon(s^1)\le s^1-c$ and $\varepsilon(x_0)\ge 2c$, and replace $1-\varepsilon(x_0)$ by $\varepsilon(x_0)$.">Copy LaTeX</button>
+          </div>
+          <p>Write $\varepsilon(s^1)\le s^1-c$ and $\varepsilon(x_0)\ge 2c$, and replace $1-\varepsilon(x_0)$ by $\varepsilon(x_0)$.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:1915</code></span></div><pre><code>theorem delayed_agreement {R : Player → Pref} {c : ℝ} (hc : 0 &lt; c)
+    (h₁ : IsFixedCost .row c (R .row)) (h₂ : IsFixedCost .col c (R .col))
+    {ε : S → S} (hε : ∀ x, (ε x : ℝ) ≤ max 0 (x - c)) {x₀ : S} (hmax : ∀ x, ε x ≤ ε x₀)
+    (hx₀ : 2 * c ≤ ε x₀) :
+    ∃ p q, IsPerfect R .row p q ∧ outcome p q = .agree (ε x₀) 2</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-weaker">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Theorem, p. 106</span>
+        <h3>The Theorem holds under weaker assumptions</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>Both players satisfy (A-1)–(A-5), including strict impatience and stationarity.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result proved in Lean</h4>
+          <p>Only one player has to be impatient. Stationarity (A-3) is not used, because the definition of perfect equilibrium already restarts the clock after each rejection. This does not cover preferences over calendar time. As a consequence, Conclusion 2 does not need a strictly positive discounting factor, and Conclusion 1 allows a zero cost.</p>
+          <p class="witness"><strong>Lean witness:</strong> <code title="Rub82.main_theorem_weak">Rub82.main_theorem_weak</code></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            
+          </div>
+          <p class="muted">See formalization notes.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>Rub82.lean:1446</code></span></div><pre><code>theorem main_theorem_weak {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))
+    {k : Player} (hk : Impatient k (R k)) : Conclusion R</code></pre></div>
+      </div>
+    </details>
+    </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>Paper-to-Lean Result Map</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
+          <tbody><tr>
+      <td><button type="button" class="row-node-btn" data-open-node="model">Bargaining game</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.outcome</code></td>
+      <td>Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="prefs">Assumptions (A-1)–(A-5)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.Axioms</code></td>
+      <td>Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="nash">Nash equilibrium</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.bargainingGame</code></td>
+      <td>The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="nashprop">Proposition (§3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.nash_proposition</code></td>
+      <td>Every partition is the outcome of some Nash equilibrium.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="pe">Perfect equilibrium</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.IsPerfect</code></td>
+      <td>The six conditions (P-1)–(P-6), after every sequence of rejected offers.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="sub">Subgame check</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.IsPerfect.nash_subgame</code></td>
+      <td>A perfect equilibrium is a Nash equilibrium after every history.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="agree">Agreement is reached</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.IsPerfect.exists_agree</code></td>
+      <td>No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="l1">Lemma 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.lemma1</code></td>
+      <td>A better demand $b&gt;a$ is countered by some $c\in B$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="l2">Lemma 2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.lemma2</code></td>
+      <td>The mirror image of Lemma 1 for player 2.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="l3">Lemma 3</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.lemma3</code></td>
+      <td>Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="l4">Lemma 4</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.lemma4</code></td>
+      <td>The mirror image of Lemma 3 for player 2.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="delta">Candidate pairs</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.Delta</code></td>
+      <td>Pairs $(x,y)$ in which each player is just willing to accept today rather than wait.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="p1">Proposition 1</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.proposition1</code></td>
+      <td>Points of $\Delta$ give stationary perfect equilibria.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="p2">Proposition 2</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.proposition2</code></td>
+      <td>$\Delta$ is not empty, with continuity in both directions.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="p3">Proposition 3</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.proposition3</code></td>
+      <td>$\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="p4">Proposition 4</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.proposition4</code></td>
+      <td>Every perfect equilibrium partition comes from $\Delta$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="thm">Theorem</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.main_theorem</code></td>
+      <td>$A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="thmweak">Theorem, weaker assumptions</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.main_theorem_weak</code></td>
+      <td>The same conclusion when delay is costless for one of the players.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="ctr">Theorem as printed</button></td>
+      <td><span class="pill pill-counterexample">Counterexample</span></td>
+      <td><code>Rub82.printed_theorem_fails</code></td>
+      <td>With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="c1gt">Conclusion 1 (1)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.conclusion1_gt</code></td>
+      <td>If $c_1&gt;c_2$, the only equilibrium partition is $\min(c_2,1)$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="c1eq">Conclusion 1 (2)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.conclusion1_eq</code></td>
+      <td>If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="c1lt">Conclusion 1 (3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.conclusion1_lt</code></td>
+      <td>If $c_1&lt;c_2$, player 1 gets the whole pie.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="c2">Conclusion 2</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.conclusion2</code></td>
+      <td>With discounting, the only equilibrium partition is $(1-\delta_2)/(1-\delta_1\delta_2)$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="imm">Immediate agreement</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.immediate_agreement</code></td>
+      <td>If $A\cap B=\emptyset$, agreement comes in the first period.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="delay">Delayed agreement (§6)</button></td>
+      <td><span class="pill pill-fixed">Fixed</span></td>
+      <td><code>Rub82.delayed_agreement</code></td>
+      <td>With equal costs, some perfect equilibria waste one period.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="half">Example: factors 1/2</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.main_theorem_half</code></td>
+      <td>The Theorem applied to a concrete game: player 1 gets two thirds.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="ex">Example (§3)</button></td>
+      <td><span class="pill pill-proved">Proved</span></td>
+      <td><code>Rub82.half_not_perfect</code></td>
+      <td>The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$.</td>
+    </tr>
+<tr>
+      <td><button type="button" class="row-node-btn" data-open-node="gen">Time-varying preferences</button></td>
+      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
+      <td>—</td>
+      <td>Remarks on models whose preferences depend on the period.</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>Strategies</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $F$ and $G$ are sequences of functions whose type depends on the parity of the period.</p><p class="delta-line"><strong>Lean:</strong> One type for both roles: a proposal and an answer after every list of rejected offers (<code>Strategy</code>).</p></td>
+      <td>The coordinates of the wrong parity are never read, so outcomes and equilibria are the same.</td>
+    </tr>
+<tr>
+      <td><strong>Continuity (A-4)</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> One direction is printed. The proofs use both.</p><p class="delta-line"><strong>Lean:</strong> <code>Axioms</code> asks for both. <code>PrintedAxioms</code> keeps the printed form and is used for Proposition 1, the §3 Proposition and the counterexample.</p></td>
+      <td>Needed for the Theorem, as the counterexample shows.</td>
+    </tr>
+<tr>
+      <td><strong>Perpetual disagreement in families I and II</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> The formulas rank agreements only.</p><p class="delta-line"><strong>Lean:</strong> Disagreement is never better than an agreement, and is worse than one with a positive portion (<code>IsFixedCost</code>, <code>IsDiscounting</code>).</p></td>
+      <td>The rank against a zero portion is left open, so the results hold for every such completion.</td>
+    </tr>
+<tr>
+      <td><strong>Clock in subgames</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Outcomes of a subgame are dated from the start of that subgame.</p><p class="delta-line"><strong>Lean:</strong> The same (<code>IsPerfect</code>).</p></td>
+      <td>Stationarity is built into the definition of equilibrium.</td>
+    </tr>
+<tr>
+      <td><strong>Stationarity across several periods</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> After (A-3) the paper uses $(r,T)\succsim_i(s,0)$ for every gap $T$.</p><p class="delta-line"><strong>Lean:</strong> A separate hypothesis <code>ShiftInvariant</code>, used only for the subgame check and the delay example.</p></td>
+      <td>Both families satisfy it. The Theorem does not use it.</td>
+    </tr>
+<tr>
+      <td><strong>Link with the library</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> An infinite game with ordinal preferences.</p><p class="delta-line"><strong>Lean:</strong> Each subgame is a <code>TwoPlayerGame</code> with ranked outcomes as payoffs, and Nash equilibrium is the library&#39;s.</p></td>
+      <td>The library&#39;s extensive games are finite trees with real payoffs, so they do not apply.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Machine-checked by Lean 4</h3>
+          <ul>
+            <li>Every proved theorem follows logically from the formalized definitions with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+            <li>Every counterexample is a constructive, kernel-verified refutation of the formalized claim.</li>
+            <li>All dependency edges and library foundations match the compiled Lean environment.</li>
+          </ul>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the Lean definitions faithfully capture the paper’s informal mathematical prose or economic interpretation (audited via the Blind LaTeX Audit below).</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="blind-audit">
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> Sections 1–5 were written by a separate Claude Opus 5.6 agent that saw only the Lean code with comments and proofs removed, not the paper. Section 6 compares the result with the paper and was written by the formalizing agent. No human has checked either. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind LaTeX Audit</h2>
+<p>Sections 1 to 5 were written from the compiled code alone, with comments and proofs removed, by an agent that did not open the paper. They report what the code says. Section 6 was added afterwards by the formalizing agent, which had read the paper. No human has reviewed this audit.</p>
+<h3>1. Model</h3>
+<p><strong>Partitions.</strong> A partition of the pie is a number $s \in S = [0,1]$. It is always the share of player 1 (<code>row</code>), whoever proposes it. Player 2 (<code>col</code>) gets $1-s$. (<code>S</code>, <code>part</code>)</p>
+<p><strong>Shares.</strong> Write $s_1 = s$ and $s_2 = 1-s$. (<code>share</code>)</p>
+<p><strong>Outcomes.</strong> An outcome is either an agreement $(s,t)$ with $s \in S$ and $t \in \lbrace 0,1,2,\dots \rbrace$, or perpetual disagreement $D$. Play only produces dates $t \ge 1$. Date $0$ is used as a reference date meaning &quot;now&quot;. (<code>Outcome</code>, <code>one_le_of_outcome_eq</code>)</p>
+<p><strong>Delay.</strong> The delay map sends $(s,t)$ to $(s,t+1)$ and $D$ to $D$. (<code>Outcome.delay</code>)</p>
+<p><strong>Preferences.</strong> Player $i$ has a binary relation $\succsim_i$ on outcomes. Strict preference $a \succ_i b$ means $a \succsim_i b$ and not $b \succsim_i a$. Indifference $a \sim_i b$ means both directions hold. (<code>Pref</code>, <code>Better</code>, <code>Indiff</code>)</p>
+<p><strong>Strategies.</strong> A pure strategy $f$ has two parts. Both depend on the finite list $h$ of past offers, all of which were rejected. (<code>Strategy</code>)</p>
+<ul>
+<li>A proposal $f^{P}(h) \in S$, used when the player must propose after $h$.
+</li>
+<li>An answer $f^{A}(h,s) \in \lbrace \text{yes}, \text{no} \rbrace$, used when the player faces the offer $s$ after $h$.
+</li>
+</ul>
+<p>A strategy is defined at every list, including lists where the player does not have that role. Those values never matter.</p>
+<p><strong>Residual strategies.</strong> For a list $h$, the residual strategy $f|h$ is $(f|h)(h&#39;) = f(h h&#39;)$, where $h h&#39;$ is $h$ followed by $h&#39;$. (<code>Strategy.after</code>)</p>
+<p><strong>Play.</strong> Let $p$ be the strategy of the player who proposes first and $q$ the strategy of the other player. Rounds are $n = 0,1,2,\dots$. The strategy $p$ proposes in even rounds and $q$ proposes in odd rounds. The history before round $n$ is the list of the first $n$ offers. The player who does not propose answers. (<code>mover</code>, <code>history</code>, <code>offer</code>, <code>Accepted</code>)</p>
+<p><strong>Outcome of play.</strong> Let $n$ be the first round whose offer $s$ is accepted. Then</p>
+<div class="math-block">$$
+\mathrm{Out}(p,q) = (s,\ n+1), \qquad \mathrm{Out}(p,q) = D \ \text{ if no offer is ever accepted.}
+$$</div>
+<p>So agreement on the very first offer has date $1$. The first argument of $\mathrm{Out}$ is always the first proposer. (<code>outcome</code>)</p>
+<p><strong>Perfect equilibrium.</strong> Let player $i$ propose first with strategy $p$, and let $j \ne i$ use $q$. The pair $(p,q)$ is a perfect equilibrium when six conditions hold for every list $h$ and every offer $s$. (<code>IsPerfect</code>)</p>
+<p>When $|h|$ is even, player $i$ proposes and player $j$ answers:</p>
+<ol>
+<li>No strategy $p&#39;$ gives $\mathrm{Out}(p&#39;, q|h) \succ_i \mathrm{Out}(p|h, q|h)$. (<code>propose_first</code>)
+</li>
+<li>If $q$ accepts $s$ after $h$, no strategy $q&#39;$ gives $\mathrm{Out}(q&#39;, p|hs) \succ_j (s,0)$. (<code>accept_second</code>)
+</li>
+<li>If $q$ rejects $s$ after $h$, then $\mathrm{Out}(q|hs, p|hs) \succsim_j (s,0)$. (<code>reject_second</code>)
+</li>
+</ol>
+<p>When $|h|$ is odd, player $j$ proposes and player $i$ answers:</p>
+<ol>
+<li>No strategy $q&#39;$ gives $\mathrm{Out}(q&#39;, p|h) \succ_j \mathrm{Out}(q|h, p|h)$. (<code>propose_second</code>)
+</li>
+<li>If $p$ accepts $s$ after $h$, no strategy $p&#39;$ gives $\mathrm{Out}(p&#39;, q|hs) \succ_i (s,0)$. (<code>accept_first</code>)
+</li>
+<li>If $p$ rejects $s$ after $h$, then $\mathrm{Out}(p|hs, q|hs) \succsim_i (s,0)$. (<code>reject_first</code>)
+</li>
+</ol>
+<p><strong>The clock restarts at every history.</strong> The date in these conditions is counted from the current subgame, not from the start of the game. For a responder, &quot;accept now&quot; has date $0$ and the next offer has date $1$. For a proposer, the current offer has date $1$. Time-stationary evaluation is therefore part of the definition of equilibrium.</p>
+<p><strong>Equilibrium partitions.</strong> $\mathrm{PEP}_i$ is the set of $s \in S$ such that some perfect equilibrium with player $i$ proposing first ends with agreement on $s$, at any date. For both values of $i$, $s$ is the share of player 1. (<code>PEP</code>)</p>
+<p><strong>The set Delta.</strong> The set $\Delta$ contains the pairs $(x,y) \in S \times S$ such that</p>
+<div class="math-block">$$
+y = \min \lbrace y&#39; : (y&#39;,0) \succsim_1 (x,1) \rbrace, \qquad
+x = \max \lbrace x&#39; : (x&#39;,0) \succsim_2 (y,1) \rbrace .
+$$</div>
+<p>Both extrema must be attained. So $y$ is the least share player 1 accepts now rather than get $x$ tomorrow. And $x$ is the most player 2 concedes now rather than get $y$ tomorrow. (<code>Delta</code>)</p>
+<p><strong>Projections.</strong> $\Delta_1$ is the set of first coordinates of $\Delta$, and $\Delta_2$ the set of second coordinates. (<code>Delta₁</code>, <code>Delta₂</code>)</p>
+<p><strong>Associated strategic game.</strong> For each first proposer $i$, there is a normal-form game where player 1 picks $f$ and player 2 picks $g$. The payoff of each player is the outcome of play itself, ranked by that player&#39;s own preference. It is a game with ordinal payoffs, not numbers. With total preferences, $(f,g)$ is a Nash equilibrium exactly when neither player has a deviation with a strictly better outcome. (<code>Ranked</code>, <code>play</code>, <code>bargainingGame</code>, <code>isNash_iff</code>)</p>
+<p><strong>Whose turn.</strong> After a list $h$ in the game that player 1 opens, player 1 proposes if $|h|$ is even and player 2 if $|h|$ is odd. (<code>turn</code>)</p>
+<p><strong>Stationary strategies.</strong> The strategy of player $i$ with parameters $(x,y)$ always proposes $x$, and accepts $s$ exactly when $s_i \ge y_i$. (<code>stationary</code>)</p>
+<h3>2. Assumptions on preferences</h3>
+<p><strong>Printed package.</strong> Player $i$&#39;s relation satisfies all of the following. (<code>PrintedAxioms</code>)</p>
+<ul>
+<li>It is total and transitive.
+</li>
+<li>Pie is desirable: if $r_i &gt; s_i$ then $(r,t) \succ_i (s,t)$ for all $t$. (<code>pie</code>)
+</li>
+<li>Time is valuable: if $s_i &gt; 0$ and $t_1 &lt; t_2$ then $(s,t_1) \succ_i (s,t_2)$. (<code>time</code>)
+</li>
+<li>If $s_i &gt; 0$ then $(s,t) \succ_i D$. (<code>disagree</code>)
+</li>
+<li>One-period stationarity: $(r,t_1) \succsim_i (s,t_1+1)$ if and only if $(r,t_2) \succsim_i (s,t_2+1)$. It covers only comparisons one period apart. (<code>stationary</code>)
+</li>
+<li>Upper closedness: if $r^n \to r$ and $(r^n,t_1) \succsim_i (s,t_2)$ for all $n$, then $(r,t_1) \succsim_i (s,t_2)$. The same holds with $D$ in place of $(s,t_2)$. (<code>upper</code>, <code>upper_disagree</code>)
+</li>
+<li>Increasing compensation: if $(r,1) \sim_i (s,0)$, $(r&#39;,1) \sim_i (s&#39;,0)$ and $s_i &lt; s&#39;_i$, then $r_i - s_i \le r&#39;_i - s&#39;_i$. It says nothing when no such indifferences exist. (<code>compensation</code>)
+</li>
+</ul>
+<p><strong>Full package.</strong> This is the printed package plus lower closedness: if $r^n \to r$ and $(s,t_2) \succsim_i (r^n,t_1)$ for all $n$, then $(s,t_2) \succsim_i (r,t_1)$. (<code>Axioms</code>)</p>
+<p><strong>Basic time preference.</strong> The relation is total and transitive, and pie is strictly desirable. Time is only weakly valuable: $t_1 \le t_2$ gives $(s,t_1) \succsim_i (s,t_2)$. Also $(s,t) \succsim_i D$ always, and strictly if $s_i &gt; 0$. There is no continuity, stationarity or compensation. (<code>TimePref</code>)</p>
+<p><strong>Weak package.</strong> This is basic time preference plus upper closedness, lower closedness (both between agreements only) and increasing compensation. It has no stationarity condition and no strict impatience. (<code>WeakAxioms</code>)</p>
+<p><strong>Impatience.</strong> If $s_i &gt; 0$ then $(s,0) \succ_i (s,1)$. (<code>Impatient</code>)</p>
+<p><strong>Shift invariance.</strong> If $a \succsim_i b$ then the delayed outcomes satisfy $a^{+1} \succsim_i b^{+1}$, for all outcomes including $D$. This is one implication, for every time gap. No package above lists it. (<code>ShiftInvariant</code>)</p>
+<p><strong>Relations between packages.</strong> Printed implies basic time preference and impatience. Full implies weak. So full implies weak plus impatience. (<code>PrintedAxioms.timePref</code>, <code>PrintedAxioms.impatient</code>, <code>Axioms.weak</code>)</p>
+<p><strong>Fixed bargaining cost.</strong> The parameter is a real number $c$. The relation is total and transitive. Agreements are ranked by $s_i - c t$. Every agreement is weakly better than $D$, and strictly if $s_i &gt; 0$. The definition puts no sign on $c$. (<code>IsFixedCost</code>)</p>
+<ul>
+<li>For $c \ge 0$ it satisfies the weak package and shift invariance. For $c &gt; 0$ it satisfies the full package and impatience.
+</li>
+<li>For every real $c$ an example exists: utility $s_i - ct$ with $D$ at minus infinity. (<code>costPref</code>, <code>costPref_isFixedCost</code>)
+</li>
+</ul>
+<p><strong>Fixed discount factor.</strong> The parameter is a real number $\delta$. The relation is total and transitive, and $D$ is ranked as for fixed costs. (<code>IsDiscounting</code>)</p>
+<ul>
+<li>If $\delta \ne 0$, agreements are ranked by $s_i \delta^t$.
+</li>
+<li>If $\delta = 0$, the ranking is lexicographic: an earlier date always wins, and at equal dates the larger share wins.
+</li>
+<li>For $0 \le \delta \le 1$ it satisfies the weak package and shift invariance. For $0 \le \delta &lt; 1$ it satisfies the full package. Impatience is stated for $\delta &lt; 1$.
+</li>
+<li>For $\delta &gt; 0$ an example is utility $s_i \delta^t$ with $D$ worth $0$. For $\delta = 0$ an example is the fixed cost $c = 2$. (<code>discountPref_isDiscounting</code>, <code>costPref_two_isDiscounting_zero</code>)
+</li>
+</ul>
+<h3>3. Main statements</h3>
+<p>In Lemmas 1 to 4, Propositions 2 to 4 and the main theorem, both players satisfy the full package.</p>
+<ul>
+<li><strong>Lemma 1.</strong> If $a \in \mathrm{PEP}_1$ and $b &gt; a$, some $c \in \mathrm{PEP}_2$ satisfies $(c,1) \succsim_2 (b,0)$. (<code>lemma1</code>)
+</li>
+<li><strong>Lemma 2.</strong> If $a \in \mathrm{PEP}_2$ and $b &lt; a$, some $c \in \mathrm{PEP}_1$ satisfies $(c,1) \succsim_1 (b,0)$. (<code>lemma2</code>)
+</li>
+<li><strong>Lemma 3.</strong> If $a \in \mathrm{PEP}_1$ and $(b,1) \succ_2 (a,0)$, some $c \in \mathrm{PEP}_1$ satisfies $(c,1) \succsim_1 (b,0)$. (<code>lemma3</code>)
+</li>
+<li><strong>Lemma 4.</strong> If $a \in \mathrm{PEP}_2$ and $(b,1) \succ_1 (a,0)$, some $c \in \mathrm{PEP}_2$ satisfies $(c,1) \succsim_2 (b,0)$. (<code>lemma4</code>)
+</li>
+<li><strong>Immediate agreement.</strong> Assume $\mathrm{PEP}_1 \cap \mathrm{PEP}_2 = \emptyset$. If a perfect equilibrium ends in agreement at date $t$, then $t = 1$. No assumption on preferences is made. The case $D$ is not addressed. (<code>immediate_agreement</code>)
+</li>
+<li><strong>Proposition 1.</strong> Under the printed package for both players, $(x,y) \in \Delta$ implies $x \in \mathrm{PEP}_1$ and $y \in \mathrm{PEP}_2$. (<code>proposition1</code>)
+</li>
+<li><strong>Proposition 2.</strong> $\Delta$ is not empty. (<code>proposition2</code>)
+</li>
+<li><strong>Proposition 3.</strong> There are $x_1 \le x_2$ in $S$ and a real $\varepsilon$ with $0 \le \varepsilon \le x_1$ such that $(x,y) \in \Delta$ if and only if $x_1 \le x \le x_2$ and $y = x - \varepsilon$. So $\Delta$ is a closed segment parallel to the diagonal, possibly one point. (<code>proposition3</code>)
+</li>
+<li><strong>Proposition 4.</strong> $\mathrm{PEP}_1 \subseteq \Delta_1$ and $\mathrm{PEP}_2 \subseteq \Delta_2$. (<code>proposition4</code>)
+</li>
+<li><strong>Nash equilibria.</strong> Under the printed package for both players, for every $s \in S$ the game opened by player 1 has a Nash equilibrium with outcome $(s,1)$. (<code>nash_proposition</code>)
+</li>
+<li><strong>Perfect implies Nash in every subgame.</strong> Assume both players have basic time preferences and shift invariance. Let $(f,g)$ be a perfect equilibrium with player 1 first. Then for every list $h$, $(f|h, g|h)$ is a Nash equilibrium of the strategic game opened by the player whose turn it is after $h$. Dates again restart at $h$. (<code>IsPerfect.nash_subgame</code>)
+</li>
+</ul>
+<p><strong>Conclusion package.</strong> The main theorems prove five facts together. (<code>Conclusion</code>)</p>
+<ol>
+<li>$\mathrm{PEP}_1 = \Delta_1$. (<code>first_eq</code>)
+</li>
+<li>$\mathrm{PEP}_2 = \Delta_2$. (<code>second_eq</code>)
+</li>
+<li>$\mathrm{PEP}_1 = [x_1,x_2]$ for some $x_1 \le x_2$ in $S$, so it is not empty. (<code>first_interval</code>)
+</li>
+<li>$\mathrm{PEP}_2 = [y_1,y_2]$ for some $y_1 \le y_2$ in $S$, so it is not empty. (<code>second_interval</code>)
+</li>
+<li>For some real $\varepsilon \ge 0$, $\mathrm{PEP}_2 = \mathrm{PEP}_1 - \varepsilon$ as sets of reals. (<code>shift</code>)
+</li>
+</ol>
+<p><strong>Main theorem.</strong> If both players satisfy the full package, the five facts hold. (<code>main_theorem</code>)</p>
+<p><strong>Main theorem, weak form.</strong> If both players satisfy the weak package and at least one player is impatient, the five facts hold. (<code>main_theorem_weak</code>)</p>
+<p><strong>Fixed costs.</strong> Player 1 has cost $c_1$ and player 2 has cost $c_2$.</p>
+<ul>
+<li>If $c_1 &gt; c_2 \ge 0$, then $\mathrm{PEP}_1 = \lbrace \min(c_2,1) \rbrace$. (<code>conclusion1_gt</code>)
+</li>
+<li>If $c_1 = c_2 = c \ge 0$, then $\mathrm{PEP}_1 = [\min(c,1),\ 1]$. For $c = 0$ this is all of $S$. (<code>conclusion1_eq</code>)
+</li>
+<li>If $0 \le c_1 &lt; c_2$, then $\mathrm{PEP}_1 = \lbrace 1 \rbrace$. (<code>conclusion1_lt</code>)
+</li>
+<li>If $c_1, c_2 \ge 0$ and one is positive, the five facts hold. (<code>conclusion_fixedCost</code>)
+</li>
+</ul>
+<p><strong>Fixed discount factors.</strong> Let $0 \le \delta_1, \delta_2 \le 1$ with $\delta_1 &lt; 1$ or $\delta_2 &lt; 1$. Then $\mathrm{PEP}_1$ is a single point. (<code>conclusion2</code>)</p>
+<div class="math-block">$$
+\mathrm{PEP}_1 = \left\lbrace \frac{1-\delta_2}{1-\delta_1\delta_2} \right\rbrace
+$$</div>
+<p><strong>Delayed agreement.</strong> Let both players have the same fixed cost $c &gt; 0$. Take any function $\varepsilon : S \to S$ with $\varepsilon(x) \le \max(0, x-c)$ for all $x$. Suppose $x_0$ maximizes $\varepsilon$ and $\varepsilon(x_0) \ge 2c$. Then some perfect equilibrium with player 1 first has outcome $(\varepsilon(x_0), 2)$. The hypotheses force $c \le 1/3$. The function $\varepsilon$ need not be continuous. (<code>delayed_agreement</code>)</p>
+<h3>4. Counterexamples</h3>
+<p><strong>The step preference.</strong> Define a starting value and a one-period delay map. (<code>stepValue</code>, <code>stepDelay</code>)</p>
+<div class="math-block">$$
+v(s) = \begin{cases} s &amp; s &lt; 1/4 \\ s+1 &amp; s \ge 1/4 \end{cases}
+\qquad
+d(v) = \begin{cases} v - 3/2 &amp; v &lt; 3/2 \\ v - 5/4 &amp; v \ge 3/2 \end{cases}
+$$</div>
+<p>The utility of $(s,t)$ is $d$ applied $t$ times to $v(s)$. The utility of $D$ is minus infinity. Both maps are strictly increasing and continuous only from the right. (<code>stepUtility</code>, <code>stepPref</code>)</p>
+<p>This relation satisfies the printed package for player 1. The least share player 1 accepts now instead of $x$ tomorrow is $0$ if $x &lt; 1/2$ and $1/4$ if $x \ge 1/2$. (<code>stepPref_printedAxioms</code>, <code>stepPref_cutoff</code>)</p>
+<p>No $r, s$ satisfy $(r,1) \sim_1 (s,0)$ here, because the values $d(v(r))$ and $v(s)$ never meet. So increasing compensation holds vacuously for this relation.</p>
+<p><strong>The printed package is not enough.</strong> Give player 1 the step preference and player 2 the fixed cost $2/5$. Then $\Delta = \lbrace (2/5, 0),\ (13/20, 1/4) \rbrace$. The theorem states that some preferences satisfy the printed package for both players and have</p>
+<ul>
+<li>$\Delta_1 = \lbrace 2/5,\ 13/20 \rbrace$,
+</li>
+<li>$\Delta_1 \subseteq \mathrm{PEP}_1$,
+</li>
+<li>the five facts of the conclusion do not all hold.
+</li>
+</ul>
+<p>The code does not say which fact fails. If $\mathrm{PEP}_1 = \Delta_1$, then $\mathrm{PEP}_1$ is two points and not an interval, so facts 1 and 3 cannot both hold. (<code>printed_theorem_fails</code>, <code>mem_delta_stepPrefs</code>)</p>
+<p><strong>Large costs need truncation.</strong> Some preferences have fixed costs $c_1 = 3$ and $c_2 = 2$, with $\mathrm{PEP}_1 = \lbrace 1 \rbrace$ and no element of $\mathrm{PEP}_1$ equal to $2$. The last part is immediate because shares are at most $1$. The point is that the answer is $\min(c_2,1)$, not $c_2$. (<code>printed_conclusion1_fails</code>)</p>
+<p><strong>Discount factor one.</strong> A player with $\delta = 1$ never satisfies the printed package. (<code>discount_one_violates_time</code>)</p>
+<h3>5. Concrete instances</h3>
+<ul>
+<li><strong>Equal discount factors.</strong> Both factors are $1/2$. With utilities $s_i (1/2)^t$ and $D$ worth $0$, the five facts hold and $\mathrm{PEP}_1 = \lbrace 2/3 \rbrace$. An unnamed example also checks $(2/3, 1/3) \in \Delta$. (<code>main_theorem_half</code>)
+</li>
+<li><strong>Unequal costs.</strong> With $c_1 = 1/10$ and $c_2 = 1/5$, the five facts hold and $\mathrm{PEP}_1 = \lbrace 1 \rbrace$. (<code>main_theorem_costs</code>)
+</li>
+<li><strong>The equal split is not perfect.</strong> With the same costs, suppose both players always propose $1/2$ and accept exactly when their own share is at least $1/2$. This pair is not a perfect equilibrium when player 1 proposes first. (<code>half_not_perfect</code>)
+</li>
+<li><strong>Delay.</strong> When both players have cost $1/10$, some perfect equilibrium with player 1 first reaches agreement at date $2$. The agreed partition is not specified in the statement. (<code>delayed_agreement_tenth</code>)
+</li>
+</ul>
+<h3>6. Comparison with the paper (not blind)</h3>
+<ul>
+<li><strong>Model and equilibrium.</strong> The model, perfect equilibrium, and $\Delta$ agree with Sections 2, 3 and 5 of the paper. The six conditions match (P-1) to (P-6), including the parity of the history and the date $0$ for the current offer. The paper writes $A$ for $\mathrm{PEP}_1$ and $B$ for $\mathrm{PEP}_2$.
+</li>
+<li><strong>Assumptions.</strong> The printed package matches (A-1) to (A-5). The full package adds the second direction of continuity, which the paper&#39;s proofs use but its text omits.
+</li>
+<li><strong>Lemmas 1 to 4, Propositions 1 to 4, Theorem.</strong> The statements agree. The paper claims Lemmas 1 to 4 from (A-1) and (A-2) alone. The code also uses continuity.
+</li>
+<li><strong>Conclusion 1.</strong> The paper has $c_2$ where the code has $\min(c_2,1)$, and $c$ where the code has $\min(c,1)$. The two agree when costs are at most $1$.
+</li>
+<li><strong>Conclusion 2.</strong> The formula agrees. The paper also asks for one strictly positive factor, which the code does not need.
+</li>
+<li><strong>Delayed agreement.</strong> The code follows the definition of $\varepsilon$ on p. 107. The inequality in the discussion on p. 108 has the opposite sign and is a misprint.
+</li>
+</ul></div>
+      </details>
+    </section>
+
+    <section id="verification">
+      <h2>Verification, Provenance &amp; Reproducibility</h2>
+      <div class="prov-card">
+        <h3>Audit Provenance &amp; AI Disclosure</h3>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published version, Econometrica 50(1), 97–109, January 1982 (scanned PDF)</dd></div><div><dt>Audit date</dt><dd>2026-12-29</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6 (claude-opus-5-6)</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6, separate agent without access to the paper or to code comments</dd></div><div><dt>Human semantic review</dt><dd>None. No human has reviewed this work yet.</dd></div><div><dt>Non-vacuity witness</dt><dd><code>Rub82.main_theorem_half</code> — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.</dd></div><div><dt>Errata / author status</dt><dd>Found during formalization. Not reported to the author and not reviewed by a human.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+      </div>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame.IsNashEquilibrium"><code>IsNashEquilibrium</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame" target="_blank" rel="noopener" title="GameTheoryLib.TwoPlayerGame"><code>GameTheoryLib.TwoPlayerGame</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff" target="_blank" rel="noopener" title="GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff"><code>isNashEquilibrium_iff</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View verbatim <code>#print axioms</code> audit (27 declarations) ▾</span>
+          <span class="pill pill-proved">Machine-extracted via InspectPaper.lean</span>
+        </summary>
+        <pre><code>&#39;Rub82.outcome&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.Axioms&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.bargainingGame&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.nash_proposition&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.IsPerfect&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.IsPerfect.nash_subgame&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.IsPerfect.exists_agree&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.lemma1&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.lemma2&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.lemma3&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.lemma4&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.Delta&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.proposition1&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.proposition2&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.proposition3&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.proposition4&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.main_theorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.main_theorem_weak&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.printed_theorem_fails&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.conclusion1_gt&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.conclusion1_eq&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.conclusion1_lt&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.conclusion2&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.immediate_agreement&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.delayed_agreement&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.main_theorem_half&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
+&#39;Rub82.half_not_perfect&#39; depends on axioms: [Classical.choice, Quot.sound, propext]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib ccfc6ade)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Check.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="bp-modal" id="bp-modal">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+  (() => {
+    const DATA = {"nodes":{"model":{"id":"model","label":"Bargaining game","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.outcome","sourceUrl":null,"sourceLabel":"Rub82.lean:132","blueprintUrl":null,"summary":"Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement.","statement":"Player 1 opens with strategy $f$ and player 2 answers with $g$. Offers alternate until one is accepted. Then $P(f,g)=(s,t)$ where $s$ is the accepted offer and $t\\ge 1$ its period. If no offer is accepted, $P(f,g)=(0,\\infty)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nash","pe","prefs"],"isLibrary":false},"prefs":{"id":"prefs","label":"Assumptions (A-1)–(A-5)","kind":"definition","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.Axioms","sourceUrl":null,"sourceLabel":"Rub82.lean:217","blueprintUrl":null,"summary":"Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions.","statement":"Each player has a complete transitive preference over agreements $(s,t)$ and perpetual disagreement. More pie is better, delay is costly, preferences are stationary and continuous in the partition, and the compensation for a one-period delay does not decrease with the portion.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["model"],"succs":["agree","delta","gen","nashprop"],"isLibrary":false},"nash":{"id":"nash","label":"Nash equilibrium","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.bargainingGame","sourceUrl":null,"sourceLabel":"Rub82.lean:323","blueprintUrl":null,"summary":"The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player.","statement":"For each starting player, the pair $(f,g)$ is a Nash equilibrium when neither player has another strategy that leads to a strictly better outcome.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","lib:GameTheoryLib.TwoPlayerGame","model"],"succs":["nashprop","sub"],"isLibrary":false},"nashprop":{"id":"nashprop","label":"Proposition (§3)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.nash_proposition","sourceUrl":null,"sourceLabel":"Rub82.lean:998","blueprintUrl":null,"summary":"Every partition is the outcome of some Nash equilibrium.","statement":"For every $s\\in[0,1]$ there is a Nash equilibrium $(f,g)$ with $P(f,g)=(s,1)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff","nash","prefs"],"succs":["ex"],"isLibrary":false},"pe":{"id":"pe","label":"Perfect equilibrium","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.IsPerfect","sourceUrl":null,"sourceLabel":"Rub82.lean:141","blueprintUrl":null,"summary":"The six conditions (P-1)–(P-6), after every sequence of rejected offers.","statement":"After every history of rejected offers, the player who proposes cannot do better with another strategy. A player who plans to accept the current offer cannot do better by rejecting it, and a player who plans to reject it expects at least as good an outcome.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["model"],"succs":["agree","imm","p1","sub"],"isLibrary":false},"sub":{"id":"sub","label":"Subgame check","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.IsPerfect.nash_subgame","sourceUrl":null,"sourceLabel":"Rub82.lean:1043","blueprintUrl":null,"summary":"A perfect equilibrium is a Nash equilibrium after every history.","statement":"If preferences are stationary, the strategies that a perfect equilibrium leaves after any sequence of rejected offers form a Nash equilibrium of the remaining game.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff","nash","pe"],"succs":["delay"],"isLibrary":false},"agree":{"id":"agree","label":"Agreement is reached","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.IsPerfect.exists_agree","sourceUrl":null,"sourceLabel":"Rub82.lean:717","blueprintUrl":null,"summary":"No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it.","statement":"If the preferences are continuous and at least one player is impatient, every perfect equilibrium ends in an agreement $(s,t)$ with $t\\ge 1$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["disagreement"],"preds":["pe","prefs"],"succs":["l1","l2","p2","p3","thmweak"],"isLibrary":false},"l1":{"id":"l1","label":"Lemma 1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.lemma1","sourceUrl":null,"sourceLabel":"Rub82.lean:807","blueprintUrl":null,"summary":"A better demand $b>a$ is countered by some $c\\in B$.","statement":"Let $a\\in A$ and $b>a$. Then some $c\\in B$ satisfies $(c,1)\\succsim_2(b,0)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["agree"],"succs":["l4"],"isLibrary":false},"l2":{"id":"l2","label":"Lemma 2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.lemma2","sourceUrl":null,"sourceLabel":"Rub82.lean:815","blueprintUrl":null,"summary":"The mirror image of Lemma 1 for player 2.","statement":"Let $a\\in B$ and $b\u003ca$. Then some $c\\in A$ satisfies $(c,1)\\succsim_1(b,0)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["agree"],"succs":["l3"],"isLibrary":false},"l3":{"id":"l3","label":"Lemma 3","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.lemma3","sourceUrl":null,"sourceLabel":"Rub82.lean:825","blueprintUrl":null,"summary":"Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$.","statement":"Let $a\\in A$ and $(b,1)\\succ_2(a,0)$. Then some $c\\in A$ satisfies $(c,1)\\succsim_1(b,0)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["l2"],"succs":["p4"],"isLibrary":false},"l4":{"id":"l4","label":"Lemma 4","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.lemma4","sourceUrl":null,"sourceLabel":"Rub82.lean:834","blueprintUrl":null,"summary":"The mirror image of Lemma 3 for player 2.","statement":"Let $a\\in B$ and $(b,1)\\succ_1(a,0)$. Then some $c\\in B$ satisfies $(c,1)\\succsim_2(b,0)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["l1"],"succs":["p4"],"isLibrary":false},"delta":{"id":"delta","label":"Candidate pairs","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.Delta","sourceUrl":null,"sourceLabel":"Rub82.lean:172","blueprintUrl":null,"summary":"Pairs $(x,y)$ in which each player is just willing to accept today rather than wait.","statement":"$(x,y)\\in\\Delta$ when $y$ is the smallest partition with $(y,0)\\succsim_1(x,1)$ and $x$ is the largest partition with $(x,0)\\succsim_2(y,1)$. The projections are $\\Delta_1$ and $\\Delta_2$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["prefs"],"succs":["p1","p2","p3"],"isLibrary":false},"p1":{"id":"p1","label":"Proposition 1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.proposition1","sourceUrl":null,"sourceLabel":"Rub82.lean:973","blueprintUrl":null,"summary":"Points of $\\Delta$ give stationary perfect equilibria.","statement":"If $(x,y)\\in\\Delta$, then $x\\in A$ and $y\\in B$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["delta","pe"],"succs":["ctr","delay","thmweak"],"isLibrary":false},"p2":{"id":"p2","label":"Proposition 2","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.proposition2","sourceUrl":null,"sourceLabel":"Rub82.lean:1405","blueprintUrl":null,"summary":"$\\Delta$ is not empty, with continuity in both directions.","statement":"Under the corrected assumptions, $\\Delta\\neq\\emptyset$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["agree","delta"],"succs":["thm"],"isLibrary":false},"p3":{"id":"p3","label":"Proposition 3","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.proposition3","sourceUrl":null,"sourceLabel":"Rub82.lean:1415","blueprintUrl":null,"summary":"$\\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions.","statement":"There are $x_1\\le x_2$ and $0\\le\\varepsilon\\le x_1$ such that $(x,y)\\in\\Delta$ exactly when $x_1\\le x\\le x_2$ and $y=x-\\varepsilon$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["agree","delta"],"succs":["p4"],"isLibrary":false},"p4":{"id":"p4","label":"Proposition 4","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.proposition4","sourceUrl":null,"sourceLabel":"Rub82.lean:1423","blueprintUrl":null,"summary":"Every perfect equilibrium partition comes from $\\Delta$.","statement":"$A\\subseteq\\Delta_1$ and $B\\subseteq\\Delta_2$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["l3","l4","p3"],"succs":["thm"],"isLibrary":false},"thm":{"id":"thm","label":"Theorem","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.main_theorem","sourceUrl":null,"sourceLabel":"Rub82.lean:1494","blueprintUrl":null,"summary":"$A=\\Delta_1$ and $B=\\Delta_2$ are nonempty closed intervals, and $B=A-\\varepsilon$.","statement":"Under (A-1)–(A-5), with continuity in both directions, $A=\\Delta_1\\neq\\emptyset$ and $B=\\Delta_2\\neq\\emptyset$. Both sets are closed intervals and $B=A-\\varepsilon$ for some $\\varepsilon\\ge 0$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["p2","p4","thmweak"],"succs":["ex","half"],"isLibrary":false},"thmweak":{"id":"thmweak","label":"Theorem, weaker assumptions","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.main_theorem_weak","sourceUrl":null,"sourceLabel":"Rub82.lean:1446","blueprintUrl":null,"summary":"The same conclusion when delay is costless for one of the players.","statement":"The conclusion of the Theorem holds when delay never helps either player, at least one player is impatient, and preferences are continuous and satisfy (A-5).","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["weaker"],"preds":["agree","p1"],"succs":["c1eq","c1gt","c1lt","c2","thm"],"isLibrary":false},"ctr":{"id":"ctr","label":"Theorem as printed","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Rub82.printed_theorem_fails","sourceUrl":null,"sourceLabel":"Rub82.lean:2158","blueprintUrl":null,"summary":"With (A-4) read literally, $\\Delta_1$ can be the two-point set $\\{2/5,13/20\\}$.","statement":"There are preferences that satisfy (A-1)–(A-5) as printed for which $\\Delta_1=\\{2/5,\\,13/20\\}\\subseteq A$. So $A=\\Delta_1$ and the claim that $A$ is an interval cannot both hold.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["continuity"],"preds":["p1"],"succs":[],"isLibrary":false},"c1gt":{"id":"c1gt","label":"Conclusion 1 (1)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.conclusion1_gt","sourceUrl":null,"sourceLabel":"Rub82.lean:1743","blueprintUrl":null,"summary":"If $c_1>c_2$, the only equilibrium partition is $\\min(c_2,1)$.","statement":"With fixed bargaining costs $c_1>c_2\\ge 0$, $A=\\{\\min(c_2,1)\\}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["large-cost"],"preds":["thmweak"],"succs":[],"isLibrary":false},"c1eq":{"id":"c1eq","label":"Conclusion 1 (2)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.conclusion1_eq","sourceUrl":null,"sourceLabel":"Rub82.lean:1767","blueprintUrl":null,"summary":"If $c_1=c_2=c$, the equilibrium partitions are $[\\min(c,1),1]$.","statement":"With equal bargaining costs $c\\ge 0$, $A=[\\min(c,1),\\,1]$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thmweak"],"succs":[],"isLibrary":false},"c1lt":{"id":"c1lt","label":"Conclusion 1 (3)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.conclusion1_lt","sourceUrl":null,"sourceLabel":"Rub82.lean:1798","blueprintUrl":null,"summary":"If $c_1\u003cc_2$, player 1 gets the whole pie.","statement":"With fixed bargaining costs $0\\le c_1\u003cc_2$, $A=\\{1\\}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thmweak"],"succs":["ex"],"isLibrary":false},"c2":{"id":"c2","label":"Conclusion 2","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.conclusion2","sourceUrl":null,"sourceLabel":"Rub82.lean:1820","blueprintUrl":null,"summary":"With discounting, the only equilibrium partition is $(1-\\delta_2)/(1-\\delta_1\\delta_2)$.","statement":"With discounting factors $\\delta_1,\\delta_2\\in[0,1]$ that are not both $1$, $A=\\{(1-\\delta_2)/(1-\\delta_1\\delta_2)\\}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["delta-one"],"preds":["thmweak"],"succs":["half"],"isLibrary":false},"imm":{"id":"imm","label":"Immediate agreement","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.immediate_agreement","sourceUrl":null,"sourceLabel":"Rub82.lean:844","blueprintUrl":null,"summary":"If $A\\cap B=\\emptyset$, agreement comes in the first period.","statement":"If $A\\cap B=\\emptyset$, every perfect equilibrium that reaches agreement does so in period 1.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["pe"],"succs":[],"isLibrary":false},"delay":{"id":"delay","label":"Delayed agreement (§6)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Rub82.delayed_agreement","sourceUrl":null,"sourceLabel":"Rub82.lean:1915","blueprintUrl":null,"summary":"With equal costs, some perfect equilibria waste one period.","statement":"Let both costs equal $c>0$. Let $\\varepsilon(x)\\le\\max\\{0,x-c\\}$ be largest at $x_0$, with $\\varepsilon(x_0)\\ge 2c$. Then some perfect equilibrium has outcome $(\\varepsilon(x_0),2)$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["delay-sign"],"preds":["p1","sub"],"succs":[],"isLibrary":false},"half":{"id":"half","label":"Example: factors 1/2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.main_theorem_half","sourceUrl":null,"sourceLabel":"Rub82.lean:2212","blueprintUrl":null,"summary":"The Theorem applied to a concrete game: player 1 gets two thirds.","statement":"With $\\delta_1=\\delta_2=1/2$ all hypotheses of the Theorem hold and $A=\\{2/3\\}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c2","thm"],"succs":[],"isLibrary":false},"ex":{"id":"ex","label":"Example (§3)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Rub82.half_not_perfect","sourceUrl":null,"sourceLabel":"Rub82.lean:2235","blueprintUrl":null,"summary":"The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$.","statement":"With costs $c_1=1/10$ and $c_2=1/5$, the Nash equilibrium that supports $s=1/2$ is not a perfect equilibrium.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c1lt","nashprop","thm"],"succs":[],"isLibrary":false},"gen":{"id":"gen","label":"Time-varying preferences","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"Remarks on models whose preferences depend on the period.","statement":"The remarks in Sections 2 and 4 on preferences $\\succsim_i^t$ that change with the period. The paper states them without a theorem.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["prefs"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","label":"Nash equilibrium","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"No player gains from a unilateral deviation.","statement":"No player gains from a unilateral deviation.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true},"lib:GameTheoryLib.TwoPlayerGame":{"id":"lib:GameTheoryLib.TwoPlayerGame","label":"Two-player game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.TwoPlayerGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"A strategic game with two players and a payoff for each pair of actions.","statement":"A strategic game with two players and a payoff for each pair of actions.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true},"lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff":{"id":"lib:GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff","label":"Two-player Nash criterion","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"Nash equilibrium as one best-response condition per player.","statement":"Nash equilibrium as one best-response condition per player.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nashprop","sub"],"isLibrary":true}},"errata":{"continuity":{"id":"continuity","kind":"counterexample","title":"Continuity (A-4) must hold in both directions","paperRef":"(A-4), p. 101; Propositions 2–3 and Theorem, pp. 105–106","resultId":"ctr","leanDecl":"Rub82.printed_theorem_fails","file":"Rub82.lean","line":2158,"printed":"(A-4) is stated in one direction: if $r_n\\to r$ and $(r_n,t_1)\\succsim_i(s,t_2)$ for all $n$, then $(r,t_1)\\succsim_i(s,t_2)$. The Theorem then claims that $A=\\Delta_1$ is a closed interval.","issue":"The proofs treat $d_1$ and $d_2$ as continuous and assume that an exact indifference exists. That needs the reverse closure as well. With the printed form, $d_1$ can jump, (A-5) can hold vacuously, and $\\Delta$ need not be connected.","counterexample":"Give portion $s$ today the value $v(s)=s$ if $s\u003c1/4$ and $v(s)=s+1$ otherwise. One period of delay changes a value $v$ to $v-3/2$ if $v\u003c3/2$ and to $v-5/4$ otherwise. This player 1 satisfies (A-1)–(A-5) as printed, and $d_1(x)$ jumps from $0$ to $1/4$ at $x=1/2$. Let player 2 have the fixed cost $2/5$. Then $\\Delta=\\{(2/5,0),(13/20,1/4)\\}$, both first coordinates lie in $A$, and $1/2\\notin\\Delta_1$. The failing claim is that $A=\\Delta_1$ is an interval.","latexFix":"Add to (A-4): if $r_n\\to r$ and $(s,t_2)\\succsim_i(r_n,t_1)$ for all $n$, then $(s,t_2)\\succsim_i(r,t_1)$.","leanSnippet":"theorem printed_theorem_fails :\n    ∃ R : Player → Pref, (∀ i, PrintedAxioms i (R i)) ∧\n      (∀ x, x ∈ Delta₁ R ↔ (x : ℝ) = 2 / 5 ∨ (x : ℝ) = 13 / 20) ∧\n      Delta₁ R ⊆ PEP R .row ∧ ¬ Conclusion R"},"large-cost":{"id":"large-cost","kind":"fixed","title":"Conclusion 1 (1) needs a cost of at most 1","paperRef":"Conclusion 1, p. 107","resultId":"c1gt","leanDecl":"Rub82.printed_conclusion1_fails","file":"Rub82.lean","line":2189,"printed":"If $c_1>c_2$, then $c_2$ is the only perfect equilibrium partition.","issue":"When $c_2>1$ the number $c_2$ is not a partition. The equation $x=\\min\\{y+c_2,1\\}$ used in the proof gives $x=1$. In part (2) the lower end of the interval is $\\min(c,1)$ for the same reason.","counterexample":"For $c_1=3$ and $c_2=2$ the only perfect equilibrium partition is $1$, so the claimed equality $x=c_2$ fails ($1\\neq 2$).","latexFix":"Replace $c_2$ by $\\min\\{c_2,1\\}$ in part (1) and $c_1\\le x\\le 1$ by $\\min\\{c_1,1\\}\\le x\\le 1$ in part (2), or assume $c_1,c_2\\le 1$.","leanSnippet":"theorem printed_conclusion1_fails :\n    ∃ R : Player → Pref, IsFixedCost .row 3 (R .row) ∧ IsFixedCost .col 2 (R .col) ∧\n      (∀ s, s ∈ PEP R .row ↔ s = 1) ∧ ¬ ∃ s ∈ PEP R .row, (s : ℝ) = 2"},"delta-one":{"id":"delta-one","kind":"omitted_case","title":"A discounting factor of 1 is outside the assumptions","paperRef":"Family II, p. 101; Conclusion 2, p. 108","resultId":"c2","leanDecl":"Rub82.discount_one_violates_time","file":"Rub82.lean","line":2202,"printed":"Family II allows $0\u003c\\delta_i\\le 1$ and is said to satisfy the assumptions. Conclusion 2 only asks that one factor be below 1.","issue":"With $\\delta_i=1$ player $i$ is indifferent to delay, so (A-2) fails and the Theorem does not apply. Conclusion 2 is still true. We prove it from a version of the Theorem in which only one player needs to be impatient.","latexFix":"State family II for $0\u003c\\delta_i\u003c1$, and note that the Theorem still holds when (A-2) is weakened to $(s,t_1)\\succsim_i(s,t_2)$ for one of the players.","leanSnippet":"theorem discount_one_violates_time {i : Player} {R : Pref} (h : IsDiscounting i 1 R) :\n    ¬ PrintedAxioms i R"},"disagreement":{"id":"disagreement","kind":"omitted_case","title":"Every perfect equilibrium must be shown to reach agreement","paperRef":"Lemmas 1–4, pp. 103–104","resultId":"agree","leanDecl":"Rub82.IsPerfect.exists_agree","file":"Rub82.lean","line":717,"printed":"The proofs use the agreed partition and its date in a continuation game. Section 4 says that (A-1) and (A-2) are enough.","issue":"A continuation could be perpetual disagreement, where neither exists. We rule this out using continuity and the impatience of one player. Continuity is also used for a player whose portion is zero, a case on which (A-2) is silent. We have not settled whether the lemmas can fail from (A-1) and (A-2) alone.","latexFix":"Add a lemma before Lemma 1: under (A-1), (A-2) and (A-4), every perfect equilibrium $(\\hat f,\\hat g)$ has $T(\\hat f,\\hat g)\u003c\\infty$.","leanSnippet":"theorem IsPerfect.exists_agree {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))\n    {k : Player} (hk : Impatient k (R k)) {i : Player} {p q : Strategy}\n    (h : IsPerfect R i p q) : ∃ s t, outcome p q = .agree s t ∧ 1 ≤ t"},"delay-sign":{"id":"delay-sign","kind":"fixed","title":"Reversed sign in the example of delayed agreement","paperRef":"§6, p. 108","resultId":"delay","leanDecl":"Rub82.delayed_agreement","file":"Rub82.lean","line":1915,"printed":"The discussion of the example says that $\\varepsilon(s^1)\\ge s^1-c$ and that the last restriction is $x_0\\ge 2c$.","issue":"Player 2 rejects $s^1$ only if $1-\\varepsilon(s^1)-c\\ge 1-s^1$, which means $\\varepsilon(s^1)\\le s^1-c$. This agrees with the definition of $\\varepsilon$ on p. 107. The last restriction concerns $\\varepsilon(x_0)$. The partition that both players prefer to reach at once is $\\varepsilon(x_0)$.","latexFix":"Write $\\varepsilon(s^1)\\le s^1-c$ and $\\varepsilon(x_0)\\ge 2c$, and replace $1-\\varepsilon(x_0)$ by $\\varepsilon(x_0)$.","leanSnippet":"theorem delayed_agreement {R : Player → Pref} {c : ℝ} (hc : 0 \u003c c)\n    (h₁ : IsFixedCost .row c (R .row)) (h₂ : IsFixedCost .col c (R .col))\n    {ε : S → S} (hε : ∀ x, (ε x : ℝ) ≤ max 0 (x - c)) {x₀ : S} (hmax : ∀ x, ε x ≤ ε x₀)\n    (hx₀ : 2 * c ≤ ε x₀) :\n    ∃ p q, IsPerfect R .row p q ∧ outcome p q = .agree (ε x₀) 2"},"weaker":{"id":"weaker","kind":"strengthening","title":"The Theorem holds under weaker assumptions","paperRef":"Theorem, p. 106","resultId":"thmweak","leanDecl":"Rub82.main_theorem_weak","file":"Rub82.lean","line":1446,"printed":"Both players satisfy (A-1)–(A-5), including strict impatience and stationarity.","issue":"Only one player has to be impatient. Stationarity (A-3) is not used, because the definition of perfect equilibrium already restarts the clock after each rejection. This does not cover preferences over calendar time. As a consequence, Conclusion 2 does not need a strictly positive discounting factor, and Conclusion 1 allows a zero cost.","leanSnippet":"theorem main_theorem_weak {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))\n    {k : Player} (hk : Impatient k (R k)) : Conclusion R"}}};
+    const stage = document.getElementById('bp-stage');
+    const canvas = document.getElementById('bp-canvas');
+    const modal = document.getElementById('bp-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const nodes = [...document.querySelectorAll('.bp-node')];
+    const edges = [...document.querySelectorAll('.bp-edge')];
+    let scale = 1, tx = 0, ty = 0;
+
+    function applyTransform() { canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+    function fitGraph() {
+      const svg = canvas.querySelector('svg');
+      if (!svg) return;
+      const w = parseFloat(svg.getAttribute('width')) || 800;
+      const h = parseFloat(svg.getAttribute('height')) || 400;
+      const sw = stage.clientWidth - 24, sh = Math.max(340, stage.clientHeight - 24);
+      scale = Math.min(1.15, sw / w, sh / h);
+      tx = Math.max(12, (stage.clientWidth - w * scale) / 2);
+      ty = 12;
+      applyTransform();
+    }
+    fitGraph();
+
+    document.getElementById('bp-zoom-in').onclick = () => { scale = Math.min(2.4, scale * 1.18); applyTransform(); };
+    document.getElementById('bp-zoom-out').onclick = () => { scale = Math.max(0.35, scale / 1.18); applyTransform(); };
+    document.getElementById('bp-fit').onclick = fitGraph;
+    document.getElementById('btn-print').onclick = () => window.print();
+    const themeEl = document.getElementById('theme');
+    if (themeEl) themeEl.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    };
+
+    let drag = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.bp-node, .bp-legend')) return;
+      drag = { x: e.clientX - tx, y: e.clientY - ty };
+      stage.classList.add('panning');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTransform();
+    });
+    window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('panning'); });
+
+    function collectCone(startId) {
+      const keep = new Set([startId]);
+      const walk = (id, key) => {
+        for (const nxt of (DATA.nodes[id]?.[key] || [])) {
+          if (!keep.has(nxt)) { keep.add(nxt); walk(nxt, key); }
+        }
+      };
+      walk(startId, 'preds'); walk(startId, 'succs');
+      return keep;
+    }
+
+    function focusNode(id) {
+      const keep = collectCone(id);
+      for (const el of nodes) {
+        const nid = el.dataset.nodeId;
+        el.classList.toggle('is-dimmed', !keep.has(nid));
+        el.classList.toggle('is-selected', nid === id);
+      }
+      for (const el of edges) {
+        const on = keep.has(el.dataset.from) && keep.has(el.dataset.to);
+        el.classList.toggle('is-dimmed', !on);
+        el.classList.toggle('is-focused', on);
+        el.setAttribute('marker-end', on ? 'url(#bp-arrow-accent)' : 'url(#bp-arrow)');
+      }
+    }
+
+    function clearFocus() {
+      for (const el of nodes) el.classList.remove('is-dimmed', 'is-selected');
+      for (const el of edges) {
+        el.classList.remove('is-dimmed', 'is-focused');
+        el.setAttribute('marker-end', 'url(#bp-arrow)');
+      }
+    }
+    document.getElementById('bp-reset').onclick = () => {
+      document.getElementById('bp-search').value = '';
+      document.getElementById('bp-filter').value = 'all';
+      clearFocus();
+    };
+
+    function applyFilter() {
+      const q = document.getElementById('bp-search').value.trim().toLowerCase();
+      const st = document.getElementById('bp-filter').value;
+      if (!q && st === 'all') { clearFocus(); return; }
+      const match = new Set();
+      for (const el of nodes) {
+        const n = DATA.nodes[el.dataset.nodeId];
+        const okSt = st === 'all' || n.status === st;
+        const okQ = !q || (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
+        if (okSt && okQ) match.add(n.id);
+      }
+      for (const el of nodes) el.classList.toggle('is-dimmed', !match.has(el.dataset.nodeId));
+      for (const el of edges) el.classList.toggle('is-dimmed', !(match.has(el.dataset.from) && match.has(el.dataset.to)));
+    }
+    document.getElementById('bp-search').oninput = applyFilter;
+    document.getElementById('bp-filter').onchange = applyFilter;
+
+    function typeset(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtStmt(s) {
+      return escHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function openModal(id) {
+      const n = DATA.nodes[id];
+      if (!n) return;
+      modalTitle.textContent = n.label;
+      const axBadge = n.unexpectedAxioms.length
+        ? '<span class="pill pill-counterexample">Unexpected axioms: ' + escHtml(n.unexpectedAxioms.join(', ')) + '</span>'
+        : (n.leanDecl ? '<span class="pill pill-proved">Standard axioms only</span>' : '');
+      const errHtml = n.errataIds.map(eid => {
+        const e = DATA.errata[eid];
+        return e ? '<div class="modal-stmt"><strong>' + escHtml(e.title) + ':</strong> ' + fmtStmt(e.issue) + (e.latexFix ? '<br><em>Fix:</em> ' + fmtStmt(e.latexFix) : '') + '</div>' : '';
+      }).join('');
+      const chips = (ids, label) => ids.length ? '<div><strong>' + label + ':</strong><div class="modal-chips">' +
+        ids.map(cid => '<button type="button" class="modal-chip" data-jump="' + escHtml(cid) + '">' + escHtml(DATA.nodes[cid]?.label || cid) + '</button>').join('') +
+        '</div></div>' : '';
+      modalBody.innerHTML =
+        '<div><span class="pill pill-' + escHtml(n.status) + '">' + escHtml(n.statusLabel) + '</span> ' +
+        '<span class="pill pill-out_of_scope">' + escHtml(n.kind) + '</span> ' + axBadge + '</div>' +
+        '<div class="modal-stmt">' + fmtStmt(n.statement || n.summary) + '</div>' +
+        errHtml +
+        (n.leanDecl ? '<div id="modal-decl"><strong>Lean declaration:</strong> <code>' + escHtml(n.leanDecl) + '</code></div>' : '') +
+        chips(n.preds, 'Uses (prerequisites)') +
+        chips(n.succs, 'Used by') +
+        '<div class="modal-foot"><button type="button" class="modal-chip" id="modal-focus">Focus ancestors &amp; dependents</button></div>';
+      if (n.leanDecl) {
+        const row = document.getElementById('modal-decl');
+        if (n.blueprintUrl) {
+          const bpEl = document.createElement('a');
+          bpEl.href = n.blueprintUrl;
+          bpEl.target = '_blank';
+          bpEl.rel = 'noopener';
+          bpEl.textContent = 'GameTheoryLib Blueprint ↗';
+          row.append(' · ', bpEl);
+        }
+        if (n.sourceUrl) {
+          const linkEl = document.createElement('a');
+          linkEl.href = n.sourceUrl;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener';
+          linkEl.textContent = (n.sourceLabel || 'Source') + ' ↗';
+          row.append(' · ', linkEl);
+        }
+      }
+      for (const b of modalBody.querySelectorAll('[data-jump]')) b.onclick = () => openModal(b.dataset.jump);
+      document.getElementById('modal-focus').onclick = () => { focusNode(id); modal.close(); };
+      typeset(modalBody);
+      if (!modal.open) modal.showModal();
+    }
+
+    document.getElementById('modal-close').onclick = () => modal.close();
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    for (const el of nodes) {
+      el.addEventListener('click', () => openModal(el.dataset.nodeId));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(el.dataset.nodeId); } });
+    }
+    for (const btn of document.querySelectorAll('[data-open-node]')) {
+      btn.addEventListener('click', () => openModal(btn.dataset.openNode));
+    }
+    for (const btn of document.querySelectorAll('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
+        catch { btn.textContent = 'Copy failed'; }
+      });
+    }
+    window.addEventListener('load', () => typeset(document.body));
+  })();
+  </script>
+</body>
+</html>
