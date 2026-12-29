@@ -548,12 +548,12 @@
       "boundary": "A small lemma relates the payoffs of a strategic game to orderings. The theorem does not use it."
     }
   ],
-  "blindAuditProtocol": "Sections 1–6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit.",
+  "blindAuditProtocol": "Sections 1–6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
   "provenance": {
     "auditDate": "2026-12-30",
     "paperVersion": "Published version, Journal of Political Economy 58(4), 328–346, August 1950 (scanned PDF)",
     "formalizerModel": "Claude Opus 5.6",
-    "blindAuditModel": "Claude Opus 5.6 (separate session, not given the paper)",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
     "humanReviewedBy": "None yet. No human has reviewed this work.",
     "nonVacuityWitness": {
       "leanDecl": "Arr50.serial_dictatorial",
@@ -563,5 +563,10 @@
     },
     "errataStatus": "Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.",
     "license": "Apache-2.0"
-  }
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/Arr50/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Arr50/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
 }

@@ -66,10 +66,12 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Findings:} & 4 discrepancies $\cdot$ 1 strengthening $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
 \textbf{Paper edition:} & Published version, Journal of Political Economy 58(4), 328--346, August 1950 (scanned PDF)~\cite{paper} (audited 2026-12-30) \\
-\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (separate session, not given the paper) \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
-\textbf{Non-vacuity:} & \texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial} --- Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1099}{\texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial}} --- Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human. \\
+\textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Arr50/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Arr50/AUDIT_REPORT.html}{Interactive HTML Report} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
 \textbf{Paper DOI:} & \href{https://doi.org/10.1086/256963}{\texttt{10.1086/256963}} \\
 \textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})} $\cdot$ \hyperref[sec:references]{References (p.~\pageref{sec:references})}} \\
 \end{tabularx}
@@ -195,55 +197,55 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \endhead
 \bottomrule
 \endfoot
-\leavevmode\phantomsection\label{result:1}\textbf{Weak ordering}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Weak\allowbreak Ordering})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A total and transitive relation $R$ on the alternatives (Axioms I and II). \\
+\leavevmode\phantomsection\label{result:1}\textbf{Weak ordering}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L46}{\texttt{Arr50.\allowbreak Weak\allowbreak Ordering}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A total and transitive relation $R$ on the alternatives (Axioms I and II). \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:2}\textbf{Lemma (a)--(f)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{trans\_\allowbreak le})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file. \\
+\leavevmode\phantomsection\label{result:2}\textbf{Lemma (a)--(f)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L85}{\texttt{trans\_\allowbreak le}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:3}\textbf{Social welfare function}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Social\allowbreak Welfare\allowbreak Function})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings. \\
+\leavevmode\phantomsection\label{result:3}\textbf{Social welfare function}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L161}{\texttt{Arr50.\allowbreak Social\allowbreak Welfare\allowbreak Function}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:4}\textbf{Free alternatives}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Free\allowbreak On})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The individuals can order the alternatives of $S$ in any way. \\
+\leavevmode\phantomsection\label{result:4}\textbf{Free alternatives}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L167}{\texttt{Arr50.\allowbreak Free\allowbreak On}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The individuals can order the alternatives of $S$ in any way. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:5}\textbf{Condition 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Positive\allowbreak Association\allowbreak On})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Positive association, read on a set $S$. The printed condition is the case of all alternatives. \\
+\leavevmode\phantomsection\label{result:5}\textbf{Condition 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L178}{\texttt{Arr50.\allowbreak Positive\allowbreak Association\allowbreak On}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Positive association, read on a set $S$. The printed condition is the case of all alternatives. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:6}\textbf{Condition 3}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Independence})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Independence of irrelevant alternatives, stated with choice sets as in the paper. \\
+\leavevmode\phantomsection\label{result:6}\textbf{Condition 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L191}{\texttt{Arr50.\allowbreak Independence}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Independence of irrelevant alternatives, stated with choice sets as in the paper. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:7}\textbf{Pairwise independence}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak independence\_\allowbreak iff\_\allowbreak pairwise})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Condition 3 is equivalent to its version for pairs, which the paper uses in every proof. \\
+\leavevmode\phantomsection\label{result:7}\textbf{Pairwise independence}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L343}{\texttt{Arr50.\allowbreak independence\_\allowbreak iff\_\allowbreak pairwise}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Condition 3 is equivalent to its version for pairs, which the paper uses in every proof. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:8}\textbf{Imposed (Condition 4)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Imposed\allowbreak On})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 4, on a set $S$. Condition 4 is the negation. \\
+\leavevmode\phantomsection\label{result:8}\textbf{Imposed (Condition 4)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L200}{\texttt{Arr50.\allowbreak Imposed\allowbreak On}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 4, on a set $S$. Condition 4 is the negation. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:9}\textbf{Dictator (Condition 5)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak Dictator\allowbreak On})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 5, on a set $S$. Condition 5 says that there is no dictator. \\
+\leavevmode\phantomsection\label{result:9}\textbf{Dictator (Condition 5)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L212}{\texttt{Arr50.\allowbreak Dictator\allowbreak On}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Definition 5, on a set $S$. Condition 5 says that there is no dictator. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:10}\textbf{Consequence 1}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak consequence1})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Unanimous strict preference is followed. Condition 2 is read on the free set $S$. \\
+\leavevmode\phantomsection\label{result:10}\textbf{Consequence 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L421}{\texttt{Arr50.\allowbreak consequence1}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Unanimous strict preference is followed. Condition 2 is read on the free set $S$. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:11}\textbf{Consequence 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak consequence2})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If a coalition prevails against the opposition of all others, it always prevails.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:6]{Finding 6 (p.~\pageref{finding:6})}.} \\
+\leavevmode\phantomsection\label{result:11}\textbf{Consequence 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L457}{\texttt{Arr50.\allowbreak consequence2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & If a coalition prevails against the opposition of all others, it always prevails.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:6]{Finding 6 (p.~\pageref{finding:6})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:12}\textbf{Steps (1)--(6)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{all\_\allowbreak pairs})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A coalition that prevails for one pair prevails for every pair of $S$. \\
+\leavevmode\phantomsection\label{result:12}\textbf{Steps (1)--(6)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L502}{\texttt{all\_\allowbreak pairs}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A coalition that prevails for one pair prevails for every pair of $S$. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:13}\textbf{Consequence 3}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak consequence3})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Two individuals with opposite preferences: society is indifferent, or someone is a dictator. \\
+\leavevmode\phantomsection\label{result:13}\textbf{Consequence 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L572}{\texttt{Arr50.\allowbreak consequence3}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Two individuals with opposite preferences: society is indifferent, or someone is a dictator. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:14}\textbf{Theorem on a free set}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak possibility\_\allowbreak theorem\_\allowbreak on})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Corrected form: Condition 2 is read on the free set, and so is the conclusion. \\
+\leavevmode\phantomsection\label{result:14}\textbf{Theorem on a free set}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L600}{\texttt{Arr50.\allowbreak possibility\_\allowbreak theorem\_\allowbreak on}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Corrected form: Condition 2 is read on the free set, and so is the conclusion. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:15}\textbf{Possibility Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak possibility\_\allowbreak theorem})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Corrected form: every list of orderings is admissible. Any finite number of individuals.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:5]{Finding 5 (p.~\pageref{finding:5})}.} \\
+\leavevmode\phantomsection\label{result:15}\textbf{Possibility Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L668}{\texttt{Arr50.\allowbreak possibility\_\allowbreak theorem}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Corrected form: every list of orderings is admissible. Any finite number of individuals.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:5]{Finding 5 (p.~\pageref{finding:5})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:16}\textbf{Conditions 1--5 conflict}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak no\_\allowbreak social\_\allowbreak welfare\_\allowbreak function})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & No social welfare function defined for all lists satisfies all the conditions. \\
+\leavevmode\phantomsection\label{result:16}\textbf{Conditions 1--5 conflict}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L677}{\texttt{Arr50.\allowbreak no\_\allowbreak social\_\allowbreak welfare\_\allowbreak function}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & No social welfare function defined for all lists satisfies all the conditions. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:17}\textbf{Theorem as printed}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & False when only some of the alternatives can be ordered freely.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
+\leavevmode\phantomsection\label{result:17}\textbf{Theorem as printed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L785}{\texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & False when only some of the alternatives can be ordered freely.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:18}\textbf{No global dictator}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & A dictator on the free alternatives need not be a dictator over all alternatives.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
+\leavevmode\phantomsection\label{result:18}\textbf{No global dictator}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L883}{\texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & A dictator on the free alternatives need not be a dictator over all alternatives.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:19}\textbf{Two-commodity example}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak individualistic\allowbreak Lists\_\allowbreak free\allowbreak On})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Under the individualistic assumptions, the three tabulated distributions can be ordered freely. \\
+\leavevmode\phantomsection\label{result:19}\textbf{Two-commodity example}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L912}{\texttt{Arr50.\allowbreak individualistic\allowbreak Lists\_\allowbreak free\allowbreak On}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Under the individualistic assumptions, the three tabulated distributions can be ordered freely. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:20}\textbf{Condition 2 in the example}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With Condition 2 over all distributions, the argument does not reach the example.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
+\leavevmode\phantomsection\label{result:20}\textbf{Condition 2 in the example}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1016}{\texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With Condition 2 over all distributions, the argument does not reach the example.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:21}\textbf{Theorem for the example}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak economy\_\allowbreak possibility\_\allowbreak theorem})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With Condition 2 on the table, the function is imposed or dictatorial on the table. \\
+\leavevmode\phantomsection\label{result:21}\textbf{Theorem for the example}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1116}{\texttt{Arr50.\allowbreak economy\_\allowbreak possibility\_\allowbreak theorem}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With Condition 2 on the table, the function is imposed or dictatorial on the table. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:22}\textbf{One commodity}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With a single admissible list, every function is imposed in the sense of Definition 4.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:4]{Finding 4 (p.~\pageref{finding:4})}.} \\
+\leavevmode\phantomsection\label{result:22}\textbf{One commodity}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1049}{\texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With a single admissible list, every function is imposed in the sense of Definition 4.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:4]{Finding 4 (p.~\pageref{finding:4})}.} \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:23}\textbf{Serial rule}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The theorem applied to a concrete rule: its hypotheses hold together. \\
+\leavevmode\phantomsection\label{result:23}\textbf{Serial rule}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1099}{\texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The theorem applied to a concrete rule: its hypotheses hold together. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:24}\textbf{Split rule}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak split\_\allowbreak dictator\_\allowbreak exists})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The theorem on a free set applied to a rule with a restricted domain. \\
+\leavevmode\phantomsection\label{result:24}\textbf{Split rule}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1105}{\texttt{Arr50.\allowbreak split\_\allowbreak dictator\_\allowbreak exists}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The theorem on a free set applied to a rule with a restricted domain. \\
 \addlinespace[5pt]
-\leavevmode\phantomsection\label{result:25}\textbf{Orderings from a game}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Arr50.\allowbreak is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak iff\_\allowbreak game\allowbreak Orderings})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Link with the library: the players of a game order the action profiles by payoff. \\
+\leavevmode\phantomsection\label{result:25}\textbf{Orderings from a game}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L241}{\texttt{Arr50.\allowbreak is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak iff\_\allowbreak game\allowbreak Orderings}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Link with the library: the players of a game order the action profiles by payoff. \\
 \addlinespace[5pt]
 \leavevmode\phantomsection\label{result:26}\textbf{Parts I and V} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & Voting paradox, rank-order voting, and the discussion of welfare economics. \\
 \end{longtable}
@@ -273,7 +275,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested LaTeX revision:} Either assume that every list of orderings of all alternatives is admissible, or let $S$ be the set of free alternatives, state Condition 2 for the orderings restricted to $S$, and conclude that the function is imposed on $S$ or that some individual is a dictator on $S$.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L785}{\texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -297,7 +299,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested LaTeX revision:} Replace ``dictatorial'' by ``dictatorial on the set of alternatives that can be ordered freely''.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L883}{\texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -321,7 +323,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested LaTeX revision:} State Conditions 2 and 4 for the three tabulated distributions only. Then the function is imposed or dictatorial on them.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1016}{\texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -345,7 +347,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested LaTeX revision:} Replace ``compatible with all the conditions'' by ``compatible with Conditions 1, 2 and 3'', and require for Condition 5 that society reverses or ignores some strict preference of each individual.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1049}{\texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -369,7 +371,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested note:} Add the general proof. If $V$ prevails, pick $i\in V$ and let $i$ rank $x,y,z$, the rest of $V$ rank $z,x,y$, and the others rank $y,z,x$. Then $xPy$. If $xPz$, then $i$ prevails alone. Otherwise $zPy$, and $V\setminus\{i\}$ prevails.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak possibility\_\allowbreak theorem} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L668}{\texttt{Arr50.\allowbreak possibility\_\allowbreak theorem}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -393,7 +395,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \medskip
 \textbf{Suggested note / revision:} Replace individual 1 by a coalition $V$ and individual 2 by all individuals outside $V$.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Arr50.\allowbreak consequence2} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L457}{\texttt{Arr50.\allowbreak consequence2}} \,(in \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean})\par}
 \end{tcolorbox}
 
 
@@ -432,7 +434,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} Sections 1--6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} Sections 1--6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
 \end{tcolorbox}
 
 \medskip
@@ -560,6 +562,16 @@ After this reading, one statement was added to the file in reply to the third re
   \item \textbf{Possibility Theorem.} The refuted statement is our reading of the sentence on p. 342: at least three alternatives can be ordered freely, and Conditions 2 and 3 and the words "imposed" and "dictatorial" refer to all alternatives. The theorem with all lists is the case where every alternative is free. It covers what the paper proves and extends it to any finite number of individuals.
   \item \textbf{Table.} The numbers agree with the table on p. 340.
 \end{itemize}
+\subsection*{8. Second blind reading}
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 5. It checked every concrete example by hand and found no error. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The positive theorem reads Condition 2 on the free set $S$, and the refuted theorem reads it on all alternatives. This difference decides the result, so a human should compare it with the paper first.
+  \item On the lists used for the counterexample, a rise of one alternative without any other change is impossible unless nothing changes. Condition 2 then holds for every function, which is why the counterexample works.
+  \item The rule for two commodities is imposed on the set of all distributions. It is not a second counterexample to the printed theorem.
+  \item The theorems also allow an empty set of individuals. The function is then imposed.
+\end{itemize}
 
 
 \clearpage
@@ -578,31 +590,31 @@ After this reading, one statement was added to the file in reply to the third re
 \endhead
 \bottomrule
 \endfoot
-Weak ordering & \texttt{Arr50.\allowbreak Weak\allowbreak Ordering} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:46} \\
-Lemma (a)--(f) & \texttt{Arr50.\allowbreak Weak\allowbreak Ordering.\allowbreak P.\allowbreak trans\_\allowbreak le} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:85} \\
-Social welfare function & \texttt{Arr50.\allowbreak Social\allowbreak Welfare\allowbreak Function} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:161} \\
-Free alternatives & \texttt{Arr50.\allowbreak Free\allowbreak On} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:167} \\
-Condition 2 & \texttt{Arr50.\allowbreak Positive\allowbreak Association\allowbreak On} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:178} \\
-Condition 3 & \texttt{Arr50.\allowbreak Independence} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:191} \\
-Pairwise independence & \texttt{Arr50.\allowbreak independence\_\allowbreak iff\_\allowbreak pairwise} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:343} \\
-Imposed (Condition 4) & \texttt{Arr50.\allowbreak Imposed\allowbreak On} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:200} \\
-Dictator (Condition 5) & \texttt{Arr50.\allowbreak Dictator\allowbreak On} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:212} \\
-Consequence 1 & \texttt{Arr50.\allowbreak consequence1} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:421} \\
-Consequence 2 & \texttt{Arr50.\allowbreak consequence2} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:457} \\
-Steps (1)--(6) & \texttt{Arr50.\allowbreak Prevails.\allowbreak all\_\allowbreak pairs} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:502} \\
-Consequence 3 & \texttt{Arr50.\allowbreak consequence3} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:572} \\
-Theorem on a free set & \texttt{Arr50.\allowbreak possibility\_\allowbreak theorem\_\allowbreak on} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:600} \\
-Possibility Theorem & \texttt{Arr50.\allowbreak possibility\_\allowbreak theorem} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:668} \\
-Conditions 1--5 conflict & \texttt{Arr50.\allowbreak no\_\allowbreak social\_\allowbreak welfare\_\allowbreak function} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:677} \\
-Theorem as printed & \texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:785} \\
-No global dictator & \texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:883} \\
-Two-commodity example & \texttt{Arr50.\allowbreak individualistic\allowbreak Lists\_\allowbreak free\allowbreak On} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:912} \\
-Condition 2 in the example & \texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1016} \\
-Theorem for the example & \texttt{Arr50.\allowbreak economy\_\allowbreak possibility\_\allowbreak theorem} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1116} \\
-One commodity & \texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1049} \\
-Serial rule & \texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1099} \\
-Split rule & \texttt{Arr50.\allowbreak split\_\allowbreak dictator\_\allowbreak exists} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1105} \\
-Orderings from a game & \texttt{Arr50.\allowbreak is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak iff\_\allowbreak game\allowbreak Orderings} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:241} \\
+Weak ordering & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L46}{\texttt{Arr50.\allowbreak Weak\allowbreak Ordering}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:46} \\
+Lemma (a)--(f) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L85}{\texttt{Arr50.\allowbreak Weak\allowbreak Ordering.\allowbreak P.\allowbreak trans\_\allowbreak le}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:85} \\
+Social welfare function & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L161}{\texttt{Arr50.\allowbreak Social\allowbreak Welfare\allowbreak Function}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:161} \\
+Free alternatives & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L167}{\texttt{Arr50.\allowbreak Free\allowbreak On}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:167} \\
+Condition 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L178}{\texttt{Arr50.\allowbreak Positive\allowbreak Association\allowbreak On}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:178} \\
+Condition 3 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L191}{\texttt{Arr50.\allowbreak Independence}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:191} \\
+Pairwise independence & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L343}{\texttt{Arr50.\allowbreak independence\_\allowbreak iff\_\allowbreak pairwise}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:343} \\
+Imposed (Condition 4) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L200}{\texttt{Arr50.\allowbreak Imposed\allowbreak On}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:200} \\
+Dictator (Condition 5) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L212}{\texttt{Arr50.\allowbreak Dictator\allowbreak On}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:212} \\
+Consequence 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L421}{\texttt{Arr50.\allowbreak consequence1}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:421} \\
+Consequence 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L457}{\texttt{Arr50.\allowbreak consequence2}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:457} \\
+Steps (1)--(6) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L502}{\texttt{Arr50.\allowbreak Prevails.\allowbreak all\_\allowbreak pairs}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:502} \\
+Consequence 3 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L572}{\texttt{Arr50.\allowbreak consequence3}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:572} \\
+Theorem on a free set & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L600}{\texttt{Arr50.\allowbreak possibility\_\allowbreak theorem\_\allowbreak on}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:600} \\
+Possibility Theorem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L668}{\texttt{Arr50.\allowbreak possibility\_\allowbreak theorem}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:668} \\
+Conditions 1--5 conflict & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L677}{\texttt{Arr50.\allowbreak no\_\allowbreak social\_\allowbreak welfare\_\allowbreak function}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:677} \\
+Theorem as printed & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L785}{\texttt{Arr50.\allowbreak printed\_\allowbreak theorem\_\allowbreak fails}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:785} \\
+No global dictator & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L883}{\texttt{Arr50.\allowbreak split\_\allowbreak not\_\allowbreak dictatorial}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:883} \\
+Two-commodity example & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L912}{\texttt{Arr50.\allowbreak individualistic\allowbreak Lists\_\allowbreak free\allowbreak On}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:912} \\
+Condition 2 in the example & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1016}{\texttt{Arr50.\allowbreak mirror\allowbreak Economy\_\allowbreak no\_\allowbreak dictator}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1016} \\
+Theorem for the example & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1116}{\texttt{Arr50.\allowbreak economy\_\allowbreak possibility\_\allowbreak theorem}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1116} \\
+One commodity & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1049}{\texttt{Arr50.\allowbreak imposed\_\allowbreak of\_\allowbreak single\_\allowbreak list}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1049} \\
+Serial rule & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1099}{\texttt{Arr50.\allowbreak serial\_\allowbreak dictatorial}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1099} \\
+Split rule & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L1105}{\texttt{Arr50.\allowbreak split\_\allowbreak dictator\_\allowbreak exists}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:1105} \\
+Orderings from a game & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean\#L241}{\texttt{Arr50.\allowbreak is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak iff\_\allowbreak game\allowbreak Orderings}} & \texttt{papers/\allowbreak Arr50/\allowbreak Arr50.\allowbreak lean:241} \\
 \end{longtable}
 \rowcolors{1}{}{}
 
@@ -613,6 +625,7 @@ Orderings from a game & \texttt{Arr50.\allowbreak is\allowbreak Nash\allowbreak 
 \begin{thebibliography}{9}
 \bibitem{gametheorylib} Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. \emph{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}. Version 0.1.0, commit d32707d1, 2026. \href{https://doi.org/10.5281/zenodo.25460552}{doi:10.5281/zenodo.25460552}. \url{https://github.com/GameTheoryLib/GameTheoryLib}.
 \bibitem{paper} Kenneth J. Arrow. A Difficulty in the Concept of Social Welfare. \emph{Journal of Political Economy} 58(4), 328--346, 1950. \href{https://doi.org/10.1086/256963}{doi:10.1086/256963}.
+\bibitem{formalization} Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. \emph{Lean 4 formalization of ``A Difficulty in the Concept of Social Welfare''}. \url{https://github.com/GameTheoryLib/papers}.
 \end{thebibliography}
 
 \end{document}

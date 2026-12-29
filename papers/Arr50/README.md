@@ -4,7 +4,7 @@
 
 Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of Social Welfare*, Journal of Political Economy, 58(4), 328–346, (1950), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
-[DOI](https://doi.org/10.1086/256963) · [Interactive Audit Report](AUDIT_REPORT.html) · [Interactive Blueprint Graph](dep_graph.html) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
+[DOI](https://doi.org/10.1086/256963) · [Interactive Audit Report](https://gametheorylib.org/papers/Arr50/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/Arr50/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
 
 ## Formalization scorecard
 
@@ -16,9 +16,9 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 
 - **Paper version audited:** Published version, Journal of Political Economy 58(4), 328–346, August 1950 (scanned PDF) *(audited 2026-12-30)*
 - **Formalization model / tooling:** Claude Opus 5.6
-- **Blind audit model:** Claude Opus 5.6 (separate session, not given the paper)
+- **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** None yet. No human has reviewed this work.
-- **Non-vacuity witness:** `Arr50.serial_dictatorial` — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.
+- **Non-vacuity witness:** [`Arr50.serial_dictatorial`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099) — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.
 - **Errata / author status:** Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.
 - **License:** Apache-2.0
 
@@ -44,9 +44,9 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 
 ## Dependency graph (classical Lean blueprint)
 
-[![Blueprint dependency graph](dep_graph.svg)](dep_graph.html)
+[![Blueprint dependency graph](dep_graph.svg)](https://gametheorylib.org/papers/Arr50/dep_graph.html)
 
-*Click the graph (or open [the interactive blueprint](dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
+*Click the graph (or open [the interactive blueprint](https://gametheorylib.org/papers/Arr50/dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
 
 > **Legend:** Rectangles = definitions & structures · Ellipses = theorems & lemmas · Green = proved as stated · Amber = proved with corrected hypothesis/formula · Red = refuted by counterexample · Dashed = out of scope · Purple = `GameTheoryLib` foundation.
 
@@ -54,31 +54,31 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 
 | Paper result | Status | Lean declaration | Notes |
 |---|---|---|---|
-| **Weak ordering** | ✅ Proved | `Arr50.WeakOrdering` | A total and transitive relation $R$ on the alternatives (Axioms I and II). |
-| **Lemma (a)–(f)** | ✅ Proved | `Arr50.WeakOrdering.P.trans_le` | Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file. |
-| **Social welfare function** | ✅ Proved | `Arr50.SocialWelfareFunction` | Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings. |
-| **Free alternatives** | ✅ Proved | `Arr50.FreeOn` | The individuals can order the alternatives of $S$ in any way. |
-| **Condition 2** | 🔧 Proved (fixed) | `Arr50.PositiveAssociationOn` | Positive association, read on a set $S$. The printed condition is the case of all alternatives. |
-| **Condition 3** | ✅ Proved | `Arr50.Independence` | Independence of irrelevant alternatives, stated with choice sets as in the paper. |
-| **Pairwise independence** | ✅ Proved | `Arr50.independence_iff_pairwise` | Condition 3 is equivalent to its version for pairs, which the paper uses in every proof. |
-| **Imposed (Condition 4)** | ✅ Proved | `Arr50.ImposedOn` | Definition 4, on a set $S$. Condition 4 is the negation. |
-| **Dictator (Condition 5)** | ✅ Proved | `Arr50.DictatorOn` | Definition 5, on a set $S$. Condition 5 says that there is no dictator. |
-| **Consequence 1** | 🔧 Proved (fixed) | `Arr50.consequence1` | Unanimous strict preference is followed. Condition 2 is read on the free set $S$. |
-| **Consequence 2** | 🔧 Proved (fixed) | `Arr50.consequence2` | If a coalition prevails against the opposition of all others, it always prevails. |
-| **Steps (1)–(6)** | ✅ Proved | `Arr50.Prevails.all_pairs` | A coalition that prevails for one pair prevails for every pair of $S$. |
-| **Consequence 3** | 🔧 Proved (fixed) | `Arr50.consequence3` | Two individuals with opposite preferences: society is indifferent, or someone is a dictator. |
-| **Theorem on a free set** | 🔧 Proved (fixed) | `Arr50.possibility_theorem_on` | Corrected form: Condition 2 is read on the free set, and so is the conclusion. |
-| **Possibility Theorem** | 🔧 Proved (fixed) | `Arr50.possibility_theorem` | Corrected form: every list of orderings is admissible. Any finite number of individuals. |
-| **Conditions 1–5 conflict** | 🔧 Proved (fixed) | `Arr50.no_social_welfare_function` | No social welfare function defined for all lists satisfies all the conditions. |
-| **Theorem as printed** | ❌ Counterexample | `Arr50.printed_theorem_fails` | False when only some of the alternatives can be ordered freely. |
-| **No global dictator** | ❌ Counterexample | `Arr50.split_not_dictatorial` | A dictator on the free alternatives need not be a dictator over all alternatives. |
-| **Two-commodity example** | ✅ Proved | `Arr50.individualisticLists_freeOn` | Under the individualistic assumptions, the three tabulated distributions can be ordered freely. |
-| **Condition 2 in the example** | ❌ Counterexample | `Arr50.mirrorEconomy_no_dictator` | With Condition 2 over all distributions, the argument does not reach the example. |
-| **Theorem for the example** | 🔧 Proved (fixed) | `Arr50.economy_possibility_theorem` | With Condition 2 on the table, the function is imposed or dictatorial on the table. |
-| **One commodity** | 🔧 Proved (fixed) | `Arr50.imposed_of_single_list` | With a single admissible list, every function is imposed in the sense of Definition 4. |
-| **Serial rule** | ✅ Proved | `Arr50.serial_dictatorial` | The theorem applied to a concrete rule: its hypotheses hold together. |
-| **Split rule** | ✅ Proved | `Arr50.split_dictator_exists` | The theorem on a free set applied to a rule with a restricted domain. |
-| **Orderings from a game** | ✅ Proved | `Arr50.isNashEquilibrium_iff_gameOrderings` | Link with the library: the players of a game order the action profiles by payoff. |
+| **Weak ordering** | ✅ Proved | [`Arr50.WeakOrdering`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L46) | A total and transitive relation $R$ on the alternatives (Axioms I and II). |
+| **Lemma (a)–(f)** | ✅ Proved | [`Arr50.WeakOrdering.P.trans_le`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L85) | Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file. |
+| **Social welfare function** | ✅ Proved | [`Arr50.SocialWelfareFunction`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L161) | Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings. |
+| **Free alternatives** | ✅ Proved | [`Arr50.FreeOn`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L167) | The individuals can order the alternatives of $S$ in any way. |
+| **Condition 2** | 🔧 Proved (fixed) | [`Arr50.PositiveAssociationOn`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L178) | Positive association, read on a set $S$. The printed condition is the case of all alternatives. |
+| **Condition 3** | ✅ Proved | [`Arr50.Independence`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L191) | Independence of irrelevant alternatives, stated with choice sets as in the paper. |
+| **Pairwise independence** | ✅ Proved | [`Arr50.independence_iff_pairwise`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L343) | Condition 3 is equivalent to its version for pairs, which the paper uses in every proof. |
+| **Imposed (Condition 4)** | ✅ Proved | [`Arr50.ImposedOn`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L200) | Definition 4, on a set $S$. Condition 4 is the negation. |
+| **Dictator (Condition 5)** | ✅ Proved | [`Arr50.DictatorOn`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L212) | Definition 5, on a set $S$. Condition 5 says that there is no dictator. |
+| **Consequence 1** | 🔧 Proved (fixed) | [`Arr50.consequence1`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L421) | Unanimous strict preference is followed. Condition 2 is read on the free set $S$. |
+| **Consequence 2** | 🔧 Proved (fixed) | [`Arr50.consequence2`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L457) | If a coalition prevails against the opposition of all others, it always prevails. |
+| **Steps (1)–(6)** | ✅ Proved | [`Arr50.Prevails.all_pairs`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L502) | A coalition that prevails for one pair prevails for every pair of $S$. |
+| **Consequence 3** | 🔧 Proved (fixed) | [`Arr50.consequence3`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L572) | Two individuals with opposite preferences: society is indifferent, or someone is a dictator. |
+| **Theorem on a free set** | 🔧 Proved (fixed) | [`Arr50.possibility_theorem_on`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L600) | Corrected form: Condition 2 is read on the free set, and so is the conclusion. |
+| **Possibility Theorem** | 🔧 Proved (fixed) | [`Arr50.possibility_theorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L668) | Corrected form: every list of orderings is admissible. Any finite number of individuals. |
+| **Conditions 1–5 conflict** | 🔧 Proved (fixed) | [`Arr50.no_social_welfare_function`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L677) | No social welfare function defined for all lists satisfies all the conditions. |
+| **Theorem as printed** | ❌ Counterexample | [`Arr50.printed_theorem_fails`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L785) | False when only some of the alternatives can be ordered freely. |
+| **No global dictator** | ❌ Counterexample | [`Arr50.split_not_dictatorial`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L883) | A dictator on the free alternatives need not be a dictator over all alternatives. |
+| **Two-commodity example** | ✅ Proved | [`Arr50.individualisticLists_freeOn`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L912) | Under the individualistic assumptions, the three tabulated distributions can be ordered freely. |
+| **Condition 2 in the example** | ❌ Counterexample | [`Arr50.mirrorEconomy_no_dictator`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1016) | With Condition 2 over all distributions, the argument does not reach the example. |
+| **Theorem for the example** | 🔧 Proved (fixed) | [`Arr50.economy_possibility_theorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1116) | With Condition 2 on the table, the function is imposed or dictatorial on the table. |
+| **One commodity** | 🔧 Proved (fixed) | [`Arr50.imposed_of_single_list`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1049) | With a single admissible list, every function is imposed in the sense of Definition 4. |
+| **Serial rule** | ✅ Proved | [`Arr50.serial_dictatorial`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099) | The theorem applied to a concrete rule: its hypotheses hold together. |
+| **Split rule** | ✅ Proved | [`Arr50.split_dictator_exists`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1105) | The theorem on a free set applied to a rule with a restricted domain. |
+| **Orderings from a game** | ✅ Proved | [`Arr50.isNashEquilibrium_iff_gameOrderings`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L241) | Link with the library: the players of a game order the action profiles by payoff. |
 | **Parts I and V** | ⏭️ Out of scope | — | Voting paradox, rank-order voting, and the discussion of welfare economics. |
 
 ## Verify locally

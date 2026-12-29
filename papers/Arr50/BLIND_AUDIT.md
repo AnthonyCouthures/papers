@@ -115,3 +115,12 @@ After this reading, one statement was added to the file in reply to the third re
 - **Consequence 3.** The paper concludes that society is indifferent, under all five conditions. The code says that otherwise someone is a dictator, which is what the paper's proof shows.
 - **Possibility Theorem.** The refuted statement is our reading of the sentence on p. 342: at least three alternatives can be ordered freely, and Conditions 2 and 3 and the words "imposed" and "dictatorial" refer to all alternatives. The theorem with all lists is the case where every alternative is free. It covers what the paper proves and extends it to any finite number of individuals.
 - **Table.** The numbers agree with the table on p. 340.
+
+## 8. Second blind reading
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 5. It checked every concrete example by hand and found no error. It added these remarks:
+
+- The positive theorem reads Condition 2 on the free set $S$, and the refuted theorem reads it on all alternatives. This difference decides the result, so a human should compare it with the paper first.
+- On the lists used for the counterexample, a rise of one alternative without any other change is impossible unless nothing changes. Condition 2 then holds for every function, which is why the counterexample works.
+- The rule for two commodities is imposed on the set of all distributions. It is not a second counterexample to the printed theorem.
+- The theorems also allow an empty set of individuals. The function is then imposed.
