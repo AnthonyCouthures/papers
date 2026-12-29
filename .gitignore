@@ -1,0 +1,23 @@
+# Lean / Lake build outputs
+.lake/
+**/.lake/
+build/
+**/build/
+inspect.json
+**/inspect.json
+
+# Generated site preview
+_site/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

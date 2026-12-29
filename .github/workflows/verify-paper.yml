@@ -1,0 +1,105 @@
+name: Verify Paper Formalization
+
+on:
+  pull_request:
+    paths:
+      - 'papers/**'
+      - 'scripts/**'
+  push:
+    branches: [main]
+    paths:
+      - 'papers/**'
+      - 'scripts/**'
+  workflow_dispatch:
+    inputs:
+      paper_key:
+        description: 'Specific paper key under papers/ (leave blank to verify all)'
+        required: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      keys: ${{ steps.find.outputs.keys }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: find
+        run: |
+          if [ -n "${{ github.event.inputs.paper_key }}" ]; then
+            KEYS='["${{ github.event.inputs.paper_key }}"]'
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'papers/' | cut -d/ -f2 | sort -u)
+            KEYS=$(node -e 'const s = process.argv[1].split(/\s+/).filter(Boolean); console.log(JSON.stringify(s));' "$CHANGED")
+          else
+            ALL=$(ls -1 papers | sort)
+            KEYS=$(node -e 'const s = process.argv[1].split(/\s+/).filter(Boolean); console.log(JSON.stringify(s));' "$ALL")
+          fi
+          echo "keys=$KEYS" >> "$GITHUB_OUTPUT"
+          echo "Papers to verify: $KEYS"
+
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate all paper manifests
+        run: node scripts/validate-paper.mjs --all
+      - name: Test archive index build
+        run: node scripts/build-index.mjs --out _site
+
+  verify-lean:
+    needs: detect
+    if: needs.detect.outputs.keys != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        key: ${{ fromJson(needs.detect.outputs.keys) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate paper folder
+        run: node scripts/validate-paper.mjs "papers/${{ matrix.key }}"
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean formalization (0 sorry)
+        working-directory: papers/${{ matrix.key }}
+        run: |
+          lake exe cache get || true
+          lake build
+      - name: Verify standard axioms only
+        working-directory: papers/${{ matrix.key }}
+        run: |
+          CHECK_FILE=$(node -e 'const m = JSON.parse(require("fs").readFileSync("paper.json","utf8")); console.log(m.checkFile || "Check.lean");')
+          if [ ! -f "$CHECK_FILE" ]; then
+            echo "Missing axiom check file: $CHECK_FILE"
+            exit 1
+          fi
+          OUT=$(lake env lean "$CHECK_FILE" 2>&1)
+          echo "$OUT"
+          if echo "$OUT" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected!"
+            exit 1
+          fi
+          node -e '
+            const out = process.argv[1];
+            const ok = new Set(["propext", "Classical.choice", "Quot.sound"]);
+            for (const line of out.split(/\r?\n/)) {
+              const m = line.match(/depends on axioms:\s*\[([^\]]*)\]/);
+              if (!m) continue;
+              for (const ax of m[1].split(",").map(s => s.trim()).filter(Boolean)) {
+                if (!ok.has(ax)) {
+                  console.error("Unexpected axiom:", ax, "in:", line);
+                  process.exit(1);
+                }
+              }
+            }
+          ' "$OUT"

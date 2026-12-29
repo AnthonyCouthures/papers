@@ -1,0 +1,64 @@
+name: Submit a paper to the archive
+description: Request archival of a Lean 4 paper formalization built on GameTheoryLib (if you prefer not to open a PR directly).
+title: "[Paper]: "
+labels: ["paper-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form if you built a Lean 4 formalization on **GameTheoryLib** and would like it archived in `GameTheoryLib/papers` (with published Audit Report and Blueprint Graph).
+        If you are comfortable with Git, you can also open a pull request directly following [CONTRIBUTING.md](https://github.com/GameTheoryLib/papers/blob/main/CONTRIBUTING.md).
+        All submissions are reviewed by maintainers and are not auto-merged.
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+      placeholder: "e.g., Fictitious Play Property for Games with Identical Interests"
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors and year
+      placeholder: "e.g., Dov Monderer, Lloyd S. Shapley (1996)"
+    validations:
+      required: true
+  - type: input
+    id: paper_url
+    attributes:
+      label: Paper URL (DOI, arXiv, or HAL) and version audited
+      placeholder: "e.g., https://doi.org/... (Published PDF)"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Link to your Lean files / repository / gist
+      placeholder: "https://github.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Main theorems formalized & findings (discrepancies, counterexamples, strengthenings)
+      placeholder: "Briefly summarize what was proved and any errata or strengthenings Lean uncovered."
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance (AI models used, blind audit, human review, license)
+      placeholder: "e.g., Lean v4.36.0, GameTheoryLib <sha>, Claude / Gemini assisted, human-reviewed by ..., Apache-2.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification checks
+      options:
+        - label: Compiles with zero `sorry` (`-EhasSorry`) and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`)
+          required: true
+        - label: Includes a concrete non-vacuity example instantiating the main theorem
+          required: true
+        - label: I agree to publish this formalization under the repository's Apache-2.0 license (or compatible OSI license)
+          required: true
