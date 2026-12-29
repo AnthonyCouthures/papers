@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 952" width="1168" height="952" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
+  </marker>
+</defs>
+<style>
+  .bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
+  .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="1168" height="952" rx="8" fill="#ffffff"/>
+<g class="bp-lib-cluster">
+  <rect x="315.0" y="6.0" width="538.0" height="88.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="325.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" d="M 455.0 401.0 C 455.0 425.1, 250.5 434.4, 250.5 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 527.0 401.0 C 527.0 425.1, 746.5 434.4, 746.5 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 473.0 401.0 C 473.0 425.2, 404.0 434.5, 404.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 509.0 401.0 C 509.0 425.2, 575.0 434.5, 575.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 491.0 401.0 C 460.4 468.1, 493.4 493.6, 524.0 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 394.0 725.0 C 394.0 789.5, 472.0 814.0, 472.0 878.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 572.5 725.0 C 620.0 789.5, 704.0 814.1, 656.5 878.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 707.0 401.0 C 707.0 425.2, 900.0 434.5, 900.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 671.0 401.0 C 671.0 425.2, 422.0 434.5, 422.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 689.0 401.0 C 689.0 425.2, 593.0 434.5, 593.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 250.5 509.0 C 250.5 533.1, 209.0 542.4, 209.0 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 746.5 509.0 C 746.5 533.1, 363.0 542.4, 363.0 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 363.0 617.0 C 363.0 641.1, 211.5 650.4, 211.5 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 209.0 617.0 C 209.0 641.5, 193.5 650.8, 193.5 675.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 405.0 77.0 C 405.0 145.3, 542.0 171.3, 542.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 581.0 77.0 C 511.2 145.3, 490.2 171.3, 560.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 751.0 83.0 C 681.3 155.0, 59.3 279.0, 129.0 351.0" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 769.0 83.0 C 806.4 155.0, 348.9 279.2, 311.5 351.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 584.0 185.0 C 584.0 207.9, 578.0 216.6, 578.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 602.0 185.0 C 602.0 207.9, 751.0 216.6, 751.0 239.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 566.0 185.0 C 566.0 207.0, 393.0 214.5, 393.0 236.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 551.0 290.0 C 551.0 315.4, 111.0 325.1, 111.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 569.0 290.0 C 569.0 315.7, 275.5 325.5, 275.5 351.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 111.0 401.0 C 3.3 473.0, 346.3 807.3, 454.0 879.3" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 927.0 509.0 C 927.0 533.1, 931.5 542.4, 931.5 566.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 909.0 509.0 C 909.0 531.0, 735.5 538.7, 735.5 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 891.0 509.0 C 891.0 531.0, 542.0 538.7, 542.0 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 413.0 509.0 C 366.5 581.0, 537.5 704.5, 584.0 776.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 584.0 509.0 C 622.4 578.8, 267.9 605.4, 229.5 675.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 211.5 725.0 C 211.5 747.0, 566.0 755.4, 566.0 777.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 742.0 290.0 C 742.0 315.5, 500.0 325.1, 500.0 350.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 778.0 290.0 C 778.0 315.4, 1046.0 325.1, 1046.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 760.0 290.0 C 695.0 360.8, 853.0 387.8, 918.0 458.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 724.0 290.0 C 724.0 315.4, 293.5 325.1, 293.5 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 384.2 293.0 C 384.2 317.2, 482.0 326.4, 482.0 350.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 401.8 293.0 C 401.8 317.1, 689.0 326.4, 689.0 350.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 419.5 293.0 C 419.5 315.0, 856.5 322.5, 856.5 344.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 366.5 293.0 C 366.5 317.4, 93.0 326.7, 93.0 351.0" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 293.5 401.0 C 262.9 468.1, 686.9 493.6, 717.5 560.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 575.0 827.0 C 575.0 849.0, 490.0 857.3, 490.0 879.3" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 593.0 827.0 C 593.0 849.0, 674.5 856.6, 674.5 878.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 566.2 623.0 C 566.2 645.0, 945.0 652.5, 945.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 549.6 623.0 C 549.6 645.0, 751.0 652.5, 751.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 499.8 623.0 C 499.8 645.0, 394.0 652.5, 394.0 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 516.4 623.0 C 516.4 645.0, 572.5 652.5, 572.5 674.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 533.0 623.0 C 459.2 687.9, 528.2 712.6, 602.0 777.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved">
+    <title>Bargaining game — Proved as stated (Rub82.outcome)</title>
+    <rect class="bp-shape" x="512.0" y="138.0" width="144.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="161.0" fill="#0b3d1a">Bargaining game</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Assumptions (A-1)–(A-5) — Proved (corrected / extra hypothesis) (Rub82.Axioms)</title>
+    <rect class="bp-shape" x="330.0" y="240.0" width="126.0" height="52.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="393.0" y="259.0" fill="#5c2b06">Assumptions</text>
+    <text class="bp-label" x="393.0" y="273.0" fill="#5c2b06">(A-1)–(A-5)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Nash equilibrium — Proved as stated (Rub82.bargainingGame)</title>
+    <rect class="bp-shape" x="484.0" y="243.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="560.0" y="266.0" fill="#0b3d1a">Nash equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Proposition (§3) — Proved as stated (Rub82.nash_proposition)</title>
+    <ellipse class="bp-shape" cx="111.0" cy="377.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="111.0" y="377.0" fill="#0b3d1a">Proposition (§3)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Perfect equilibrium — Proved as stated (Rub82.IsPerfect)</title>
+    <rect class="bp-shape" x="664.0" y="243.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="751.0" y="266.0" fill="#0b3d1a">Perfect equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Subgame check — Proved as stated (Rub82.IsPerfect.nash_subgame)</title>
+    <ellipse class="bp-shape" cx="293.5" cy="377.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="293.5" y="377.0" fill="#0b3d1a">Subgame check</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Agreement is reached — Proved as stated (Rub82.IsPerfect.exists_agree)</title>
+    <ellipse class="bp-shape" cx="491.0" cy="377.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="491.0" y="377.0" fill="#0b3d1a">Agreement is reached</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 1 — Proved as stated (Rub82.lemma1)</title>
+    <ellipse class="bp-shape" cx="250.5" cy="485.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="250.5" y="485.0" fill="#0b3d1a">Lemma 1</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 2 — Proved as stated (Rub82.lemma2)</title>
+    <ellipse class="bp-shape" cx="746.5" cy="485.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="746.5" y="485.0" fill="#0b3d1a">Lemma 2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 3 — Proved as stated (Rub82.lemma3)</title>
+    <ellipse class="bp-shape" cx="363.0" cy="593.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="363.0" y="593.0" fill="#0b3d1a">Lemma 3</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 4 — Proved as stated (Rub82.lemma4)</title>
+    <ellipse class="bp-shape" cx="209.0" cy="593.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="209.0" y="593.0" fill="#0b3d1a">Lemma 4</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Candidate pairs — Proved as stated (Rub82.Delta)</title>
+    <rect class="bp-shape" x="617.0" y="354.0" width="144.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="689.0" y="377.0" fill="#0b3d1a">Candidate pairs</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Proposition 1 — Proved as stated (Rub82.proposition1)</title>
+    <ellipse class="bp-shape" cx="909.0" cy="485.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="909.0" y="485.0" fill="#0b3d1a">Proposition 1</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Proposition 2 — Proved (corrected / extra hypothesis) (Rub82.proposition2)</title>
+    <ellipse class="bp-shape" cx="413.0" cy="485.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="413.0" y="485.0" fill="#5c2b06">Proposition 2</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Proposition 3 — Proved (corrected / extra hypothesis) (Rub82.proposition3)</title>
+    <ellipse class="bp-shape" cx="584.0" cy="485.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="485.0" fill="#5c2b06">Proposition 3</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Proposition 4 — Proved (corrected / extra hypothesis) (Rub82.proposition4)</title>
+    <ellipse class="bp-shape" cx="211.5" cy="701.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="211.5" y="701.0" fill="#5c2b06">Proposition 4</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Theorem — Proved (corrected / extra hypothesis) (Rub82.main_theorem)</title>
+    <ellipse class="bp-shape" cx="584.0" cy="803.0" rx="63.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="584.0" y="803.0" fill="#5c2b06">Theorem</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Theorem, weaker assumptions — Proved as stated (Rub82.main_theorem_weak)</title>
+    <ellipse class="bp-shape" cx="533.0" cy="593.0" rx="79.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="533.0" y="586.0" fill="#0b3d1a">Theorem, weaker</text>
+    <text class="bp-label" x="533.0" y="600.0" fill="#0b3d1a">assumptions</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Theorem as printed — Refuted (counterexample proved) (Rub82.printed_theorem_fails)</title>
+    <ellipse class="bp-shape" cx="931.5" cy="593.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="931.5" y="593.0" fill="#6b0b22">Theorem as printed</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Conclusion 1 (1) — Proved (corrected / extra hypothesis) (Rub82.conclusion1_gt)</title>
+    <ellipse class="bp-shape" cx="751.0" cy="701.0" rx="83.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="751.0" y="701.0" fill="#5c2b06">Conclusion 1 (1)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Conclusion 1 (2) — Proved (corrected / extra hypothesis) (Rub82.conclusion1_eq)</title>
+    <ellipse class="bp-shape" cx="945.0" cy="701.0" rx="83.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="945.0" y="701.0" fill="#5c2b06">Conclusion 1 (2)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Conclusion 1 (3) — Proved as stated (Rub82.conclusion1_lt)</title>
+    <ellipse class="bp-shape" cx="394.0" cy="701.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="394.0" y="701.0" fill="#0b3d1a">Conclusion 1 (3)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Conclusion 2 — Proved (corrected / extra hypothesis) (Rub82.conclusion2)</title>
+    <ellipse class="bp-shape" cx="572.5" cy="701.0" rx="67.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="572.5" y="701.0" fill="#5c2b06">Conclusion 2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Immediate agreement — Proved as stated (Rub82.immediate_agreement)</title>
+    <ellipse class="bp-shape" cx="1046.0" cy="377.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1046.0" y="377.0" fill="#0b3d1a">Immediate agreement</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Delayed agreement (§6) — Proved (corrected / extra hypothesis) (Rub82.delayed_agreement)</title>
+    <ellipse class="bp-shape" cx="726.5" cy="593.0" rx="86.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="726.5" y="586.0" fill="#5c2b06">Delayed agreement</text>
+    <text class="bp-label" x="726.5" y="600.0" fill="#5c2b06">(§6)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Example: factors 1/2 — Proved as stated (Rub82.main_theorem_half)</title>
+    <ellipse class="bp-shape" cx="665.5" cy="905.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="665.5" y="905.0" fill="#0b3d1a">Example: factors 1/2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Example (§3) — Proved as stated (Rub82.half_not_perfect)</title>
+    <ellipse class="bp-shape" cx="472.0" cy="905.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="472.0" y="905.0" fill="#0b3d1a">Example (§3)</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope">
+    <title>Time-varying preferences — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="856.5" cy="377.0" rx="67.5" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="856.5" y="370.0" fill="#475569">Time-varying</text>
+    <text class="bp-label" x="856.5" y="384.0" fill="#475569">preferences</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Nash equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="329.0" y="30.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="405.0" y="53.0" fill="#321963">Nash equilibrium</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Two-player game — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame)</title>
+    <rect class="bp-shape" x="509.0" y="30.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="581.0" y="53.0" fill="#321963">Two-player game</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Two-player Nash criterion — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff)</title>
+    <ellipse class="bp-shape" cx="760.0" cy="53.0" rx="79.0" ry="29.0" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="760.0" y="46.0" fill="#321963">Two-player Nash</text>
+    <text class="bp-label" x="760.0" y="60.0" fill="#321963">criterion</text>
+  </g>
+</g>
+</svg>

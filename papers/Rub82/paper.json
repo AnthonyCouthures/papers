@@ -1,0 +1,604 @@
+{
+  "key": "Rub82",
+  "title": "Perfect Equilibrium in a Bargaining Model",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
+  "lean": "4.36.0",
+  "gtlRev": "ccfc6adecdd517a9ce74f7296123c7f1a5ad5423",
+  "checkFile": "Check.lean",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "Perfect Equilibrium in a Bargaining Model",
+    "authors": [
+      "Ariel Rubinstein"
+    ],
+    "journal": "Econometrica",
+    "volume": 50,
+    "number": 1,
+    "pages": "97–109",
+    "year": 1982,
+    "doi": "10.2307/1912531"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.TwoPlayerGame",
+      "label": "Two-player game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.TwoPlayer",
+      "summary": "A strategic game with two players and a payoff for each pair of actions."
+    },
+    {
+      "id": "GameTheoryLib.StrategicGame.IsNashEquilibrium",
+      "label": "Nash equilibrium",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "summary": "No player gains from a unilateral deviation."
+    },
+    {
+      "id": "GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff",
+      "label": "Two-player Nash criterion",
+      "kind": "theorem",
+      "module": "GameTheoryLib.NormalForm.TwoPlayer",
+      "summary": "Nash equilibrium as one best-response condition per player."
+    }
+  ],
+  "results": [
+    {
+      "id": "model",
+      "label": "Bargaining game",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rub82.outcome",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 132,
+      "summary": "Alternating offers in $[0,1]$; the outcome $P(f,g)$ is the first accepted offer and its period, or perpetual disagreement.",
+      "statement": "Player 1 opens with strategy $f$ and player 2 answers with $g$. Offers alternate until one is accepted. Then $P(f,g)=(s,t)$ where $s$ is the accepted offer and $t\\ge 1$ its period. If no offer is accepted, $P(f,g)=(0,\\infty)$."
+    },
+    {
+      "id": "prefs",
+      "label": "Assumptions (A-1)–(A-5)",
+      "kind": "definition",
+      "status": "fixed",
+      "leanDecl": "Rub82.Axioms",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 217,
+      "summary": "Ordinal preferences over (partition, period) pairs. Continuity (A-4) is required in both directions.",
+      "statement": "Each player has a complete transitive preference over agreements $(s,t)$ and perpetual disagreement. More pie is better, delay is costly, preferences are stationary and continuous in the partition, and the compensation for a one-period delay does not decrease with the portion.",
+      "dependsOn": [
+        "model"
+      ]
+    },
+    {
+      "id": "nash",
+      "label": "Nash equilibrium",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rub82.bargainingGame",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 323,
+      "summary": "The bargaining game as a two-player strategic game of the library, with outcomes ranked by each player.",
+      "statement": "For each starting player, the pair $(f,g)$ is a Nash equilibrium when neither player has another strategy that leads to a strictly better outcome.",
+      "dependsOn": [
+        "model"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.TwoPlayerGame",
+        "GameTheoryLib.StrategicGame.IsNashEquilibrium"
+      ]
+    },
+    {
+      "id": "nashprop",
+      "label": "Proposition (§3)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.nash_proposition",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 998,
+      "summary": "Every partition is the outcome of some Nash equilibrium.",
+      "statement": "For every $s\\in[0,1]$ there is a Nash equilibrium $(f,g)$ with $P(f,g)=(s,1)$.",
+      "dependsOn": [
+        "nash",
+        "prefs"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.TwoPlayerGame.isNashEquilibrium_iff"
+      ]
+    },
+    {
+      "id": "pe",
+      "label": "Perfect equilibrium",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rub82.IsPerfect",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 141,
+      "summary": "The six conditions (P-1)–(P-6), after every sequence of rejected offers.",
+      "statement": "After every history of rejected offers, the player who proposes cannot do better with another strategy. A player who plans to accept the current offer cannot do better by rejecting it, and a player who plans to reject it expects at least as good an outcome.",
+      "dependsOn": [
+        "model"
+      ]
+    },
+    {
+      "id": "sub",
+      "label": "Subgame check",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.IsPerfect.nash_subgame",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1043,
+      "summary": "A perfect equilibrium is a Nash equilibrium after every history.",
+      "statement": "If preferences are stationary, the strategies that a perfect equilibrium leaves after any sequence of rejected offers form a Nash equilibrium of the remaining game.",
+      "dependsOn": [
+        "pe",
+        "nash"
+      ]
+    },
+    {
+      "id": "agree",
+      "label": "Agreement is reached",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.IsPerfect.exists_agree",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 717,
+      "summary": "No perfect equilibrium leads to perpetual disagreement. The paper uses this without stating it.",
+      "statement": "If the preferences are continuous and at least one player is impatient, every perfect equilibrium ends in an agreement $(s,t)$ with $t\\ge 1$.",
+      "dependsOn": [
+        "pe",
+        "prefs"
+      ]
+    },
+    {
+      "id": "l1",
+      "label": "Lemma 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.lemma1",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 807,
+      "summary": "A better demand $b>a$ is countered by some $c\\in B$.",
+      "statement": "Let $a\\in A$ and $b>a$. Then some $c\\in B$ satisfies $(c,1)\\succsim_2(b,0)$.",
+      "dependsOn": [
+        "agree"
+      ]
+    },
+    {
+      "id": "l2",
+      "label": "Lemma 2",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.lemma2",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 815,
+      "summary": "The mirror image of Lemma 1 for player 2.",
+      "statement": "Let $a\\in B$ and $b<a$. Then some $c\\in A$ satisfies $(c,1)\\succsim_1(b,0)$.",
+      "dependsOn": [
+        "agree"
+      ]
+    },
+    {
+      "id": "l3",
+      "label": "Lemma 3",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.lemma3",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 825,
+      "summary": "Player 1 has a credible reason to reject any $b$ that player 2 prefers to $a$.",
+      "statement": "Let $a\\in A$ and $(b,1)\\succ_2(a,0)$. Then some $c\\in A$ satisfies $(c,1)\\succsim_1(b,0)$.",
+      "dependsOn": [
+        "l2"
+      ]
+    },
+    {
+      "id": "l4",
+      "label": "Lemma 4",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.lemma4",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 834,
+      "summary": "The mirror image of Lemma 3 for player 2.",
+      "statement": "Let $a\\in B$ and $(b,1)\\succ_1(a,0)$. Then some $c\\in B$ satisfies $(c,1)\\succsim_2(b,0)$.",
+      "dependsOn": [
+        "l1"
+      ]
+    },
+    {
+      "id": "delta",
+      "label": "Candidate pairs",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Rub82.Delta",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 172,
+      "summary": "Pairs $(x,y)$ in which each player is just willing to accept today rather than wait.",
+      "statement": "$(x,y)\\in\\Delta$ when $y$ is the smallest partition with $(y,0)\\succsim_1(x,1)$ and $x$ is the largest partition with $(x,0)\\succsim_2(y,1)$. The projections are $\\Delta_1$ and $\\Delta_2$.",
+      "dependsOn": [
+        "prefs"
+      ]
+    },
+    {
+      "id": "p1",
+      "label": "Proposition 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.proposition1",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 973,
+      "summary": "Points of $\\Delta$ give stationary perfect equilibria.",
+      "statement": "If $(x,y)\\in\\Delta$, then $x\\in A$ and $y\\in B$.",
+      "dependsOn": [
+        "delta",
+        "pe"
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "Proposition 2",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.proposition2",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1405,
+      "summary": "$\\Delta$ is not empty, with continuity in both directions.",
+      "statement": "Under the corrected assumptions, $\\Delta\\neq\\emptyset$.",
+      "dependsOn": [
+        "delta"
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "Proposition 3",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.proposition3",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1415,
+      "summary": "$\\Delta$ is a closed segment parallel to the diagonal, with continuity in both directions.",
+      "statement": "There are $x_1\\le x_2$ and $0\\le\\varepsilon\\le x_1$ such that $(x,y)\\in\\Delta$ exactly when $x_1\\le x\\le x_2$ and $y=x-\\varepsilon$.",
+      "dependsOn": [
+        "delta"
+      ]
+    },
+    {
+      "id": "p4",
+      "label": "Proposition 4",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.proposition4",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1423,
+      "summary": "Every perfect equilibrium partition comes from $\\Delta$.",
+      "statement": "$A\\subseteq\\Delta_1$ and $B\\subseteq\\Delta_2$.",
+      "dependsOn": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "p3"
+      ]
+    },
+    {
+      "id": "thm",
+      "label": "Theorem",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.main_theorem",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1494,
+      "summary": "$A=\\Delta_1$ and $B=\\Delta_2$ are nonempty closed intervals, and $B=A-\\varepsilon$.",
+      "statement": "Under (A-1)–(A-5), with continuity in both directions, $A=\\Delta_1\\neq\\emptyset$ and $B=\\Delta_2\\neq\\emptyset$. Both sets are closed intervals and $B=A-\\varepsilon$ for some $\\varepsilon\\ge 0$.",
+      "dependsOn": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "thmweak",
+      "label": "Theorem, weaker assumptions",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.main_theorem_weak",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1446,
+      "summary": "The same conclusion when delay is costless for one of the players.",
+      "statement": "The conclusion of the Theorem holds when delay never helps either player, at least one player is impatient, and preferences are continuous and satisfy (A-5).",
+      "dependsOn": [
+        "p1",
+        "agree"
+      ]
+    },
+    {
+      "id": "ctr",
+      "label": "Theorem as printed",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Rub82.printed_theorem_fails",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2158,
+      "summary": "With (A-4) read literally, $\\Delta_1$ can be the two-point set $\\{2/5,13/20\\}$.",
+      "statement": "There are preferences that satisfy (A-1)–(A-5) as printed for which $\\Delta_1=\\{2/5,\\,13/20\\}\\subseteq A$. So $A=\\Delta_1$ and the claim that $A$ is an interval cannot both hold.",
+      "dependsOn": [
+        "p1"
+      ]
+    },
+    {
+      "id": "c1gt",
+      "label": "Conclusion 1 (1)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.conclusion1_gt",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1743,
+      "summary": "If $c_1>c_2$, the only equilibrium partition is $\\min(c_2,1)$.",
+      "statement": "With fixed bargaining costs $c_1>c_2\\ge 0$, $A=\\{\\min(c_2,1)\\}$.",
+      "dependsOn": [
+        "thmweak"
+      ]
+    },
+    {
+      "id": "c1eq",
+      "label": "Conclusion 1 (2)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.conclusion1_eq",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1767,
+      "summary": "If $c_1=c_2=c$, the equilibrium partitions are $[\\min(c,1),1]$.",
+      "statement": "With equal bargaining costs $c\\ge 0$, $A=[\\min(c,1),\\,1]$.",
+      "dependsOn": [
+        "thmweak"
+      ]
+    },
+    {
+      "id": "c1lt",
+      "label": "Conclusion 1 (3)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.conclusion1_lt",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1798,
+      "summary": "If $c_1<c_2$, player 1 gets the whole pie.",
+      "statement": "With fixed bargaining costs $0\\le c_1<c_2$, $A=\\{1\\}$.",
+      "dependsOn": [
+        "thmweak"
+      ]
+    },
+    {
+      "id": "c2",
+      "label": "Conclusion 2",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.conclusion2",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1820,
+      "summary": "With discounting, the only equilibrium partition is $(1-\\delta_2)/(1-\\delta_1\\delta_2)$.",
+      "statement": "With discounting factors $\\delta_1,\\delta_2\\in[0,1]$ that are not both $1$, $A=\\{(1-\\delta_2)/(1-\\delta_1\\delta_2)\\}$.",
+      "dependsOn": [
+        "thmweak"
+      ]
+    },
+    {
+      "id": "imm",
+      "label": "Immediate agreement",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.immediate_agreement",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 844,
+      "summary": "If $A\\cap B=\\emptyset$, agreement comes in the first period.",
+      "statement": "If $A\\cap B=\\emptyset$, every perfect equilibrium that reaches agreement does so in period 1.",
+      "dependsOn": [
+        "pe"
+      ]
+    },
+    {
+      "id": "delay",
+      "label": "Delayed agreement (§6)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Rub82.delayed_agreement",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1915,
+      "summary": "With equal costs, some perfect equilibria waste one period.",
+      "statement": "Let both costs equal $c>0$. Let $\\varepsilon(x)\\le\\max\\{0,x-c\\}$ be largest at $x_0$, with $\\varepsilon(x_0)\\ge 2c$. Then some perfect equilibrium has outcome $(\\varepsilon(x_0),2)$.",
+      "dependsOn": [
+        "p1",
+        "sub"
+      ]
+    },
+    {
+      "id": "half",
+      "label": "Example: factors 1/2",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.main_theorem_half",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2212,
+      "summary": "The Theorem applied to a concrete game: player 1 gets two thirds.",
+      "statement": "With $\\delta_1=\\delta_2=1/2$ all hypotheses of the Theorem hold and $A=\\{2/3\\}$.",
+      "dependsOn": [
+        "thm",
+        "c2"
+      ]
+    },
+    {
+      "id": "ex",
+      "label": "Example (§3)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Rub82.half_not_perfect",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2235,
+      "summary": "The equal split supported by a Nash equilibrium is not perfect when $c_1=0.1$ and $c_2=0.2$.",
+      "statement": "With costs $c_1=1/10$ and $c_2=1/5$, the Nash equilibrium that supports $s=1/2$ is not a perfect equilibrium.",
+      "dependsOn": [
+        "c1lt",
+        "nashprop"
+      ]
+    },
+    {
+      "id": "gen",
+      "label": "Time-varying preferences",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "Remarks on models whose preferences depend on the period.",
+      "statement": "The remarks in Sections 2 and 4 on preferences $\\succsim_i^t$ that change with the period. The paper states them without a theorem.",
+      "dependsOn": [
+        "prefs"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "continuity",
+      "kind": "counterexample",
+      "title": "Continuity (A-4) must hold in both directions",
+      "paperRef": "(A-4), p. 101; Propositions 2–3 and Theorem, pp. 105–106",
+      "resultId": "ctr",
+      "leanDecl": "Rub82.printed_theorem_fails",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2158,
+      "printed": "(A-4) is stated in one direction: if $r_n\\to r$ and $(r_n,t_1)\\succsim_i(s,t_2)$ for all $n$, then $(r,t_1)\\succsim_i(s,t_2)$. The Theorem then claims that $A=\\Delta_1$ is a closed interval.",
+      "issue": "The proofs treat $d_1$ and $d_2$ as continuous and assume that an exact indifference exists. That needs the reverse closure as well. With the printed form, $d_1$ can jump, (A-5) can hold vacuously, and $\\Delta$ need not be connected.",
+      "counterexample": "Give portion $s$ today the value $v(s)=s$ if $s<1/4$ and $v(s)=s+1$ otherwise. One period of delay changes a value $v$ to $v-3/2$ if $v<3/2$ and to $v-5/4$ otherwise. This player 1 satisfies (A-1)–(A-5) as printed, and $d_1(x)$ jumps from $0$ to $1/4$ at $x=1/2$. Let player 2 have the fixed cost $2/5$. Then $\\Delta=\\{(2/5,0),(13/20,1/4)\\}$, both first coordinates lie in $A$, and $1/2\\notin\\Delta_1$. The failing claim is that $A=\\Delta_1$ is an interval.",
+      "latexFix": "Add to (A-4): if $r_n\\to r$ and $(s,t_2)\\succsim_i(r_n,t_1)$ for all $n$, then $(s,t_2)\\succsim_i(r,t_1)$.",
+      "leanSnippet": "theorem printed_theorem_fails :\n    ∃ R : Player → Pref, (∀ i, PrintedAxioms i (R i)) ∧\n      (∀ x, x ∈ Delta₁ R ↔ (x : ℝ) = 2 / 5 ∨ (x : ℝ) = 13 / 20) ∧\n      Delta₁ R ⊆ PEP R .row ∧ ¬ Conclusion R"
+    },
+    {
+      "id": "large-cost",
+      "kind": "fixed",
+      "title": "Conclusion 1 (1) needs a cost of at most 1",
+      "paperRef": "Conclusion 1, p. 107",
+      "resultId": "c1gt",
+      "leanDecl": "Rub82.printed_conclusion1_fails",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2189,
+      "printed": "If $c_1>c_2$, then $c_2$ is the only perfect equilibrium partition.",
+      "issue": "When $c_2>1$ the number $c_2$ is not a partition. The equation $x=\\min\\{y+c_2,1\\}$ used in the proof gives $x=1$. In part (2) the lower end of the interval is $\\min(c,1)$ for the same reason.",
+      "counterexample": "For $c_1=3$ and $c_2=2$ the only perfect equilibrium partition is $1$, so the claimed equality $x=c_2$ fails ($1\\neq 2$).",
+      "latexFix": "Replace $c_2$ by $\\min\\{c_2,1\\}$ in part (1) and $c_1\\le x\\le 1$ by $\\min\\{c_1,1\\}\\le x\\le 1$ in part (2), or assume $c_1,c_2\\le 1$.",
+      "leanSnippet": "theorem printed_conclusion1_fails :\n    ∃ R : Player → Pref, IsFixedCost .row 3 (R .row) ∧ IsFixedCost .col 2 (R .col) ∧\n      (∀ s, s ∈ PEP R .row ↔ s = 1) ∧ ¬ ∃ s ∈ PEP R .row, (s : ℝ) = 2"
+    },
+    {
+      "id": "delta-one",
+      "kind": "omitted_case",
+      "title": "A discounting factor of 1 is outside the assumptions",
+      "paperRef": "Family II, p. 101; Conclusion 2, p. 108",
+      "resultId": "c2",
+      "leanDecl": "Rub82.discount_one_violates_time",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2202,
+      "printed": "Family II allows $0<\\delta_i\\le 1$ and is said to satisfy the assumptions. Conclusion 2 only asks that one factor be below 1.",
+      "issue": "With $\\delta_i=1$ player $i$ is indifferent to delay, so (A-2) fails and the Theorem does not apply. Conclusion 2 is still true. We prove it from a version of the Theorem in which only one player needs to be impatient.",
+      "latexFix": "State family II for $0<\\delta_i<1$, and note that the Theorem still holds when (A-2) is weakened to $(s,t_1)\\succsim_i(s,t_2)$ for one of the players.",
+      "leanSnippet": "theorem discount_one_violates_time {i : Player} {R : Pref} (h : IsDiscounting i 1 R) :\n    ¬ PrintedAxioms i R"
+    },
+    {
+      "id": "disagreement",
+      "kind": "omitted_case",
+      "title": "Every perfect equilibrium must be shown to reach agreement",
+      "paperRef": "Lemmas 1–4, pp. 103–104",
+      "resultId": "agree",
+      "leanDecl": "Rub82.IsPerfect.exists_agree",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 717,
+      "printed": "The proofs use the agreed partition and its date in a continuation game. Section 4 says that (A-1) and (A-2) are enough.",
+      "issue": "A continuation could be perpetual disagreement, where neither exists. We rule this out using continuity and the impatience of one player. Continuity is also used for a player whose portion is zero, a case on which (A-2) is silent. We have not settled whether the lemmas can fail from (A-1) and (A-2) alone.",
+      "latexFix": "Add a lemma before Lemma 1: under (A-1), (A-2) and (A-4), every perfect equilibrium $(\\hat f,\\hat g)$ has $T(\\hat f,\\hat g)<\\infty$.",
+      "leanSnippet": "theorem IsPerfect.exists_agree {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))\n    {k : Player} (hk : Impatient k (R k)) {i : Player} {p q : Strategy}\n    (h : IsPerfect R i p q) : ∃ s t, outcome p q = .agree s t ∧ 1 ≤ t"
+    },
+    {
+      "id": "delay-sign",
+      "kind": "fixed",
+      "title": "Reversed sign in the example of delayed agreement",
+      "paperRef": "§6, p. 108",
+      "resultId": "delay",
+      "leanDecl": "Rub82.delayed_agreement",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1915,
+      "printed": "The discussion of the example says that $\\varepsilon(s^1)\\ge s^1-c$ and that the last restriction is $x_0\\ge 2c$.",
+      "issue": "Player 2 rejects $s^1$ only if $1-\\varepsilon(s^1)-c\\ge 1-s^1$, which means $\\varepsilon(s^1)\\le s^1-c$. This agrees with the definition of $\\varepsilon$ on p. 107. The last restriction concerns $\\varepsilon(x_0)$. The partition that both players prefer to reach at once is $\\varepsilon(x_0)$.",
+      "latexFix": "Write $\\varepsilon(s^1)\\le s^1-c$ and $\\varepsilon(x_0)\\ge 2c$, and replace $1-\\varepsilon(x_0)$ by $\\varepsilon(x_0)$.",
+      "leanSnippet": "theorem delayed_agreement {R : Player → Pref} {c : ℝ} (hc : 0 < c)\n    (h₁ : IsFixedCost .row c (R .row)) (h₂ : IsFixedCost .col c (R .col))\n    {ε : S → S} (hε : ∀ x, (ε x : ℝ) ≤ max 0 (x - c)) {x₀ : S} (hmax : ∀ x, ε x ≤ ε x₀)\n    (hx₀ : 2 * c ≤ ε x₀) :\n    ∃ p q, IsPerfect R .row p q ∧ outcome p q = .agree (ε x₀) 2"
+    },
+    {
+      "id": "weaker",
+      "kind": "strengthening",
+      "title": "The Theorem holds under weaker assumptions",
+      "paperRef": "Theorem, p. 106",
+      "resultId": "thmweak",
+      "leanDecl": "Rub82.main_theorem_weak",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 1446,
+      "printed": "Both players satisfy (A-1)–(A-5), including strict impatience and stationarity.",
+      "issue": "Only one player has to be impatient. Stationarity (A-3) is not used, because the definition of perfect equilibrium already restarts the clock after each rejection. This does not cover preferences over calendar time. As a consequence, Conclusion 2 does not need a strictly positive discounting factor, and Conclusion 1 allows a zero cost.",
+      "leanSnippet": "theorem main_theorem_weak {R : Player → Pref} (hR : ∀ i, WeakAxioms i (R i))\n    {k : Player} (hk : Impatient k (R k)) : Conclusion R"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "Strategies",
+      "paper": "$F$ and $G$ are sequences of functions whose type depends on the parity of the period.",
+      "lean": "One type for both roles: a proposal and an answer after every list of rejected offers (`Strategy`).",
+      "boundary": "The coordinates of the wrong parity are never read, so outcomes and equilibria are the same."
+    },
+    {
+      "scope": "Continuity (A-4)",
+      "paper": "One direction is printed. The proofs use both.",
+      "lean": "`Axioms` asks for both. `PrintedAxioms` keeps the printed form and is used for Proposition 1, the §3 Proposition and the counterexample.",
+      "boundary": "Needed for the Theorem, as the counterexample shows."
+    },
+    {
+      "scope": "Perpetual disagreement in families I and II",
+      "paper": "The formulas rank agreements only.",
+      "lean": "Disagreement is never better than an agreement, and is worse than one with a positive portion (`IsFixedCost`, `IsDiscounting`).",
+      "boundary": "The rank against a zero portion is left open, so the results hold for every such completion."
+    },
+    {
+      "scope": "Clock in subgames",
+      "paper": "Outcomes of a subgame are dated from the start of that subgame.",
+      "lean": "The same (`IsPerfect`).",
+      "boundary": "Stationarity is built into the definition of equilibrium."
+    },
+    {
+      "scope": "Stationarity across several periods",
+      "paper": "After (A-3) the paper uses $(r,T)\\succsim_i(s,0)$ for every gap $T$.",
+      "lean": "A separate hypothesis `ShiftInvariant`, used only for the subgame check and the delay example.",
+      "boundary": "Both families satisfy it. The Theorem does not use it."
+    },
+    {
+      "scope": "Link with the library",
+      "paper": "An infinite game with ordinal preferences.",
+      "lean": "Each subgame is a `TwoPlayerGame` with ranked outcomes as payoffs, and Nash equilibrium is the library's.",
+      "boundary": "The library's extensive games are finite trees with real payoffs, so they do not apply."
+    }
+  ],
+  "blindAuditProtocol": "Sections 1–5 were written by a separate Claude Opus 5.6 agent that saw only the Lean code with comments and proofs removed, not the paper. Section 6 compares the result with the paper and was written by the formalizing agent. No human has checked either. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
+  "provenance": {
+    "auditDate": "2026-12-29",
+    "paperVersion": "Published version, Econometrica 50(1), 97–109, January 1982 (scanned PDF)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "Rub82.main_theorem_half",
+      "file": "papers/Rub82/Rub82.lean",
+      "line": 2212,
+      "note": "Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3."
+    },
+    "errataStatus": "Found during formalization. Not reported to the author and not reviewed by a human.",
+    "license": "Apache-2.0"
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/Rub82/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Rub82/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
+}
