@@ -1,6 +1,6 @@
 # GameTheoryLib Papers Archive
 
-[![Browse Live Archive](https://img.shields.io/badge/Live%20Archive-gametheorylib.github.io%2Fpapers-4d227a)](https://gametheorylib.github.io/papers/)
+[![Formalized Papers](https://img.shields.io/badge/Papers%20Directory-gametheorylib.org%2Fpapers.html-4d227a)](https://gametheorylib.org/papers.html)
 [![Main Library](https://img.shields.io/badge/Library-gametheorylib.org-9c1963)](https://gametheorylib.org/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-475569)](LICENSE)
 
@@ -20,7 +20,7 @@ Every archived paper publishes:
 |---|---|---|---|---|
 | **MS96b** | D. Monderer & L. S. Shapley, *Fictitious Play Property for Games with Identical Interests* (JET, 1996) | [HTML](https://gametheorylib.org/papers/MS96b/AUDIT_REPORT.html) · [PDF](https://gametheorylib.org/papers/MS96b/AUDIT_REPORT.pdf) | [Interactive Graph](https://gametheorylib.org/papers/MS96b/dep_graph.html) | [`papers/MS96b/`](papers/MS96b/) |
 
-*(Archived reports are mounted on the main site at `https://gametheorylib.org/papers/<Key>/` alongside [gametheorylib.org/papers.html](https://gametheorylib.org/papers.html), with a staging mirror at [gametheorylib.github.io/papers](https://gametheorylib.github.io/papers/).)*
+*(Archived reports are published directly on the main site at `https://gametheorylib.org/papers/<Key>/` alongside the single directory at [gametheorylib.org/papers.html](https://gametheorylib.org/papers.html).)*
 
 ## Submit your paper
 

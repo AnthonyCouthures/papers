@@ -80,11 +80,10 @@ Set `graphUrl` and `reportUrl` in `paper.json` to:
 - `https://gametheorylib.org/papers/<Key>/dep_graph.html`
 - `https://gametheorylib.org/papers/<Key>/AUDIT_REPORT.html`
 
-Then from the repository root, run the archive validator and site preview builder:
+Then from the repository root, run the archive validator:
 
 ```sh
 node scripts/validate-paper.mjs papers/<Key>
-node scripts/build-index.mjs --out _site
 ```
 
 Open a pull request adding `papers/<Key>/` (and optionally updating the table in `README.md`). GitHub Actions will automatically compile your folder, verify axioms, and check the generated report before a maintainer reviews and merges it.

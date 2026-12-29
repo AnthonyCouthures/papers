@@ -39,7 +39,7 @@ jobs:
           echo "keys=$KEYS" >> "$GITHUB_OUTPUT"
           echo "Papers to verify: $KEYS"
 
-  validate-site:
+  validate-manifests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,8 +48,6 @@ jobs:
           node-version: '20'
       - name: Validate all paper manifests
         run: node scripts/validate-paper.mjs --all
-      - name: Test archive index build
-        run: node scripts/build-index.mjs --out _site
 
   verify-lean:
     needs: detect
