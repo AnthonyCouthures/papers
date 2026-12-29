@@ -1,0 +1,49 @@
+digraph blueprint {
+  rankdir=TB;
+  bgcolor="transparent";
+  graph [fontname="Helvetica", pad="0.25", nodesep="0.4", ranksep="0.55"];
+  node [fontname="Helvetica", fontsize="11", penwidth="1.6"];
+  edge [color="#6b6375", arrowsize="0.75", penwidth="1.2"];
+  subgraph cluster_gtl {
+    label="GameTheoryLib foundations";
+    style="rounded,filled"; color="#cbbbc8"; fillcolor="#faf7fc"; fontcolor="#4d227a"; fontsize="10";
+    "lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty" [label="Fictitious Play\\nProperty", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint" [label="Minimax Theorem", shape=ellipse, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.ZeroSumGame.mixedExtension" [label="Mixed Zero-Sum Game", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+  }
+  "def_solution" [label="Solution", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "def1" [label="Definition 1", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "def2" [label="Definition 2", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "zero_start" [label="Zero start", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma1" [label="Lemma 1", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma2" [label="Lemma 2", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma3" [label="Lemma 3", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "ineq3" [label="Inequality (3)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma4" [label="Lemma 4", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "main" [label="Theorem", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "last_display" [label="Last display", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "general_start" [label="Any start", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "fpp" [label="Fictitious play", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "example" [label="Example", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "def_solution" -> "general_start";
+  "def_solution" -> "lemma1";
+  "def_solution" -> "zero_start";
+  "def1" -> "ineq3";
+  "def1" -> "lemma1";
+  "def1" -> "lemma2";
+  "def1" -> "zero_start";
+  "def2" -> "ineq3";
+  "def2" -> "lemma2";
+  "general_start" -> "fpp";
+  "general_start" -> "main";
+  "ineq3" -> "lemma4";
+  "lemma1" -> "main";
+  "lemma2" -> "lemma3";
+  "lemma3" -> "lemma4";
+  "lemma4" -> "general_start";
+  "lib:GameTheoryLib.StrategicGame.HasFictitiousPlayProperty" -> "fpp";
+  "lib:GameTheoryLib.ZeroSumGame.exists_mixed_saddlePoint" -> "def_solution";
+  "lib:GameTheoryLib.ZeroSumGame.mixedExtension" -> "def_solution";
+  "main" -> "example";
+  "main" -> "last_display";
+}
