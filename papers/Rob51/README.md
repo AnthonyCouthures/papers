@@ -4,7 +4,7 @@
 
 Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Game*, Annals of Mathematics, 54(2), 296–301, (1951), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
-[DOI](https://doi.org/10.2307/1969530) · [Interactive Audit Report](AUDIT_REPORT.html) · [Interactive Blueprint Graph](dep_graph.html) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
+[DOI](https://doi.org/10.2307/1969530) · [Interactive Audit Report](https://gametheorylib.org/papers/Rob51/AUDIT_REPORT.html) · [Interactive Blueprint Graph](https://gametheorylib.org/papers/Rob51/dep_graph.html) · [Audit Report (PDF)](AUDIT_REPORT.pdf) · [LaTeX Source](AUDIT_REPORT.tex) · [Blind LaTeX Audit](BLIND_AUDIT.md)
 
 ## Formalization scorecard
 
@@ -16,9 +16,9 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 - **Paper version audited:** Published PDF (Annals of Mathematics 54(2), 296–301, 1951; JSTOR scan) *(audited 2026-12-29)*
 - **Formalization model / tooling:** Claude Opus 5.6
-- **Blind audit model:** Claude Opus 5.6 (separate session, told not to open the paper)
-- **Human semantic review:** Nobody yet. No human has reviewed this work.
-- **Non-vacuity witness:** `Rob51.main_theorem_pennies` — Applies the Theorem to an explicit vector system of period 8 in matching pennies.
+- **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
+- **Human semantic review:** None yet. No human has reviewed this work.
+- **Non-vacuity witness:** [`Rob51.main_theorem_pennies`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075) — Applies the Theorem to an explicit vector system of period 8 in matching pennies.
 - **Errata / author status:** Findings not yet reviewed by a human
 - **License:** Apache-2.0
 
@@ -42,9 +42,9 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 ## Dependency graph (classical Lean blueprint)
 
-[![Blueprint dependency graph](dep_graph.svg)](dep_graph.html)
+[![Blueprint dependency graph](dep_graph.svg)](https://gametheorylib.org/papers/Rob51/dep_graph.html)
 
-*Click the graph (or open [the interactive blueprint](dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
+*Click the graph (or open [the interactive blueprint](https://gametheorylib.org/papers/Rob51/dep_graph.html)) for full-screen pan/zoom, search, hover prerequisite/dependent highlighting, and clickable LaTeX statement popups.*
 
 > **Legend:** Rectangles = definitions & structures · Ellipses = theorems & lemmas · Green = proved as stated · Amber = proved with corrected hypothesis/formula · Red = refuted by counterexample · Dashed = out of scope · Purple = `GameTheoryLib` foundation.
 
@@ -52,20 +52,20 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 | Paper result | Status | Lean declaration | Notes |
 |---|---|---|---|
-| **Solution** | ✅ Proved | `Rob51.IsSolution` | A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$. |
-| **Definition 1** | ✅ Proved | `Rob51.IsVectorSystem` | Vector systems $(U,V)$, under the simultaneous rule or the alternating rule. |
-| **Definition 2** | ✅ Proved | `Rob51.RowEligible` | A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ (`ColEligible`). |
-| **Zero start** | ✅ Proved | `Rob51.zero_start_bounds` | With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (`zero_start_solution`). |
-| **Lemma 1** | ✅ Proved | `Rob51.lemma1` | The average gap has a nonnegative lower limit. |
-| **Lemma 2** | ✅ Proved | `Rob51.lemma2_U` | If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is `lemma2_V`. |
-| **Lemma 3** | ✅ Proved | `Rob51.lemma3` | If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$. |
-| **Inequality (3)** | ✅ Proved | `Rob51.inequality_three_row` | If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is `inequality_three_col`. |
-| **Lemma 4** | ✅ Proved | `Rob51.lemma4` | The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. |
-| **Theorem** | ✅ Proved | `Rob51.main_theorem` | Both averages converge to the value of the game, for both rules and any tie-breaking. |
-| **Last display** | ❌ Counterexample | `Rob51.last_display_min_V_false` | The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. |
-| **Any start** | ✅ Proved | `Rob51.main_theorem_of_step` | Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. |
-| **Fictitious play** | ✅ Proved | `Rob51.hasFictitiousPlayProperty` | Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib. |
-| **Example** | ✅ Proved | `Rob51.main_theorem_pennies` | The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$. |
+| **Solution** | ✅ Proved | [`Rob51.IsSolution`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L96) | A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$. |
+| **Definition 1** | ✅ Proved | [`Rob51.IsVectorSystem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L75) | Vector systems $(U,V)$, under the simultaneous rule or the alternating rule. |
+| **Definition 2** | ✅ Proved | [`Rob51.RowEligible`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L107) | A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ (`ColEligible`). |
+| **Zero start** | ✅ Proved | [`Rob51.zero_start_bounds`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L886) | With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game (`zero_start_solution`). |
+| **Lemma 1** | ✅ Proved | [`Rob51.lemma1`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L515) | The average gap has a nonnegative lower limit. |
+| **Lemma 2** | ✅ Proved | [`Rob51.lemma2_U`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L546) | If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is `lemma2_V`. |
+| **Lemma 3** | ✅ Proved | [`Rob51.lemma3`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L641) | If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$. |
+| **Inequality (3)** | ✅ Proved | [`Rob51.inequality_three_row`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L668) | If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is `inequality_three_col`. |
+| **Lemma 4** | ✅ Proved | [`Rob51.lemma4`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L793) | The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. |
+| **Theorem** | ✅ Proved | [`Rob51.main_theorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L878) | Both averages converge to the value of the game, for both rules and any tie-breaking. |
+| **Last display** | ❌ Counterexample | [`Rob51.last_display_min_V_false`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1119) | The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. |
+| **Any start** | ✅ Proved | [`Rob51.main_theorem_of_step`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L841) | Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. |
+| **Fictitious play** | ✅ Proved | [`Rob51.hasFictitiousPlayProperty`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1046) | Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib. |
+| **Example** | ✅ Proved | [`Rob51.main_theorem_pennies`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075) | The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$. |
 
 ## Verify locally
 

@@ -47,7 +47,7 @@
 \title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
 \textbf{An Iterative Method of Solving a Game}}
 \author{Julia Robinson\\{\small\emph{Annals of Mathematics, 54(2), 296--301, (1951)}}}
-\date{{\small Formalized by AI-generated formalization (Claude Opus 5.6), not yet reviewed by a human}}
+\date{{\small Formalized by Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}}
 
 \begin{document}
 \sloppy
@@ -61,10 +61,12 @@
 \textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 2 routine cases completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
 \textbf{Paper edition:} & Published PDF (Annals of Mathematics 54(2), 296--301, 1951; JSTOR scan) (audited 2026-12-29) \\
-\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (separate session, told not to open the paper) \\
-\textbf{Human review:} & Nobody yet. No human has reviewed this work. \\
-\textbf{Non-vacuity:} & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies} --- Applies the Theorem to an explicit vector system of period 8 in matching pennies. \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
+\textbf{Human review:} & None yet. No human has reviewed this work. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1075}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies}} --- Applies the Theorem to an explicit vector system of period 8 in matching pennies. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet reviewed by a human \\
+\textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Rob51/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Rob51/AUDIT_REPORT.html}{Interactive HTML Report} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers} \\
 \textbf{Paper DOI:} & \href{https://doi.org/10.2307/1969530}{\texttt{10.2307/1969530}} \\
 \textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
 \end{tabularx}
@@ -162,7 +164,7 @@
 \medskip
 \textbf{Suggested LaTeX revision:} Replace $\min V(t)$ by $\min U(t)$ in the last display.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false} \,(in \texttt{Rob51.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1119}{\texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false}} \,(in \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -185,7 +187,7 @@
 \medskip
 \textbf{Suggested note / revision:} Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step} \,(in \texttt{Rob51.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L841}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step}} \,(in \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -208,7 +210,7 @@
 \medskip
 \textbf{Suggested note:} Write ``for $t>0$ with $t\ge 8at^*/\varepsilon$'' and mention the case $t\le t^*$.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak lemma4} \,(in \texttt{Rob51.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L793}{\texttt{Rob51.\allowbreak lemma4}} \,(in \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean})\par}
 \end{tcolorbox}
 
 \medskip
@@ -231,7 +233,7 @@
 \medskip
 \textbf{Suggested note:} No change needed.
 \tcblower
-{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak col} \,(in \texttt{Rob51.\allowbreak lean})\par}
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L693}{\texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak col}} \,(in \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean})\par}
 \end{tcolorbox}
 
 
@@ -246,33 +248,33 @@
 \rowcolor{bpLibFill}
 \textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
 \midrule
-\textbf{Solution}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Is\allowbreak Solution})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$. \\
+\textbf{Solution}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L96}{\texttt{Rob51.\allowbreak Is\allowbreak Solution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A pair of mixed strategies for which inequality (1) is an equality; the common number is the value $v$. \\
 \addlinespace[5pt]
-\textbf{Definition 1}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Vector systems $(U,V)$, under the simultaneous rule or the alternating rule. \\
+\textbf{Definition 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L75}{\texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Vector systems $(U,V)$, under the simultaneous rule or the alternating rule. \\
 \addlinespace[5pt]
-\textbf{Definition 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak Row\allowbreak Eligible})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ ({\footnotesize\texttt{ColEligible}}). \\
+\textbf{Definition 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L107}{\texttt{Rob51.\allowbreak Row\allowbreak Eligible}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A row is eligible in an interval if it attains $\max V$ at some time in it. Columns are treated the same way with $\min U$ ({\footnotesize\texttt{ColEligible}}). \\
 \addlinespace[5pt]
-\textbf{Zero start}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game ({\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak solution}}). \\
+\textbf{Zero start}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L886}{\texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With $U(0)=0$ and $V(0)=0$, the averages bound the value from both sides. If the bounds agree, the frequencies solve the game ({\footnotesize\texttt{zero\_\allowbreak start\_\allowbreak solution}}). \\
 \addlinespace[5pt]
-\textbf{Lemma 1}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma1})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The average gap has a nonnegative lower limit. \\
+\textbf{Lemma 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L515}{\texttt{Rob51.\allowbreak lemma1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The average gap has a nonnegative lower limit. \\
 \addlinespace[5pt]
-\textbf{Lemma 2}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma2\_\allowbreak U})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is {\footnotesize\texttt{lemma2\_\allowbreak V}}. \\
+\textbf{Lemma 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L546}{\texttt{Rob51.\allowbreak lemma2\_\allowbreak U}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If every column is eligible in $(s,s+t)$, the entries of $U(s+t)$ lie within $2at$ of each other. The part for $V$ is {\footnotesize\texttt{lemma2\_\allowbreak V}}. \\
 \addlinespace[5pt]
-\textbf{Lemma 3}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma3})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$. \\
+\textbf{Lemma 3}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L641}{\texttt{Rob51.\allowbreak lemma3}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If all rows and columns are eligible in $(s,s+t)$, the gap at time $s+t$ is at most $4at$. \\
 \addlinespace[5pt]
-\textbf{Inequality (3)}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is {\footnotesize\texttt{inequality\_\allowbreak three\_\allowbreak col}}. \\
+\textbf{Inequality (3)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L668}{\texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If a row is not eligible, the gap grows no faster than for the matrix without this row. The case of a column is {\footnotesize\texttt{inequality\_\allowbreak three\_\allowbreak col}}. \\
 \addlinespace[5pt]
-\textbf{Lemma 4}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak lemma4})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. \\
+\textbf{Lemma 4}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L793}{\texttt{Rob51.\allowbreak lemma4}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The gap is eventually below $\varepsilon t$, with one threshold for all vector systems of $A$. \\
 \addlinespace[5pt]
-\textbf{Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Both averages converge to the value of the game, for both rules and any tie-breaking. \\
+\textbf{Theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L878}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Both averages converge to the value of the game, for both rules and any tie-breaking. \\
 \addlinespace[5pt]
-\textbf{Last display}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. \\
+\textbf{Last display}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1119}{\texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & The last display prints $\min V(t)/t$ instead of $\min U(t)/t$. As printed it is false; the Theorem is not affected. \\
 \addlinespace[5pt]
-\textbf{Any start}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. \\
+\textbf{Any start}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L841}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: the condition $\min U(0)=\max V(0)$ can be dropped. \\
 \addlinespace[5pt]
-\textbf{Fictitious play}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib. \\
+\textbf{Fictitious play}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1046}{\texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: every finite zero-sum game has the fictitious play property as defined in GameTheoryLib. \\
 \addlinespace[5pt]
-\textbf{Example}\newline{\scriptsize\color{bpMuted}(Lean: \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$. \\
+\textbf{Example}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1075}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The Theorem applied to an explicit path of period 8 in matching pennies, whose value is $0$. \\
 \bottomrule
 \end{tabularx}
 \rowcolors{1}{}{}
@@ -311,7 +313,7 @@
 \clearpage
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
 \end{tcolorbox}
 
 \medskip
@@ -413,6 +415,14 @@ Every theorem depends only on Lean's standard axioms ({\footnotesize\texttt{prop
   \item The last display on p. 301 prints $\min V(t)$ where the Theorem has $\min U(t)$. The false variant above shows that the difference matters.
   \item The version without the starting condition and the fictitious play statement are not in the paper.
 \end{itemize}
+\subsection*{5. Second blind reading}
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 and 2. It checked every step of the example paths by hand, and the path of period 8 also with a script. It found no error. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The path of period 8 satisfies both update rules, so it does not separate them. The path of period 2 satisfies only the alternating rule.
+  \item Lemma 1 is weaker than what the file proves, since the average gap tends to $0$.
+\end{itemize}
 
 
 \clearpage
@@ -428,20 +438,20 @@ Every theorem depends only on Lean's standard axioms ({\footnotesize\texttt{prop
 \rowcolor{bpLibFill}
 \textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
 \midrule
-Solution & \texttt{Rob51.\allowbreak Is\allowbreak Solution} & \texttt{Rob51.\allowbreak lean:96} \\
-Definition 1 & \texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System} & \texttt{Rob51.\allowbreak lean:75} \\
-Definition 2 & \texttt{Rob51.\allowbreak Row\allowbreak Eligible} & \texttt{Rob51.\allowbreak lean:107} \\
-Zero start & \texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds} & \texttt{Rob51.\allowbreak lean:886} \\
-Lemma 1 & \texttt{Rob51.\allowbreak lemma1} & \texttt{Rob51.\allowbreak lean:515} \\
-Lemma 2 & \texttt{Rob51.\allowbreak lemma2\_\allowbreak U} & \texttt{Rob51.\allowbreak lean:546} \\
-Lemma 3 & \texttt{Rob51.\allowbreak lemma3} & \texttt{Rob51.\allowbreak lean:641} \\
-Inequality (3) & \texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row} & \texttt{Rob51.\allowbreak lean:668} \\
-Lemma 4 & \texttt{Rob51.\allowbreak lemma4} & \texttt{Rob51.\allowbreak lean:793} \\
-Theorem & \texttt{Rob51.\allowbreak main\_\allowbreak theorem} & \texttt{Rob51.\allowbreak lean:878} \\
-Last display & \texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false} & \texttt{Rob51.\allowbreak lean:1119} \\
-Any start & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step} & \texttt{Rob51.\allowbreak lean:841} \\
-Fictitious play & \texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property} & \texttt{Rob51.\allowbreak lean:1046} \\
-Example & \texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies} & \texttt{Rob51.\allowbreak lean:1075} \\
+Solution & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L96}{\texttt{Rob51.\allowbreak Is\allowbreak Solution}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:96} \\
+Definition 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L75}{\texttt{Rob51.\allowbreak Is\allowbreak Vector\allowbreak System}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:75} \\
+Definition 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L107}{\texttt{Rob51.\allowbreak Row\allowbreak Eligible}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:107} \\
+Zero start & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L886}{\texttt{Rob51.\allowbreak zero\_\allowbreak start\_\allowbreak bounds}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:886} \\
+Lemma 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L515}{\texttt{Rob51.\allowbreak lemma1}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:515} \\
+Lemma 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L546}{\texttt{Rob51.\allowbreak lemma2\_\allowbreak U}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:546} \\
+Lemma 3 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L641}{\texttt{Rob51.\allowbreak lemma3}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:641} \\
+Inequality (3) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L668}{\texttt{Rob51.\allowbreak inequality\_\allowbreak three\_\allowbreak row}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:668} \\
+Lemma 4 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L793}{\texttt{Rob51.\allowbreak lemma4}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:793} \\
+Theorem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L878}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:878} \\
+Last display & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1119}{\texttt{Rob51.\allowbreak last\_\allowbreak display\_\allowbreak min\_\allowbreak V\_\allowbreak false}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:1119} \\
+Any start & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L841}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak of\_\allowbreak step}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:841} \\
+Fictitious play & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1046}{\texttt{Rob51.\allowbreak has\allowbreak Fictitious\allowbreak Play\allowbreak Property}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:1046} \\
+Example & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1075}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies}} & \texttt{papers/\allowbreak Rob51/\allowbreak Rob51.\allowbreak lean:1075} \\
 \bottomrule
 \end{tabularx}
 \rowcolors{1}{}{}

@@ -90,3 +90,10 @@ Every theorem depends only on Lean's standard axioms (`propext`, `Classical.choi
 - Definitions 1 and 2, the alternate rule, Lemmas 1–4 and the Theorem match the paper. Lemmas 2 and 3 allow any bound $a$ on the entries, not only the largest absolute value.
 - The last display on p. 301 prints $\min V(t)$ where the Theorem has $\min U(t)$. The false variant above shows that the difference matters.
 - The version without the starting condition and the fictitious play statement are not in the paper.
+
+## 5. Second blind reading
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 and 2. It checked every step of the example paths by hand, and the path of period 8 also with a script. It found no error. It added these remarks:
+
+- The path of period 8 satisfies both update rules, so it does not separate them. The path of period 2 satisfies only the alternating rule.
+- Lemma 1 is weaker than what the file proves, since the average gap tends to $0$.
