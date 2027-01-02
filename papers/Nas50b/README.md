@@ -1,6 +1,6 @@
 # The Bargaining Problem (Lean 4)
 
-![0 sorry](https://img.shields.io/badge/sorry-0-146c43) ![Standard axioms](https://img.shields.io/badge/axioms-standard%20only-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-475569)
 
 Lean 4 formalization of **John F. Nash, Jr.**, *The Bargaining Problem*, Econometrica, 18(2), 155–162, (1950), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -8,9 +8,13 @@ Lean 4 formalization of **John F. Nash, Jr.**, *The Bargaining Problem*, Econome
 
 ## Formalization scorecard
 
-| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope | Axioms |
-|---:|---:|---:|---:|---|
-| **14** | **1** | **2** | **1** | `propext`, `Classical.choice`, `Quot.sound` |
+**Lean axiom check** · Verified · 17/17 results checked · only standard axioms (InspectPaper.lean)
+
+The report authors classify the paper results below. The axiom check covers the in-scope Lean declarations.
+
+| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope |
+|---:|---:|---:|---:|
+| **14** | **1** | **2** | **1** |
 
 ## Audit provenance & disclosure
 
@@ -18,7 +22,7 @@ Lean 4 formalization of **John F. Nash, Jr.**, *The Bargaining Problem*, Econome
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** None yet. No human has reviewed this work.
-- **Non-vacuity witness:** [`Nas50b.hypotheses_hold_together`](https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1289) — Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack.
+- **Non-vacuity witness:** [`Nas50b.hypotheses_hold_together`](https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1289) *(Verified: compiled · standard axioms · applies paper result)* — Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack.
 - **Errata / author status:** Found during formalization. Not reviewed by a human.
 - **License:** Apache-2.0
 
@@ -75,13 +79,16 @@ Lean 4 formalization of **John F. Nash, Jr.**, *The Bargaining Problem*, Econome
 
 ```sh
 lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean   # print axioms of headline theorems
 ```
 
-Regenerate this README, `dep_graph.svg`, `AUDIT_REPORT.html`, and `AUDIT_REPORT.tex` from the pinned `GameTheoryLib` checkout:
+Regenerate the reports with fresh axiom evidence.
 
 ```sh
+lake env lean --run \
+  .lake/packages/GameTheoryLib/scripts/paper-report/InspectPaper.lean \
+  Nas50b Nas50b inspect.json
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
-  --manifest paper.json --audit BLIND_AUDIT.md --out .
+  --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```

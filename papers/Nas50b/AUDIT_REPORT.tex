@@ -58,17 +58,17 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \sloppy
 \maketitle
 
-\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Axiom audit:} & Verified $\cdot$ 17/17 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
 \textbf{Scorecard:} & 14 proved as stated $\cdot$ 1 proved (fixed) $\cdot$ 2 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 3 discrepancies $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
 \textbf{Paper edition:} & Published version, Econometrica 18(2), 155--162, April 1950 (scanned PDF)~\cite{paper} (audited 2026-12-30) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
-\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1289}{\texttt{Nas50b.\allowbreak hypotheses\_\allowbreak hold\_\allowbreak together}} --- Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1289}{\texttt{Nas50b.\allowbreak hypotheses\_\allowbreak hold\_\allowbreak together}} (Verified) --- Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found during formalization. Not reviewed by a human. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Nas50b/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Nas50b/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
@@ -149,8 +149,8 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \end{center}
 
 \Needspace{0.3\textheight}
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -219,7 +219,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} If $A$ is better than $B$ and $B$ better than $C$, some probability combination of $A$ and $C$ is as desirable as $C$.
 
 \medskip
-\textbf{Machine-checked counterexample:} On lotteries $(x,y)$ over three outcomes, order first by $x$, then by $y$. All five assumptions hold as printed. A utility function would need $u(p,0) > u(0,1) > u(0,0)$ for every $p \in (0,1]$. By linearity $u(p,0) = p\,u(1,0) + (1-p)\,u(0,0)$, and this equals $u(0,1)$ for $p = \frac{u(0,1)-u(0,0)}{u(1,0)-u(0,0)} \in (0,1)$, a contradiction.
+\textbf{Counterexample:} On lotteries $(x,y)$ over three outcomes, order first by $x$, then by $y$. All five assumptions hold as printed. A utility function would need $u(p,0) > u(0,1) > u(0,0)$ for every $p \in (0,1]$. By linearity $u(p,0) = p\,u(1,0) + (1-p)\,u(0,0)$, and this equals $u(0,1)$ for $p = \frac{u(0,1)-u(0,0)}{u(1,0)-u(0,0)} \in (0,1)$, a contradiction.
 
 \medskip
 \textbf{Suggested LaTeX revision:} In assumption (4), replace the end of the first sentence by "which is just as desirable as $B$."
@@ -243,7 +243,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).
 
 \medskip
-\textbf{Machine-checked counterexample:} On lotteries given by the probability $x \in [0,1]$ of a good outcome, let $x = 1$ be better than all $x < 1$, and all $x < 1$ equally desirable. The assumptions hold. Property (a) gives $u(1) > u(0) = u(1/2)$, but (b) gives $u(1/2) = \frac{1}{2}u(1) + \frac{1}{2}u(0) > u(0)$.
+\textbf{Counterexample:} On lotteries given by the probability $x \in [0,1]$ of a good outcome, let $x = 1$ be better than all $x < 1$, and all $x < 1$ equally desirable. The assumptions hold. Property (a) gives $u(1) > u(0) = u(1/2)$, but (b) gives $u(1/2) = \frac{1}{2}u(1) + \frac{1}{2}u(0) > u(0)$.
 
 \medskip
 \textbf{Suggested LaTeX revision:} Add to assumption (5): "If $A$ is better than $B$ and $0 < p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$."
@@ -326,16 +326,16 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \rowcolors{1}{}{}
 
 \begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
-\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \medskip
-\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
 \end{tcolorbox}
 
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
 \end{tcolorbox}
 
 \medskip
