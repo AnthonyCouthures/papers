@@ -58,17 +58,17 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \sloppy
 \maketitle
 
-\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Axiom audit:} & Verified $\cdot$ 21/21 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
 \textbf{Scorecard:} & 18 proved as stated $\cdot$ 2 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 2 discrepancies $\cdot$ 3 strengthenings $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
 \textbf{Paper edition:} & Published PDF (The American Mathematical Monthly 69(1), 9--15, 1962; JSTOR scan)~\cite{paper} (audited 2026-12-30) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & None yet. No human has reviewed this work. \\
-\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}} --- Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in {\footnotesize\texttt{theorem1\_\allowbreak example1}}. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}} (Verified) --- Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in {\footnotesize\texttt{theorem1\_\allowbreak example1}}. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet reviewed by a human \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/GS62/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/GS62/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
@@ -166,8 +166,8 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \end{center}
 
 \Needspace{0.3\textheight}
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -244,7 +244,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} An assignment is unstable if applicants $\alpha$ and $\beta$ are assigned to colleges $A$ and $B$, although $\beta$ prefers $A$ to $B$ and $A$ prefers $\beta$ to $\alpha$.
 
 \medskip
-\textbf{Machine-checked counterexample:} One college $A$ with one place, two applicants $\alpha,\beta$ who both want it, and $A$ prefers $\beta$. The assignment $\alpha\mapsto A$ with $\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\alpha$, so $\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.
+\textbf{Counterexample:} One college $A$ with one place, two applicants $\alpha,\beta$ who both want it, and $A$ prefers $\beta$. The assignment $\alpha\mapsto A$ with $\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\alpha$, so $\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.
 
 \medskip
 \textbf{Suggested LaTeX revision:} Add to the definition: ``or if $\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\beta$ to $\alpha$''.
@@ -316,7 +316,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} The procedure is compared with all other stable assignments.
 
 \medskip
-\textbf{Stronger result proved in Lean:} The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.
+\textbf{Stronger result:} The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.
 
 \medskip
 \textbf{Suggested note / revision:} Optionally remark that Theorem 2 also holds for assignments with free places.
@@ -340,7 +340,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.
 
 \medskip
-\textbf{Stronger result proved in Lean:} With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.
+\textbf{Stronger result:} With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.
 
 \medskip
 \textbf{Suggested note / revision:} Optionally remark that the bound does not depend on the number of girls.
@@ -364,7 +364,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} The two procedures give the same solution only when there is a unique stable set of marriages.
 
 \medskip
-\textbf{Stronger result proved in Lean:} The two procedures agree if and only if there is a unique stable set of marriages.
+\textbf{Stronger result:} The two procedures agree if and only if there is a unique stable set of marriages.
 
 \medskip
 \textbf{Suggested note / revision:} Replace ``only when'' by ``if and only if''.
@@ -401,16 +401,16 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \rowcolors{1}{}{}
 
 \begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
-\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \medskip
-\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
 \end{tcolorbox}
 
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
 \end{tcolorbox}
 
 \medskip

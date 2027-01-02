@@ -55,8 +55,8 @@
     }
     body > header a, body > header a:visited { margin: 0; color: var(--ink); text-decoration: none }
     .brand-mark { display: inline-flex; align-items: center; color: var(--plum); flex-shrink: 0 }
-    .brand-mark .mark-dot { fill: #b01e6e }
-    [data-theme="dark"] .brand-mark .mark-dot { fill: #f285bd }
+    .brand-mark .mark-accent { color: #b01e6e }
+    [data-theme="dark"] .brand-mark .mark-accent { color: #f285bd }
     .site-nav { display: flex; flex-wrap: wrap; gap: 0 20px; font: 14.5px/1.4 var(--sans) }
     .site-nav a { padding: 8px 0 }
     .site-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
@@ -205,9 +205,9 @@
 <body>
 <header>
   <h1 id="doc_title">
-    <a class="brand-mark" href="https://gametheorylib.org/" title="GameTheoryLib"><svg class="mark" aria-hidden="true" width="22" height="22" viewBox="0 0 42 42"><path d="M5 30 18 5l19 11-13 21L5 30l32-14M18 5l6 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/><circle cx="18" cy="5" r="4.3" fill="currentColor"/><circle cx="37" cy="16" r="4.3" fill="currentColor"/><circle cx="24" cy="37" r="4.3" fill="currentColor"/><circle cx="5" cy="30" r="4.3" fill="currentColor"/><circle cx="21.4" cy="22.8" r="4.3" class="mark-dot"/></svg></a>
+    <a class="brand-mark" href="https://gametheorylib.org/" title="GameTheoryLib"><svg class="mark" aria-hidden="true" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.8"><path d="M39 11 21 3.4 3.4 12v18L21 38.6 39 30v-9H27M3.4 92.6V57L21 75l18-18v35.6"/><path class="mark-accent" stroke="currentColor" d="m57 3.4 18 35.6L92.6 3.4M66 21h18M57 57h35.6v35.6H57M63 75h29.6"/></svg></a>
     <span>College Admissions and the Stability of Marriage</span>
-    <span class="ax-pill">0 sorry · standard axioms</span>
+    <span class="ax-pill" title="Verified · 21/21 results checked · only standard axioms · InspectPaper.lean">Axioms · Verified</span>
   </h1>
   <nav class="site-nav" aria-label="Site">
     <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
@@ -238,7 +238,8 @@
   <input type="search" id="search-input" placeholder="Find node (press Enter)…" />
   <button id="zoom-in-btn" type="button" title="Zoom in">+</button>
   <button id="zoom-out-btn" type="button" title="Zoom out">&minus;</button>
-  <button id="reset-zoom-btn" type="button" title="Fit graph to view">Reset view</button>
+  <button id="reset-zoom-btn" type="button" title="Back to the starting view">Reset view</button>
+  <button id="btn-export-svg" type="button" title="Download blueprint graph as SVG">Export SVG</button>
   <button id="exit-focus-btn" type="button" title="Back to the full graph" style="display: none">&larr; Exit focus</button>
   <span id="dep-stats"></span>
 </div>
@@ -270,7 +271,7 @@
   </div>
 
   <div id="graph">
-    <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1378 652" width="1378" height="652" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+    <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 530" width="1282" height="530" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
 <defs>
   <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
     <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
@@ -286,169 +287,169 @@
   </marker>
 </defs>
 <g class="bp-lib-cluster">
-  <rect x="517.0" y="6.0" width="344.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
-  <text x="527.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+  <rect x="477.0" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="487.0" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
 </g>
 <g class="bp-edges">
-  <path class="bp-edge" data-from="da" data-to="fair" d="M 534.0 293.0 C 534.0 319.7, 686.0 329.8, 686.0 356.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="da" data-to="literal" d="M 552.0 293.0 C 552.0 317.2, 1090.5 326.4, 1090.5 350.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="da" data-to="sec4" d="M 516.0 293.0 C 516.0 317.2, 322.5 326.4, 322.5 350.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="da" data-to="ten" d="M 570.0 293.0 C 570.0 319.7, 1266.0 329.9, 1266.0 356.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="fair" data-to="thm2" d="M 686.0 407.0 C 686.0 434.1, 513.5 444.4, 513.5 471.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="nash" d="M 599.0 71.0 C 706.8 143.0, 987.8 284.5, 880.0 356.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="nash" d="M 771.0 71.0 C 737.9 143.0, 864.9 285.0, 898.0 357.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="agree" d="M 719.1 179.0 C 829.6 251.0, 1080.5 507.0, 970.0 579.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="bound" d="M 676.6 179.0 C 620.5 251.0, 558.5 507.0, 614.5 579.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="ex1" d="M 708.5 179.0 C 708.5 205.7, 907.0 215.8, 907.0 242.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="ex2" d="M 729.8 179.0 C 729.8 205.7, 1061.0 215.8, 1061.0 242.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="ten" d="M 740.4 179.0 C 704.9 251.0, 1248.5 284.7, 1284.0 356.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="thm1" d="M 687.2 179.0 C 797.7 251.0, 899.0 507.5, 788.5 579.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="marriage" data-to="unequal" d="M 697.9 179.0 C 597.0 251.0, 774.6 398.6, 875.5 470.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="model" data-to="college" d="M 539.0 179.0 C 539.0 203.2, 737.0 212.3, 737.0 236.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="model" data-to="da" d="M 521.0 179.0 C 521.0 205.7, 543.0 215.8, 543.0 242.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="model" data-to="unstable" d="M 503.0 179.0 C 503.0 205.7, 341.0 215.8, 341.0 242.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="optimal" data-to="thm2" d="M 102.5 407.0 C 102.5 434.1, 477.5 444.4, 477.5 471.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="optimal" data-to="unique" d="M 120.5 407.0 C 120.5 431.1, 673.0 440.4, 673.0 464.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="quota" data-to="agree" d="M 521.5 407.0 C 552.2 479.0, 982.7 506.5, 952.0 578.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="quota" data-to="bound" d="M 485.5 407.0 C 518.4 479.0, 629.4 506.5, 596.5 578.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="quota" data-to="thm1" d="M 503.5 407.0 C 434.6 479.0, 701.6 506.5, 770.5 578.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="sec4" data-to="thm2" d="M 304.5 413.0 C 304.5 437.1, 495.5 446.4, 495.5 470.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="sec4" data-to="unequal" d="M 322.5 413.0 C 322.5 437.2, 857.5 446.4, 857.5 470.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm2" data-to="agree" d="M 522.0 521.0 C 522.0 545.3, 934.0 554.6, 934.0 579.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm2" data-to="bound" d="M 486.7 521.0 C 486.7 545.4, 578.5 554.7, 578.5 579.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm2" data-to="example" d="M 469.0 521.0 C 469.0 545.1, 410.5 554.4, 410.5 578.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm2" data-to="thm1" d="M 504.3 521.0 C 504.3 545.6, 752.5 554.9, 752.5 579.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="unstable" data-to="literal" d="M 377.0 293.0 C 377.0 317.2, 1072.5 326.4, 1072.5 350.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="unstable" data-to="nash" d="M 359.0 293.0 C 359.0 319.9, 862.0 330.1, 862.0 357.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="unstable" data-to="optimal" d="M 305.0 293.0 C 305.0 319.7, 111.5 329.8, 111.5 356.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="unstable" data-to="quota" d="M 341.0 293.0 C 341.0 319.7, 503.5 329.8, 503.5 356.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="unstable" data-to="sec4" d="M 323.0 293.0 C 323.0 317.2, 304.5 326.4, 304.5 350.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="fair" d="M490 243V248C490 260.5 821 260.5 821 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="literal" d="M472 243V248C472 260.5 644.5 260.5 644.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="sec4" d="M454 243V248C454 260.5 451.5 260.5 451.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="ten" d="M508 243V248C508 260.5 1160 260.5 1160 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="fair" data-to="thm2" d="M821 335V340C821 352.5 666.5 352.5 666.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="nash" d="M559 65V64C559 81 568.5 81 568.5 98V156C568.5 173 754 173 754 190V248C754 260.5 999 260.5 999 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="nash" d="M715 65V64C715 81 892.5 81 892.5 98V156C892.5 173 1070 173 1070 190V248C1070 260.5 1017 260.5 1017 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="agree" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 898 444.5 898 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="bound" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 574.5 444.5 574.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex1" d="M642.5 151V156C642.5 168.5 833 168.5 833 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex2" d="M660.5 151V156C660.5 168.5 971 168.5 971 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ten" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 260.5 1178 260.5 1178 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="thm1" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 732.5 444.5 732.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="unequal" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 352.5 811.5 352.5 811.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="college" d="M487 151V156C487 168.5 659 168.5 659 181V186.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="da" d="M469 151V156C469 168.5 481 168.5 481 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="unstable" d="M451 151V156C451 168.5 295 168.5 295 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="thm2" d="M110.5 335V340C110.5 352.5 630.5 352.5 630.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="unique" d="M92.5 335V340C92.5 352.5 467 352.5 467 365V370.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="agree" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 862 444.5 862 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="bound" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 538.5 444.5 538.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="thm1" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 696.5 444.5 696.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="thm2" d="M433.5 340.9V340C433.5 352.5 648.5 352.5 648.5 365V376.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="unequal" d="M451.5 340.9V340C451.5 352.5 793.5 352.5 793.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="agree" d="M675 424.9V432C675 444.5 880 444.5 880 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="bound" d="M639.7 426.8V432C639.7 444.5 556.5 444.5 556.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="example" d="M622 424.9V432C622 444.5 386.5 444.5 386.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="thm1" d="M657.3 426.8V432C657.3 444.5 714.5 444.5 714.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="literal" d="M313 243V248C313 260.5 626.5 260.5 626.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="nash" d="M331 243V248C331 260.5 981 260.5 981 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="optimal" d="M259 243V248C259 260.5 101.5 260.5 101.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="quota" d="M277 243V248C277 260.5 268.5 260.5 268.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="sec4" d="M295 243V248C295 260.5 433.5 260.5 433.5 273V278.6" marker-end="url(#bp-arrow)"/>
 </g>
 <g class="bp-nodes">
   <g class="bp-node bp-status-proved" data-node-id="model" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Admissions problem (Proved)">
     <title>Admissions problem — Proved as stated (GS62.AdmissionsProblem)</title>
-    <rect class="bp-shape" x="437.5" y="132.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="521.0" y="155.0" fill="#0b3d1a">Admissions problem</text>
+    <rect class="bp-shape" x="385.5" y="104.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="469.0" y="127.0" fill="#0b3d1a">Admissions problem</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="unstable" data-status="fixed" data-kind="definition" tabindex="0" role="button" aria-label="Unstable assignment (Fixed)">
     <title>Unstable assignment — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable)</title>
-    <rect class="bp-shape" x="254.0" y="246.0" width="174.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="341.0" y="269.0" fill="#5c2b06">Unstable assignment</text>
+    <rect class="bp-shape" x="208.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="295.0" y="219.0" fill="#5c2b06">Unstable assignment</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="optimal" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Optimal assignment (Proved)">
     <title>Optimal assignment — Proved as stated (GS62.AdmissionsProblem.IsOptimal)</title>
-    <rect class="bp-shape" x="28.0" y="360.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="111.5" y="383.0" fill="#0b3d1a">Optimal assignment</text>
+    <rect class="bp-shape" x="18.0" y="288.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="101.5" y="311.0" fill="#0b3d1a">Optimal assignment</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="unique" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Uniqueness of the optimum (Proved)">
     <title>Uniqueness of the optimum — Proved as stated (GS62.AdmissionsProblem.IsOptimal.unique)</title>
-    <ellipse class="bp-shape" cx="673.0" cy="497.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="673.0" y="490.0" fill="#0b3d1a">Uniqueness of the</text>
-    <text class="bp-label" x="673.0" y="504.0" fill="#0b3d1a">optimum</text>
+    <ellipse class="bp-shape" cx="467.0" cy="403.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="467.0" y="396.0" fill="#0b3d1a">Uniqueness of the</text>
+    <text class="bp-label" x="467.0" y="410.0" fill="#0b3d1a">optimum</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="marriage" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Marriage problem (Proved)">
     <title>Marriage problem — Proved as stated (GS62.MarriageProblem.IsStable)</title>
-    <rect class="bp-shape" x="632.5" y="132.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="708.5" y="155.0" fill="#0b3d1a">Marriage problem</text>
+    <rect class="bp-shape" x="584.5" y="104.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="660.5" y="127.0" fill="#0b3d1a">Marriage problem</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="ex1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 1 (Proved)">
     <title>Example 1 — Proved as stated (GS62.example1_isStable_iff)</title>
-    <ellipse class="bp-shape" cx="907.0" cy="269.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="907.0" y="269.0" fill="#0b3d1a">Example 1</text>
+    <ellipse class="bp-shape" cx="833.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="833.0" y="219.0" fill="#0b3d1a">Example 1</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="ex2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 2 (Proved)">
     <title>Example 2 — Proved as stated (GS62.example2_isStable_iff)</title>
-    <ellipse class="bp-shape" cx="1061.0" cy="269.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="1061.0" y="269.0" fill="#0b3d1a">Example 2</text>
+    <ellipse class="bp-shape" cx="971.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="971.0" y="219.0" fill="#0b3d1a">Example 2</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="ex3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 3 (roommates) (Proved)">
     <title>Example 3 (roommates) — Proved as stated (GS62.example3_no_stable_pairing)</title>
-    <ellipse class="bp-shape" cx="876.5" cy="155.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="876.5" y="148.0" fill="#0b3d1a">Example 3</text>
-    <text class="bp-label" x="876.5" y="162.0" fill="#0b3d1a">(roommates)</text>
+    <ellipse class="bp-shape" cx="812.5" cy="127.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="120.0" fill="#0b3d1a">Example 3</text>
+    <text class="bp-label" x="812.5" y="134.0" fill="#0b3d1a">(roommates)</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="da" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Deferred acceptance (Proved)">
     <title>Deferred acceptance — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance)</title>
-    <rect class="bp-shape" x="456.0" y="246.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="543.0" y="269.0" fill="#0b3d1a">Deferred acceptance</text>
+    <rect class="bp-shape" x="394.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="481.0" y="219.0" fill="#0b3d1a">Deferred acceptance</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="sec4" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Stability (Section 4) (Proved)">
     <title>Stability (Section 4) — Proved as stated (GS62.AdmissionsProblem.isStable_deferredAcceptance)</title>
-    <ellipse class="bp-shape" cx="313.5" cy="383.0" rx="90.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="313.5" y="376.0" fill="#0b3d1a">Stability (Section</text>
-    <text class="bp-label" x="313.5" y="390.0" fill="#0b3d1a">4)</text>
+    <ellipse class="bp-shape" cx="442.5" cy="311.0" rx="90.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="442.5" y="304.0" fill="#0b3d1a">Stability (Section</text>
+    <text class="bp-label" x="442.5" y="318.0" fill="#0b3d1a">4)</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="bound" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Number of stages (Proved)">
     <title>Number of stages — Proved as stated (GS62.MarriageProblem.exists_proposal)</title>
-    <ellipse class="bp-shape" cx="596.5" cy="605.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="596.5" y="605.0" fill="#0b3d1a">Number of stages</text>
+    <ellipse class="bp-shape" cx="556.5" cy="489.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="556.5" y="489.0" fill="#0b3d1a">Number of stages</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="ten" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Ten iterations (Proved)">
     <title>Ten iterations — Proved as stated (GS62.exampleTen_stages)</title>
-    <ellipse class="bp-shape" cx="1275.0" cy="383.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="1275.0" y="383.0" fill="#0b3d1a">Ten iterations</text>
+    <ellipse class="bp-shape" cx="1169.0" cy="311.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1169.0" y="311.0" fill="#0b3d1a">Ten iterations</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="thm1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 1 (Proved)">
     <title>Theorem 1 — Proved as stated (GS62.MarriageProblem.theorem1)</title>
-    <ellipse class="bp-shape" cx="770.5" cy="605.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="770.5" y="605.0" fill="#0b3d1a">Theorem 1</text>
+    <ellipse class="bp-shape" cx="714.5" cy="489.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="714.5" y="489.0" fill="#0b3d1a">Theorem 1</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="unequal" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Unequal numbers (Proved)">
     <title>Unequal numbers — Proved as stated (GS62.MarriageProblem.exists_wife)</title>
-    <ellipse class="bp-shape" cx="866.5" cy="497.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="866.5" y="497.0" fill="#0b3d1a">Unequal numbers</text>
+    <ellipse class="bp-shape" cx="802.5" cy="403.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="802.5" y="403.0" fill="#0b3d1a">Unequal numbers</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="quota" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Filled quotas (Fixed)">
     <title>Filled quotas — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable.card_eq_quota)</title>
-    <ellipse class="bp-shape" cx="503.5" cy="383.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="503.5" y="383.0" fill="#5c2b06">Filled quotas</text>
+    <ellipse class="bp-shape" cx="268.5" cy="311.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="268.5" y="311.0" fill="#5c2b06">Filled quotas</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="thm2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2 (Proved)">
     <title>Theorem 2 — Proved as stated (GS62.AdmissionsProblem.theorem2)</title>
-    <ellipse class="bp-shape" cx="495.5" cy="497.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="495.5" y="497.0" fill="#0b3d1a">Theorem 2</text>
+    <ellipse class="bp-shape" cx="648.5" cy="403.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="648.5" y="403.0" fill="#0b3d1a">Theorem 2</text>
   </g>
   <g class="bp-node bp-status-counterexample" data-node-id="literal" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2, printed definition (Counterexample)">
     <title>Theorem 2, printed definition — Refuted (counterexample proved) (GS62.theorem2_as_printed_false)</title>
-    <ellipse class="bp-shape" cx="1081.5" cy="383.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
-    <text class="bp-label" x="1081.5" y="376.0" fill="#6b0b22">Theorem 2, printed</text>
-    <text class="bp-label" x="1081.5" y="390.0" fill="#6b0b22">definition</text>
+    <ellipse class="bp-shape" cx="635.5" cy="311.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="635.5" y="304.0" fill="#6b0b22">Theorem 2, printed</text>
+    <text class="bp-label" x="635.5" y="318.0" fill="#6b0b22">definition</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="agree" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="The two procedures (Proved)">
     <title>The two procedures — Proved as stated (GS62.MarriageProblem.procedures_agree_iff)</title>
-    <ellipse class="bp-shape" cx="952.0" cy="605.0" rx="90.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="952.0" y="605.0" fill="#0b3d1a">The two procedures</text>
+    <ellipse class="bp-shape" cx="880.0" cy="489.0" rx="90.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="880.0" y="489.0" fill="#0b3d1a">The two procedures</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="fair" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Fair assignments (Proved)">
     <title>Fair assignments — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair)</title>
-    <ellipse class="bp-shape" cx="686.0" cy="383.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="686.0" y="383.0" fill="#0b3d1a">Fair assignments</text>
+    <ellipse class="bp-shape" cx="821.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="821.0" y="311.0" fill="#0b3d1a">Fair assignments</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="nash" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Application game (Proved)">
     <title>Application game — Proved as stated (GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium)</title>
-    <ellipse class="bp-shape" cx="880.0" cy="383.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="880.0" y="383.0" fill="#0b3d1a">Application game</text>
+    <ellipse class="bp-shape" cx="999.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="999.0" y="311.0" fill="#0b3d1a">Application game</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="example" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Worked example (Proved)">
     <title>Worked example — Proved as stated (GS62.theorem2_sample)</title>
-    <ellipse class="bp-shape" cx="410.5" cy="605.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="410.5" y="605.0" fill="#0b3d1a">Worked example</text>
+    <ellipse class="bp-shape" cx="386.5" cy="489.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="386.5" y="489.0" fill="#0b3d1a">Worked example</text>
   </g>
   <g class="bp-node bp-status-out_of_scope" data-node-id="college" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="College-optimal assignment (Out of scope)">
     <title>College-optimal assignment — Not formalized / out of scope</title>
-    <ellipse class="bp-shape" cx="737.0" cy="269.0" rx="79.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
-    <text class="bp-label" x="737.0" y="262.0" fill="#475569">College-optimal</text>
-    <text class="bp-label" x="737.0" y="276.0" fill="#475569">assignment</text>
+    <ellipse class="bp-shape" cx="659.0" cy="219.0" rx="79.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="659.0" y="212.0" fill="#475569">College-optimal</text>
+    <text class="bp-label" x="659.0" y="226.0" fill="#475569">assignment</text>
   </g>
   <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Strategic Game (GameTheoryLib)">
     <title>Strategic Game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
-    <rect class="bp-shape" x="531.0" y="24.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="599.0" y="47.0" fill="#321963">Strategic Game</text>
+    <rect class="bp-shape" x="491.0" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="559.0" y="41.0" fill="#321963">Strategic Game</text>
   </g>
   <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Nash Equilibrium (GameTheoryLib)">
     <title>Nash Equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
-    <rect class="bp-shape" x="695.0" y="24.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="771.0" y="47.0" fill="#321963">Nash Equilibrium</text>
+    <rect class="bp-shape" x="639.0" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="715.0" y="41.0" fill="#321963">Nash Equilibrium</text>
   </g>
 </g>
 </svg>
@@ -462,7 +463,7 @@
 
 <script>
 (() => {
-  const DATA = {"nodes":{"model":{"id":"model","label":"Admissions problem","leanShort":"GS62.AdmissionsProblem","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L51","sourceLabel":"papers/GS62/GS62.lean:51","blueprintUrl":null,"summary":"Applicants and colleges rank each other on lists without ties. College $A$ has quota $q_A$.","statement":"Each applicant ranks the colleges on a finite list and each college ranks the applicants on a finite list, without ties. College $A$ can admit at most $q_A$ applicants. Smaller ranks are better.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["college","da","unstable"],"isLibrary":false},"unstable":{"id":"unstable","label":"Unstable assignment","leanShort":"IsStable","kind":"definition","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L104","sourceLabel":"papers/GS62/GS62.lean:104","blueprintUrl":null,"summary":"Stability, completed so that it covers unassigned applicants and free places. The printed version is `IsUnstableAsPrinted`.","statement":"An assignment is stable if there are no applicant $\\beta$ and college $A$, acceptable to each other, such that $\\beta$ prefers $A$ to the present outcome (possibly none) and $A$ has a free place or prefers $\\beta$ to someone it has admitted.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["free-places"],"preds":["model"],"succs":["literal","nash","optimal","quota","sec4"],"isLibrary":false},"optimal":{"id":"optimal","label":"Optimal assignment","leanShort":"IsOptimal","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L130","sourceLabel":"papers/GS62/GS62.lean:130","blueprintUrl":null,"summary":"A stable assignment that every applicant likes at least as much as any other stable one.","statement":"A stable assignment $\\mu$ is optimal if every applicant is at least as well off under $\\mu$ as under every stable assignment $\\nu$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["unstable"],"succs":["thm2","unique"],"isLibrary":false},"unique":{"id":"unique","label":"Uniqueness of the optimum","leanShort":"unique","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal.unique","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L304","sourceLabel":"papers/GS62/GS62.lean:304","blueprintUrl":null,"summary":"There is at most one optimal assignment.","statement":"If $\\mu$ and $\\nu$ are optimal, then $\\mu=\\nu$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["optimal"],"succs":[],"isLibrary":false},"marriage":{"id":"marriage","label":"Marriage problem","leanShort":"IsStable","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L856","sourceLabel":"papers/GS62/GS62.lean:856","blueprintUrl":null,"summary":"Men and women rank each other. A set of marriages is stable if no man and woman prefer each other to their mates.","statement":"A set of marriages $\\sigma$ is a bijection from men to women. It is stable if no man $m$ and woman $w$ exist such that $m$ prefers $w$ to $\\sigma(m)$ and $w$ prefers $m$ to $\\sigma^{-1}(w)$.","axioms":["Quot.sound"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["agree","bound","ex1","ex2","ten","thm1","unequal"],"isLibrary":false},"ex1":{"id":"ex1","label":"Example 1","leanShort":"GS62.example1_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example1_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1063","sourceLabel":"papers/GS62/GS62.lean:1063","blueprintUrl":null,"summary":"Exactly three of the six sets of marriages are stable.","statement":"For the first ranking matrix, the stable sets of marriages are $(A,B,C)$, $(B,C,A)$ and $(C,A,B)$ for the men $(\\alpha,\\beta,\\gamma)$, and no others.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex2":{"id":"ex2","label":"Example 2","leanShort":"GS62.example2_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example2_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1070","sourceLabel":"papers/GS62/GS62.lean:1070","blueprintUrl":null,"summary":"The circled set of marriages is the only stable one. Nobody gets a first choice in it (`example2_no_first_choice`).","statement":"For the second ranking matrix, the only stable set of marriages gives $C,D,A,B$ to $\\alpha,\\beta,\\gamma,\\delta$. No man and no woman gets a first choice.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex3":{"id":"ex3","label":"Example 3 (roommates)","leanShort":"GS62.example3_no_stable_pairing","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example3_no_stable_pairing","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1088","sourceLabel":"papers/GS62/GS62.lean:1088","blueprintUrl":null,"summary":"Four boys who have no stable division into pairs, whatever the preferences of $\\delta$.","statement":"Let $\\alpha$, $\\beta$, $\\gamma$ rank $\\beta$, $\\gamma$, $\\alpha$ first and $\\delta$ last. Then in every division into two pairs, two boys who are not roommates prefer each other to their roommates.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":[],"isLibrary":false},"da":{"id":"da","label":"Deferred acceptance","leanShort":"deferredAcceptance","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L178","sourceLabel":"papers/GS62/GS62.lean:178","blueprintUrl":null,"summary":"The procedure in stages: applicants apply to the best college that has not rejected them, and colleges keep the best applicants up to the quota.","statement":"At each stage, every applicant applies to the best permitted college that has not rejected them. College $A$ keeps the $q_A$ best present applicants and rejects the others. The assignment is read off when there are no more rejections.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["model"],"succs":["fair","literal","sec4","ten"],"isLibrary":false},"sec4":{"id":"sec4","label":"Stability (Section 4)","leanShort":"isStable_deferredAcceptance","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627","sourceLabel":"papers/GS62/GS62.lean:627","blueprintUrl":null,"summary":"The procedure for college admissions gives a stable assignment. The paper leaves the proof to the reader.","statement":"For every admissions problem with finitely many applicants, the deferred acceptance procedure gives a stable assignment.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["section4"],"preds":["da","unstable"],"succs":["thm2","unequal"],"isLibrary":false},"bound":{"id":"bound","label":"Number of stages","leanShort":"exists_proposal","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_proposal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L978","sourceLabel":"papers/GS62/GS62.lean:978","blueprintUrl":null,"summary":"With $n$ men and $n$ women, every woman has a proposal by stage $n^2-2n+2$.","statement":"With $n$ men and $n$ women, every woman has received a proposal by stage $(n-1)^2+1=n^2-2n+2$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["stages"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"ten":{"id":"ten","label":"Ten iterations","leanShort":"GS62.exampleTen_stages","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.exampleTen_stages","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1131","sourceLabel":"papers/GS62/GS62.lean:1131","blueprintUrl":null,"summary":"The procedure takes exactly ten stages in the example on p. 13, so the bound is attained for $n=4$.","statement":"For the third ranking matrix, woman $D$ has no proposal at stage 9, and every woman has one at stage 10.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["da","marriage"],"succs":[],"isLibrary":false},"thm1":{"id":"thm1","label":"Theorem 1","leanShort":"theorem1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.theorem1","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1021","sourceLabel":"papers/GS62/GS62.lean:1021","blueprintUrl":null,"summary":"There is always a stable set of marriages.","statement":"For $n$ men and $n$ women with any strict preferences, there is a stable set of marriages.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"unequal":{"id":"unequal","label":"Unequal numbers","leanShort":"exists_wife","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_wife","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L926","sourceLabel":"papers/GS62/GS62.lean:926","blueprintUrl":null,"summary":"In a stable assignment, nobody on the smaller side stays single. The case of more men than women is `exists_husband`.","statement":"With $b$ boys and $g$ girls, a stable assignment exists by Section 4. If $b\\le g$, every boy is married in it, and if $b\\ge g$, every girl is.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["marriage","sec4"],"succs":[],"isLibrary":false},"quota":{"id":"quota","label":"Filled quotas","leanShort":"card_eq_quota","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable.card_eq_quota","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L321","sourceLabel":"papers/GS62/GS62.lean:321","blueprintUrl":null,"summary":"With enough applicants, every college gets precisely its quota. The condition that everybody is on every list is added.","statement":"If $\\sum_A q_A\\le n$ and all applicants and colleges accept each other, then every stable assignment gives each college $A$ exactly $q_A$ applicants.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["unstable"],"succs":["agree","bound","thm1"],"isLibrary":false},"thm2":{"id":"thm2","label":"Theorem 2","leanShort":"theorem2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.theorem2","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L678","sourceLabel":"papers/GS62/GS62.lean:678","blueprintUrl":null,"summary":"The procedure gives the optimal assignment. For marriages, see `exists_isManOptimal`.","statement":"Every applicant is at least as well off under the assignment of the deferred acceptance procedure as under any other stable assignment. That assignment is itself stable.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["fair","optimal","sec4"],"succs":["agree","bound","example","thm1"],"isLibrary":false},"literal":{"id":"literal","label":"Theorem 2, printed definition","leanShort":"GS62.theorem2_as_printed_false","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"GS62.theorem2_as_printed_false","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153","sourceLabel":"papers/GS62/GS62.lean:1153","blueprintUrl":null,"summary":"With the printed definition of an unstable assignment, Theorem 2 fails if someone is unassigned. It holds if nobody is (`theorem2_as_printed`).","statement":"One college with one place prefers $\\beta$ to $\\alpha$. Admitting $\\alpha$ and leaving out $\\beta$ is not unstable in the printed sense, but $\\alpha$ is better off than under the procedure.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["unassigned"],"preds":["da","unstable"],"succs":[],"isLibrary":false},"agree":{"id":"agree","label":"The two procedures","leanShort":"procedures_agree_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989","sourceLabel":"papers/GS62/GS62.lean:989","blueprintUrl":null,"summary":"Men proposing and women proposing give the same marriages exactly when only one stable set exists.","statement":"With $n$ men and $n$ women, the two procedures give the same set of marriages if and only if there is exactly one stable set of marriages.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["agree-converse"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"fair":{"id":"fair","label":"Fair assignments","leanShort":"deferredAcceptance_le_of_isFair","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665","sourceLabel":"papers/GS62/GS62.lean:665","blueprintUrl":null,"summary":"Not in the paper: the procedure is at least as good for the applicants as any assignment without justified envy.","statement":"If in the assignment $\\nu$ no applicant prefers a college that admitted someone it likes less, then every applicant is at least as well off under the procedure as under $\\nu$. Free places in $\\nu$ do not matter.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["fair"],"preds":["da"],"succs":["thm2"],"isLibrary":false},"nash":{"id":"nash","label":"Application game","leanShort":"isStable_iff_exists_isNashEquilibrium","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L824","sourceLabel":"papers/GS62/GS62.lean:824","blueprintUrl":null,"summary":"Not in the paper: stable assignments are the Nash equilibrium outcomes when every applicant applies to one college.","statement":"Let every applicant apply to at most one college, and let each college admit its best applicants up to the quota. An assignment is stable if and only if it is the outcome of a Nash equilibrium of this game.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame","lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","unstable"],"succs":[],"isLibrary":false},"example":{"id":"example","label":"Worked example","leanShort":"GS62.theorem2_sample","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.theorem2_sample","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185","sourceLabel":"papers/GS62/GS62.lean:1185","blueprintUrl":null,"summary":"Theorem 2 applied to four applicants and two colleges, with a second stable assignment that is worse.","statement":"Colleges $A$ and $B$ have quotas 2 and 1. The procedure gives $A,B,A$ to the first three applicants and nothing to the fourth. This is optimal. The assignment $B,A,A$ is also stable, and the first applicant is worse off in it.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thm2"],"succs":[],"isLibrary":false},"college":{"id":"college","label":"College-optimal assignment","leanShort":"college","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"The remark on p. 14 that an inverted procedure is best for the colleges.","statement":"An inverted procedure, in which colleges make offers, gives the unique “college optimal” assignment. The paper gives no proof and does not define how a college compares sets of applicants.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["model"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame":{"id":"lib:GameTheoryLib.StrategicGame","label":"Strategic Game","leanShort":"GameTheoryLib.StrategicGame","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Astrategic-game","summary":"Players choose actions, and each profile of actions gives every player a payoff.","statement":"Players choose actions, and each profile of actions gives every player a payoff.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","label":"Nash Equilibrium","leanShort":"IsNashEquilibrium","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Anash-eq","summary":"No player can get a higher payoff by changing only their own action.","statement":"No player can get a higher payoff by changing only their own action.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true}},"errata":{"unassigned":{"id":"unassigned","kind":"counterexample","title":"The printed definition of an unstable assignment overlooks unassigned applicants","paperRef":"First Definition of Section 2, p. 10; Theorem 2, p. 14","resultId":"literal","leanDecl":"GS62.theorem2_as_printed_false","file":"papers/GS62/GS62.lean","line":1153,"printed":"An assignment is unstable if applicants $\\alpha$ and $\\beta$ are assigned to colleges $A$ and $B$, although $\\beta$ prefers $A$ to $B$ and $A$ prefers $\\beta$ to $\\alpha$.","issue":"The definition requires $\\beta$ to be assigned to a college, but in Section 4 applicants can end up without one. The failing claim is that every applicant is at least as well off under the procedure as in any assignment that is not unstable in this sense. With the completed definition, Theorem 2 is correct. The proof of Theorem 2 has the same gap: a displaced $\\beta_i$ may have no college at all.","counterexample":"One college $A$ with one place, two applicants $\\alpha,\\beta$ who both want it, and $A$ prefers $\\beta$. The assignment $\\alpha\\mapsto A$ with $\\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\\alpha$, so $\\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.","latexFix":"Add to the definition: “or if $\\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\\beta$ to $\\alpha$”.","leanSnippet":"theorem theorem2_as_printed_false :\n    onePlace.IsAssignment ![some 0, none] ∧ ¬ onePlace.IsUnstableAsPrinted ![some 0, none] ∧\n      onePlace.outcomeRank 0 (some 0) \u003c\n        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)"},"free-places":{"id":"free-places","kind":"fixed","title":"The printed definition also overlooks free places","paperRef":"First Definition of Section 2, p. 10","resultId":"unstable","leanDecl":"GS62.AdmissionsProblem.not_isUnstableAsPrinted_none","file":"papers/GS62/GS62.lean","line":279,"printed":"The definition compares $\\beta$ only with an applicant $\\alpha$ whom $A$ has admitted.","issue":"A college with a free place and an applicant who wants it can also upset an assignment. In the printed sense, admitting nobody at all is never unstable, so existence of a stable assignment would be trivial for college admissions. The Lean definition includes free places, and Section 4 is proved for it. If everybody is assigned and all quotas are filled, both definitions agree.","counterexample":"A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.","latexFix":"Add to the definition: “or if $A$ has a free place, would admit $\\beta$, and $\\beta$ prefers $A$ to the present outcome”.","leanSnippet":"def Blocks [Fintype I] (μ : I → Option C) (i : I) (A : C) : Prop :=\n  P.outcomeRank i (some A) \u003c P.outcomeRank i (μ i) ∧ i ∈ P.collegeList A ∧\n    (#{j | μ j = some A} \u003c P.quota A ∨\n      ∃ j, μ j = some A ∧ P.collegeRank A i \u003c P.collegeRank A j)"},"section4":{"id":"section4","kind":"omitted_case","title":"The stability proof for college admissions","paperRef":"Section 4, p. 14","resultId":"sec4","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","file":"papers/GS62/GS62.lean","line":627,"printed":"The proof is said to be analogous to the one for marriages and is left to the reader.","issue":"The proof is written out in Lean. The main step is that a college that has rejected an applicant has a full quota of better applicants at every later stage.","counterexample":"A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.","latexFix":"No change needed.","leanSnippet":"theorem isStable_deferredAcceptance (P : AdmissionsProblem I C) :\n    P.IsStable P.deferredAcceptance"},"fair":{"id":"fair","kind":"strengthening","title":"Theorem 2 holds against a larger class of assignments","paperRef":"Theorem 2, p. 14","resultId":"fair","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","file":"papers/GS62/GS62.lean","line":665,"printed":"The procedure is compared with all other stable assignments.","issue":"The proof never uses that the other assignment fills its free places. It is enough that no applicant prefers a college that admitted someone it likes less.","counterexample":"The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.","latexFix":"Optionally remark that Theorem 2 also holds for assignments with free places.","leanSnippet":"theorem deferredAcceptance_le_of_isFair {ν : I → Option C} (hν : P.IsFair ν) (i : I) :\n    P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)"},"stages":{"id":"stages","kind":"strengthening","title":"The bound on the number of stages depends only on the number of applicants","paperRef":"Proof of Theorem 1, p. 12","resultId":"bound","leanDecl":"GS62.AdmissionsProblem.rejections_stop","file":"papers/GS62/GS62.lean","line":618,"printed":"With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.","issue":"The same bound holds for $n$ applicants, any number of colleges and any positive quotas. At most $n-1$ colleges ever reject somebody, and each of them rejects at most $n-1$ applicants.","counterexample":"With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.","latexFix":"Optionally remark that the bound does not depend on the number of girls.","leanSnippet":"theorem rejections_stop (hq : ∀ A, 0 \u003c P.quota A) :\n    P.rejections ((Fintype.card I - 1) ^ 2 + 1) = P.rejections ((Fintype.card I - 1) ^ 2)"},"agree-converse":{"id":"agree-converse","kind":"strengthening","title":"When the two procedures agree","paperRef":"Section 3, p. 13","resultId":"agree","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","file":"papers/GS62/GS62.lean","line":989,"printed":"The two procedures give the same solution only when there is a unique stable set of marriages.","issue":"The converse holds as well.","counterexample":"The two procedures agree if and only if there is a unique stable set of marriages.","latexFix":"Replace “only when” by “if and only if”.","leanSnippet":"theorem procedures_agree_iff (h : Fintype.card M = Fintype.card W) :\n    (∀ m w, P.toAdmissions.deferredAcceptance m = some w ↔\n      P.swap.toAdmissions.deferredAcceptance w = some m) ↔ ∃! σ, P.IsStable σ"}}};
+  const DATA = {"nodes":{"model":{"id":"model","label":"Admissions problem","leanShort":"GS62.AdmissionsProblem","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L51","sourceLabel":"papers/GS62/GS62.lean:51","blueprintUrl":null,"summary":"Applicants and colleges rank each other on lists without ties. College $A$ has quota $q_A$.","statement":"Each applicant ranks the colleges on a finite list and each college ranks the applicants on a finite list, without ties. College $A$ can admit at most $q_A$ applicants. Smaller ranks are better.","verification":"Verified","axioms":[],"unexpectedAxioms":[],"axiomLabel":"Verified []","errataIds":[],"preds":[],"succs":["college","da","unstable"],"isLibrary":false},"unstable":{"id":"unstable","label":"Unstable assignment","leanShort":"IsStable","kind":"definition","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L104","sourceLabel":"papers/GS62/GS62.lean:104","blueprintUrl":null,"summary":"Stability, completed so that it covers unassigned applicants and free places. The printed version is `IsUnstableAsPrinted`.","statement":"An assignment is stable if there are no applicant $\\beta$ and college $A$, acceptable to each other, such that $\\beta$ prefers $A$ to the present outcome (possibly none) and $A$ has a free place or prefers $\\beta$ to someone it has admitted.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["free-places"],"preds":["model"],"succs":["literal","nash","optimal","quota","sec4"],"isLibrary":false},"optimal":{"id":"optimal","label":"Optimal assignment","leanShort":"IsOptimal","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L130","sourceLabel":"papers/GS62/GS62.lean:130","blueprintUrl":null,"summary":"A stable assignment that every applicant likes at least as much as any other stable one.","statement":"A stable assignment $\\mu$ is optimal if every applicant is at least as well off under $\\mu$ as under every stable assignment $\\nu$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["unstable"],"succs":["thm2","unique"],"isLibrary":false},"unique":{"id":"unique","label":"Uniqueness of the optimum","leanShort":"unique","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal.unique","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L304","sourceLabel":"papers/GS62/GS62.lean:304","blueprintUrl":null,"summary":"There is at most one optimal assignment.","statement":"If $\\mu$ and $\\nu$ are optimal, then $\\mu=\\nu$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["optimal"],"succs":[],"isLibrary":false},"marriage":{"id":"marriage","label":"Marriage problem","leanShort":"IsStable","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L856","sourceLabel":"papers/GS62/GS62.lean:856","blueprintUrl":null,"summary":"Men and women rank each other. A set of marriages is stable if no man and woman prefer each other to their mates.","statement":"A set of marriages $\\sigma$ is a bijection from men to women. It is stable if no man $m$ and woman $w$ exist such that $m$ prefers $w$ to $\\sigma(m)$ and $w$ prefers $m$ to $\\sigma^{-1}(w)$.","verification":"Verified","axioms":["Quot.sound"],"unexpectedAxioms":[],"axiomLabel":"Verified [Quot.sound]","errataIds":[],"preds":[],"succs":["agree","bound","ex1","ex2","ten","thm1","unequal"],"isLibrary":false},"ex1":{"id":"ex1","label":"Example 1","leanShort":"GS62.example1_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example1_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1063","sourceLabel":"papers/GS62/GS62.lean:1063","blueprintUrl":null,"summary":"Exactly three of the six sets of marriages are stable.","statement":"For the first ranking matrix, the stable sets of marriages are $(A,B,C)$, $(B,C,A)$ and $(C,A,B)$ for the men $(\\alpha,\\beta,\\gamma)$, and no others.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex2":{"id":"ex2","label":"Example 2","leanShort":"GS62.example2_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example2_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1070","sourceLabel":"papers/GS62/GS62.lean:1070","blueprintUrl":null,"summary":"The circled set of marriages is the only stable one. Nobody gets a first choice in it (`example2_no_first_choice`).","statement":"For the second ranking matrix, the only stable set of marriages gives $C,D,A,B$ to $\\alpha,\\beta,\\gamma,\\delta$. No man and no woman gets a first choice.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex3":{"id":"ex3","label":"Example 3 (roommates)","leanShort":"GS62.example3_no_stable_pairing","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example3_no_stable_pairing","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1088","sourceLabel":"papers/GS62/GS62.lean:1088","blueprintUrl":null,"summary":"Four boys who have no stable division into pairs, whatever the preferences of $\\delta$.","statement":"Let $\\alpha$, $\\beta$, $\\gamma$ rank $\\beta$, $\\gamma$, $\\alpha$ first and $\\delta$ last. Then in every division into two pairs, two boys who are not roommates prefer each other to their roommates.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":[],"succs":[],"isLibrary":false},"da":{"id":"da","label":"Deferred acceptance","leanShort":"deferredAcceptance","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L178","sourceLabel":"papers/GS62/GS62.lean:178","blueprintUrl":null,"summary":"The procedure in stages: applicants apply to the best college that has not rejected them, and colleges keep the best applicants up to the quota.","statement":"At each stage, every applicant applies to the best permitted college that has not rejected them. College $A$ keeps the $q_A$ best present applicants and rejects the others. The assignment is read off when there are no more rejections.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["model"],"succs":["fair","literal","sec4","ten"],"isLibrary":false},"sec4":{"id":"sec4","label":"Stability (Section 4)","leanShort":"isStable_deferredAcceptance","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627","sourceLabel":"papers/GS62/GS62.lean:627","blueprintUrl":null,"summary":"The procedure for college admissions gives a stable assignment. The paper leaves the proof to the reader.","statement":"For every admissions problem with finitely many applicants, the deferred acceptance procedure gives a stable assignment.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["section4"],"preds":["da","unstable"],"succs":["thm2","unequal"],"isLibrary":false},"bound":{"id":"bound","label":"Number of stages","leanShort":"exists_proposal","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_proposal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L978","sourceLabel":"papers/GS62/GS62.lean:978","blueprintUrl":null,"summary":"With $n$ men and $n$ women, every woman has a proposal by stage $n^2-2n+2$.","statement":"With $n$ men and $n$ women, every woman has received a proposal by stage $(n-1)^2+1=n^2-2n+2$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["stages"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"ten":{"id":"ten","label":"Ten iterations","leanShort":"GS62.exampleTen_stages","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.exampleTen_stages","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1131","sourceLabel":"papers/GS62/GS62.lean:1131","blueprintUrl":null,"summary":"The procedure takes exactly ten stages in the example on p. 13, so the bound is attained for $n=4$.","statement":"For the third ranking matrix, woman $D$ has no proposal at stage 9, and every woman has one at stage 10.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["da","marriage"],"succs":[],"isLibrary":false},"thm1":{"id":"thm1","label":"Theorem 1","leanShort":"theorem1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.theorem1","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1021","sourceLabel":"papers/GS62/GS62.lean:1021","blueprintUrl":null,"summary":"There is always a stable set of marriages.","statement":"For $n$ men and $n$ women with any strict preferences, there is a stable set of marriages.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"unequal":{"id":"unequal","label":"Unequal numbers","leanShort":"exists_wife","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_wife","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L926","sourceLabel":"papers/GS62/GS62.lean:926","blueprintUrl":null,"summary":"In a stable assignment, nobody on the smaller side stays single. The case of more men than women is `exists_husband`.","statement":"With $b$ boys and $g$ girls, a stable assignment exists by Section 4. If $b\\le g$, every boy is married in it, and if $b\\ge g$, every girl is.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage","sec4"],"succs":[],"isLibrary":false},"quota":{"id":"quota","label":"Filled quotas","leanShort":"card_eq_quota","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable.card_eq_quota","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L321","sourceLabel":"papers/GS62/GS62.lean:321","blueprintUrl":null,"summary":"With enough applicants, every college gets precisely its quota. The condition that everybody is on every list is added.","statement":"If $\\sum_A q_A\\le n$ and all applicants and colleges accept each other, then every stable assignment gives each college $A$ exactly $q_A$ applicants.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["unstable"],"succs":["agree","bound","thm1"],"isLibrary":false},"thm2":{"id":"thm2","label":"Theorem 2","leanShort":"theorem2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.theorem2","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L678","sourceLabel":"papers/GS62/GS62.lean:678","blueprintUrl":null,"summary":"The procedure gives the optimal assignment. For marriages, see `exists_isManOptimal`.","statement":"Every applicant is at least as well off under the assignment of the deferred acceptance procedure as under any other stable assignment. That assignment is itself stable.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["fair","optimal","sec4"],"succs":["agree","bound","example","thm1"],"isLibrary":false},"literal":{"id":"literal","label":"Theorem 2, printed definition","leanShort":"GS62.theorem2_as_printed_false","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"GS62.theorem2_as_printed_false","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153","sourceLabel":"papers/GS62/GS62.lean:1153","blueprintUrl":null,"summary":"With the printed definition of an unstable assignment, Theorem 2 fails if someone is unassigned. It holds if nobody is (`theorem2_as_printed`).","statement":"One college with one place prefers $\\beta$ to $\\alpha$. Admitting $\\alpha$ and leaving out $\\beta$ is not unstable in the printed sense, but $\\alpha$ is better off than under the procedure.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["unassigned"],"preds":["da","unstable"],"succs":[],"isLibrary":false},"agree":{"id":"agree","label":"The two procedures","leanShort":"procedures_agree_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989","sourceLabel":"papers/GS62/GS62.lean:989","blueprintUrl":null,"summary":"Men proposing and women proposing give the same marriages exactly when only one stable set exists.","statement":"With $n$ men and $n$ women, the two procedures give the same set of marriages if and only if there is exactly one stable set of marriages.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["agree-converse"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"fair":{"id":"fair","label":"Fair assignments","leanShort":"deferredAcceptance_le_of_isFair","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665","sourceLabel":"papers/GS62/GS62.lean:665","blueprintUrl":null,"summary":"Not in the paper: the procedure is at least as good for the applicants as any assignment without justified envy.","statement":"If in the assignment $\\nu$ no applicant prefers a college that admitted someone it likes less, then every applicant is at least as well off under the procedure as under $\\nu$. Free places in $\\nu$ do not matter.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["fair"],"preds":["da"],"succs":["thm2"],"isLibrary":false},"nash":{"id":"nash","label":"Application game","leanShort":"isStable_iff_exists_isNashEquilibrium","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L824","sourceLabel":"papers/GS62/GS62.lean:824","blueprintUrl":null,"summary":"Not in the paper: stable assignments are the Nash equilibrium outcomes when every applicant applies to one college.","statement":"Let every applicant apply to at most one college, and let each college admit its best applicants up to the quota. An assignment is stable if and only if it is the outcome of a Nash equilibrium of this game.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame","lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","unstable"],"succs":[],"isLibrary":false},"example":{"id":"example","label":"Worked example","leanShort":"GS62.theorem2_sample","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.theorem2_sample","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185","sourceLabel":"papers/GS62/GS62.lean:1185","blueprintUrl":null,"summary":"Theorem 2 applied to four applicants and two colleges, with a second stable assignment that is worse.","statement":"Colleges $A$ and $B$ have quotas 2 and 1. The procedure gives $A,B,A$ to the first three applicants and nothing to the fourth. This is optimal. The assignment $B,A,A$ is also stable, and the first applicant is worse off in it.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["thm2"],"succs":[],"isLibrary":false},"college":{"id":"college","label":"College-optimal assignment","leanShort":"college","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"The remark on p. 14 that an inverted procedure is best for the colleges.","statement":"An inverted procedure, in which colleges make offers, gives the unique “college optimal” assignment. The paper gives no proof and does not define how a college compares sets of applicants.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"Unverified","errataIds":[],"preds":["model"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame":{"id":"lib:GameTheoryLib.StrategicGame","label":"Strategic Game","leanShort":"GameTheoryLib.StrategicGame","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Astrategic-game","summary":"Players choose actions, and each profile of actions gives every player a payoff.","statement":"Players choose actions, and each profile of actions gives every player a payoff.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"No separate evidence","errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","label":"Nash Equilibrium","leanShort":"IsNashEquilibrium","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Anash-eq","summary":"No player can get a higher payoff by changing only their own action.","statement":"No player can get a higher payoff by changing only their own action.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"No separate evidence","errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true}},"errata":{"unassigned":{"id":"unassigned","kind":"counterexample","title":"The printed definition of an unstable assignment overlooks unassigned applicants","paperRef":"First Definition of Section 2, p. 10; Theorem 2, p. 14","resultId":"literal","leanDecl":"GS62.theorem2_as_printed_false","file":"papers/GS62/GS62.lean","line":1153,"printed":"An assignment is unstable if applicants $\\alpha$ and $\\beta$ are assigned to colleges $A$ and $B$, although $\\beta$ prefers $A$ to $B$ and $A$ prefers $\\beta$ to $\\alpha$.","issue":"The definition requires $\\beta$ to be assigned to a college, but in Section 4 applicants can end up without one. The failing claim is that every applicant is at least as well off under the procedure as in any assignment that is not unstable in this sense. With the completed definition, Theorem 2 is correct. The proof of Theorem 2 has the same gap: a displaced $\\beta_i$ may have no college at all.","counterexample":"One college $A$ with one place, two applicants $\\alpha,\\beta$ who both want it, and $A$ prefers $\\beta$. The assignment $\\alpha\\mapsto A$ with $\\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\\alpha$, so $\\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.","latexFix":"Add to the definition: “or if $\\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\\beta$ to $\\alpha$”.","leanSnippet":"theorem theorem2_as_printed_false :\n    onePlace.IsAssignment ![some 0, none] ∧ ¬ onePlace.IsUnstableAsPrinted ![some 0, none] ∧\n      onePlace.outcomeRank 0 (some 0) \u003c\n        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)"},"free-places":{"id":"free-places","kind":"fixed","title":"The printed definition also overlooks free places","paperRef":"First Definition of Section 2, p. 10","resultId":"unstable","leanDecl":"GS62.AdmissionsProblem.not_isUnstableAsPrinted_none","file":"papers/GS62/GS62.lean","line":279,"printed":"The definition compares $\\beta$ only with an applicant $\\alpha$ whom $A$ has admitted.","issue":"A college with a free place and an applicant who wants it can also upset an assignment. In the printed sense, admitting nobody at all is never unstable, so existence of a stable assignment would be trivial for college admissions. The Lean definition includes free places, and Section 4 is proved for it. If everybody is assigned and all quotas are filled, both definitions agree.","counterexample":"A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.","latexFix":"Add to the definition: “or if $A$ has a free place, would admit $\\beta$, and $\\beta$ prefers $A$ to the present outcome”.","leanSnippet":"def Blocks [Fintype I] (μ : I → Option C) (i : I) (A : C) : Prop :=\n  P.outcomeRank i (some A) \u003c P.outcomeRank i (μ i) ∧ i ∈ P.collegeList A ∧\n    (#{j | μ j = some A} \u003c P.quota A ∨\n      ∃ j, μ j = some A ∧ P.collegeRank A i \u003c P.collegeRank A j)"},"section4":{"id":"section4","kind":"omitted_case","title":"The stability proof for college admissions","paperRef":"Section 4, p. 14","resultId":"sec4","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","file":"papers/GS62/GS62.lean","line":627,"printed":"The proof is said to be analogous to the one for marriages and is left to the reader.","issue":"The proof is written out in Lean. The main step is that a college that has rejected an applicant has a full quota of better applicants at every later stage.","counterexample":"A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.","latexFix":"No change needed.","leanSnippet":"theorem isStable_deferredAcceptance (P : AdmissionsProblem I C) :\n    P.IsStable P.deferredAcceptance"},"fair":{"id":"fair","kind":"strengthening","title":"Theorem 2 holds against a larger class of assignments","paperRef":"Theorem 2, p. 14","resultId":"fair","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","file":"papers/GS62/GS62.lean","line":665,"printed":"The procedure is compared with all other stable assignments.","issue":"The proof never uses that the other assignment fills its free places. It is enough that no applicant prefers a college that admitted someone it likes less.","counterexample":"The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.","latexFix":"Optionally remark that Theorem 2 also holds for assignments with free places.","leanSnippet":"theorem deferredAcceptance_le_of_isFair {ν : I → Option C} (hν : P.IsFair ν) (i : I) :\n    P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)"},"stages":{"id":"stages","kind":"strengthening","title":"The bound on the number of stages depends only on the number of applicants","paperRef":"Proof of Theorem 1, p. 12","resultId":"bound","leanDecl":"GS62.AdmissionsProblem.rejections_stop","file":"papers/GS62/GS62.lean","line":618,"printed":"With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.","issue":"The same bound holds for $n$ applicants, any number of colleges and any positive quotas. At most $n-1$ colleges ever reject somebody, and each of them rejects at most $n-1$ applicants.","counterexample":"With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.","latexFix":"Optionally remark that the bound does not depend on the number of girls.","leanSnippet":"theorem rejections_stop (hq : ∀ A, 0 \u003c P.quota A) :\n    P.rejections ((Fintype.card I - 1) ^ 2 + 1) = P.rejections ((Fintype.card I - 1) ^ 2)"},"agree-converse":{"id":"agree-converse","kind":"strengthening","title":"When the two procedures agree","paperRef":"Section 3, p. 13","resultId":"agree","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","file":"papers/GS62/GS62.lean","line":989,"printed":"The two procedures give the same solution only when there is a unique stable set of marriages.","issue":"The converse holds as well.","counterexample":"The two procedures agree if and only if there is a unique stable set of marriages.","latexFix":"Replace “only when” by “if and only if”.","leanSnippet":"theorem procedures_agree_iff (h : Fintype.card M = Fintype.card W) :\n    (∀ m w, P.toAdmissions.deferredAcceptance m = some w ↔\n      P.swap.toAdmissions.deferredAcceptance w = some m) ↔ ∃! σ, P.IsStable σ"}},"reportHref":"AUDIT_REPORT.html"};
   const graphEl = document.getElementById('graph');
   const canvas = document.getElementById('bp-canvas');
   const svgEl = canvas.querySelector('svg');
@@ -480,6 +481,76 @@
   const libCluster = svgEl.querySelector('.bp-lib-cluster');
   const nodeEls = [...svgEl.querySelectorAll('.bp-node')];
   const edgeEls = [...svgEl.querySelectorAll('.bp-edge')];
+
+  // 1-click standalone SVG download (theme-aware, with inline styles and hidden/transient state stripped)
+  const exportBtn = document.getElementById('btn-export-svg');
+  if (exportBtn) {
+    exportBtn.onclick = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.classList.remove('dep-focus');
+      for (const hidden of clone.querySelectorAll('.is-hidden')) hidden.remove();
+      for (const el of clone.querySelectorAll('.bp-node')) {
+        el.classList.remove('dep-self', 'dep-anc', 'dep-desc', 'search-match');
+      }
+      for (const el of clone.querySelectorAll('.bp-edge')) {
+        el.classList.remove('dep-anc', 'dep-desc');
+        el.setAttribute('marker-end', 'url(#bp-arrow)');
+      }
+      const edgeHex = dark ? '#b3a8ba' : '#57606a';
+      for (const mPath of clone.querySelectorAll('defs marker path')) {
+        const fill = mPath.getAttribute('fill') || '';
+        if (fill.includes('var(')) {
+          const fallback = fill.match(/,\s*([^)]+)\)/)?.[1]?.trim() || edgeHex;
+          mPath.setAttribute('fill', fill.includes('--edge') ? edgeHex : fallback);
+        }
+      }
+      const ns = 'http://www.w3.org/2000/svg';
+      const styleEl = document.createElementNS(ns, 'style');
+      styleEl.textContent = [
+        '.bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }',
+        '.bp-edge { fill: none; stroke: ' + edgeHex + '; stroke-width: 1.5; }',
+        '.bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }',
+        ...(dark ? [
+          '.bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }',
+          '.bp-status-proved .bp-label { fill: #d8f3dc }',
+          '.bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }',
+          '.bp-status-fixed .bp-label { fill: #fef3c7 }',
+          '.bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }',
+          '.bp-status-counterexample .bp-label { fill: #ffe4e6 }',
+          '.bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }',
+          '.bp-status-out_of_scope .bp-label { fill: #c4bacc }',
+          '.bp-status-library .bp-shape { fill: #2a2433; stroke: #c3a6f0 }',
+          '.bp-status-library .bp-label { fill: #ece6ef }',
+          '.bp-lib-cluster rect { fill: #17141f; stroke: #5a4d63 }',
+          '.bp-lib-cluster text { fill: #c3a6f0 }',
+        ] : []),
+      ].join('\n');
+      const bgRect = document.createElementNS(ns, 'rect');
+      bgRect.setAttribute('x', '0');
+      bgRect.setAttribute('y', '0');
+      bgRect.setAttribute('width', clone.getAttribute('width') || '100%');
+      bgRect.setAttribute('height', clone.getAttribute('height') || '100%');
+      bgRect.setAttribute('rx', '8');
+      bgRect.setAttribute('fill', dark ? '#131017' : '#ffffff');
+      const defs = clone.querySelector('defs');
+      if (defs && defs.nextSibling) {
+        clone.insertBefore(bgRect, defs.nextSibling);
+        clone.insertBefore(styleEl, bgRect);
+      } else {
+        clone.prepend(styleEl, bgRect);
+      }
+      const xml = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dep_graph.svg';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+  }
 
   // Standalone theme fallback when site theme.js is not loaded.
   if (!window.__gtlThemeLoaded && !document.querySelector('script[src*="theme.js"]')) {
@@ -499,48 +570,142 @@
   };
 
   // Pan & Zoom
-  let scale = 1, fitScale = 1, tx = 0, ty = 0;
-  function applyTransform() { canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
-  function fitGraph() {
-    const w = parseFloat(svgEl.getAttribute('width')) || 800;
-    const h = parseFloat(svgEl.getAttribute('height')) || 500;
-    const pad = 40;
-    scale = fitScale = Math.min(1.25, (graphEl.clientWidth - pad) / w, (graphEl.clientHeight - pad) / h);
-    tx = (graphEl.clientWidth - w * scale) / 2;
-    ty = Math.max(18, (graphEl.clientHeight - h * scale) / 2);
-    applyTransform();
-  }
-  fitGraph();
-  window.addEventListener('resize', fitGraph);
+  function graphView(stage, canvas, opts) {
+    const READABLE = 0.75, MAX = 3.5, KEEP = 60, SLOP = 6;
+    const svg = canvas.querySelector('svg');
+    const w = parseFloat(svg.getAttribute('width')) || 800;
+    const h = parseFloat(svg.getAttribute('height')) || 400;
+    const pad = opts.pad;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const padTop = () => opts.padTop ? opts.padTop() : pad;
+    let scale = 1, fitScale = 1, tx = 0, ty = 0, moved = false, lastW = 0, lastH = 0;
 
-  function zoomAt(factor, cx, cy) {
-    const next = Math.max(Math.min(0.25, fitScale), Math.min(3.5, scale * factor));
-    const ratio = next / scale;
-    tx = cx - ratio * (cx - tx);
-    ty = cy - ratio * (cy - ty);
-    scale = next;
-    applyTransform();
-  }
-  graphEl.addEventListener('wheel', e => {
-    e.preventDefault();
-    const r = graphEl.getBoundingClientRect();
-    zoomAt(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
-  document.getElementById('zoom-in-btn').onclick = () => zoomAt(1.22, graphEl.clientWidth / 2, graphEl.clientHeight / 2);
-  document.getElementById('zoom-out-btn').onclick = () => zoomAt(1 / 1.22, graphEl.clientWidth / 2, graphEl.clientHeight / 2);
-  document.getElementById('reset-zoom-btn').onclick = fitGraph;
+    function apply() {
+      // Part of the graph always stays on the stage.
+      tx = clamp(tx, KEEP - w * scale, stage.clientWidth - KEEP);
+      ty = clamp(ty, KEEP - h * scale, stage.clientHeight - KEEP);
+      canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    }
+    function measure() {
+      const sw = stage.clientWidth - 2 * pad;
+      fitScale = Math.min(opts.maxStart, sw / w, (stage.clientHeight - padTop() - pad) / h);
+      lastW = stage.clientWidth;
+      lastH = stage.clientHeight;
+    }
+    function place(s) {
+      scale = s;
+      stage.scrollLeft = stage.scrollTop = 0;
+      const top = padTop();
+      tx = (stage.clientWidth - w * s) / 2;
+      ty = Math.max(top, (stage.clientHeight - h * s) / 2);
+      apply();
+    }
+    function reset() {
+      if (!stage.clientWidth) return;
+      moved = false;
+      measure();
+      place(Math.min(opts.maxStart, Math.max(READABLE, fitScale)));
+    }
+    function zoomAt(factor, cx, cy) {
+      const next = clamp(scale * factor, Math.min(READABLE, fitScale), MAX);
+      tx = cx - next / scale * (cx - tx);
+      ty = cy - next / scale * (cy - ty);
+      scale = next;
+      moved = true;
+      apply();
+    }
+    const zoom = factor => zoomAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+    function centre(box, s) {
+      scale = s;
+      tx = stage.clientWidth / 2 - (box.x + box.width / 2) * s;
+      ty = stage.clientHeight / 2 - (box.y + box.height / 2) * s;
+      moved = true;
+      apply();
+    }
+    /** Bring the elements into view if any is outside it: all of them if readable, else the first. */
+    function reveal(els) {
+      if (!els.length) return;
+      const boxes = els.map(el => el.getBBox());
+      const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
+      const box = { x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x, height: Math.max(...boxes.map(b => b.y + b.height)) - y };
+      if (tx + x * scale >= 0 && ty + y * scale >= 0 && tx + (x + box.width) * scale <= stage.clientWidth &&
+        ty + (y + box.height) * scale <= stage.clientHeight) return;
+      const all = Math.min((stage.clientWidth - 2 * pad) / box.width, (stage.clientHeight - 2 * pad) / box.height);
+      if (all >= READABLE) centre(box, Math.min(all, Math.max(scale, READABLE)));
+      else centre(boxes[0], Math.max(scale, READABLE));
+    }
 
-  let drag = null;
-  graphEl.addEventListener('pointerdown', e => {
-    if (e.target.closest('.bp-node')) return;
-    drag = { x: e.clientX - tx, y: e.clientY - ty };
-    graphEl.classList.add('panning');
+    // One pointer drags, two pinch. A drag may start on a node, and then does not open it.
+    const pts = new Map();
+    let start = null, dragged = false;
+    const gesture = () => {
+      const [a, b = a] = [...pts.values()];
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+    stage.addEventListener('pointerdown', e => {
+      if (!pts.size) dragged = false;
+      if (e.button || pts.size > 1 || (opts.ignore && e.target.closest(opts.ignore))) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      start = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      if (!dragged && pts.size === 1 && Math.hypot(e.clientX - start.x, e.clientY - start.y) < SLOP) return;
+      dragged = moved = true;
+      stage.classList.add('panning');
+      const from = gesture();
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const to = gesture();
+      tx += to.x - from.x;
+      ty += to.y - from.y;
+      if (pts.size > 1 && from.d && to.d) {
+        const r = stage.getBoundingClientRect();
+        zoomAt(to.d / from.d, to.x - r.left, to.y - r.top);
+      } else apply();
+    });
+    for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, e => {
+      pts.delete(e.pointerId);
+      if (!pts.size) stage.classList.remove('panning');
+    });
+    stage.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); }
+      dragged = false;
+    }, true);
+    // The page must neither scroll nor zoom during a pinch on the graph.
+    stage.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+    if (opts.wheel) stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+
+    reset();
+    // Rotating the phone or resizing the window refits an untouched graph and keeps a moved one centred.
+    new ResizeObserver(() => {
+      const dw = stage.clientWidth - lastW, dh = stage.clientHeight - lastH;
+      if (!stage.clientWidth || (!dw && !dh)) return;
+      if (!moved) return reset();
+      measure();
+      tx += dw / 2;
+      ty += dh / 2;
+      apply();
+    }).observe(stage);
+    return { reset, zoom, centre, reveal };
+  }
+  const view = graphView(graphEl, canvas, {
+    pad: 20,
+    // On a phone the closed legend would cover the first nodes.
+    padTop: () => graphEl.clientWidth < 700 ? 54 : 20,
+    maxStart: 1.25,
+    wheel: true,
   });
-  window.addEventListener('pointermove', e => {
-    if (!drag) return;
-    tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTransform();
-  });
-  window.addEventListener('pointerup', () => { drag = null; graphEl.classList.remove('panning'); });
+  document.getElementById('zoom-in-btn').onclick = () => view.zoom(1.25);
+  document.getElementById('zoom-out-btn').onclick = () => view.zoom(1 / 1.25);
+  document.getElementById('reset-zoom-btn').onclick = () => {
+    pinnedId = null;
+    applyHighlight(focusView ? focusView.id : null);
+    view.reset();
+  };
 
   // Reachability helpers (prerequisites vs. dependents)
   function reach(startId, key) {
@@ -641,12 +806,19 @@
       visNodes + ' nodes' + (visExt ? ' (+' + visExt + ' GameTheoryLib)' : '') + ' · ' + visEdges + ' edges';
   }
 
+  /** Show the nodes left by a filter or a focus, the focused one first. */
+  function revealVisible(id) {
+    const shown = nodeEls.filter(el => !el.classList.contains('is-hidden'));
+    view.reveal(shown.sort((a, b) => (b.dataset.nodeId === id) - (a.dataset.nodeId === id)));
+  }
+
   function enterFocus(id, dir) {
     focusView = { id, dir };
     pinnedId = null;
     actionsEl.style.display = 'none';
     applyHighlight(id);
     applyVisibility();
+    revealVisible(id);
   }
 
   exitFocusBtn.onclick = () => {
@@ -654,7 +826,7 @@
     pinnedId = null;
     applyHighlight(null);
     applyVisibility();
-    fitGraph();
+    view.reset();
   };
 
   for (const btn of actionsEl.querySelectorAll('button[data-act]')) {
@@ -690,13 +862,17 @@
     }
   };
 
-  statusSel.onchange = applyVisibility;
+  statusSel.onchange = () => {
+    applyVisibility();
+    if (statusSel.value !== 'ALL') revealVisible();
+  };
   extToggle.onchange = applyVisibility;
 
   // Search with amber highlight + Enter-to-zoom
   function runSearch(zoomToFirst) {
     const q = searchInput.value.trim().toLowerCase();
     let firstEl = null;
+    if (!q && !pinnedId) applyHighlight(focusView ? focusView.id : null);
     for (const el of nodeEls) {
       const n = DATA.nodes[el.dataset.nodeId];
       const hit = Boolean(q) && (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
@@ -704,11 +880,7 @@
       if (hit && !firstEl) firstEl = el;
     }
     if (zoomToFirst && firstEl) {
-      const box = firstEl.getBBox();
-      scale = 1.35;
-      tx = graphEl.clientWidth / 2 - (box.x + box.width / 2) * scale;
-      ty = graphEl.clientHeight / 2 - (box.y + box.height / 2) * scale;
-      applyTransform();
+      view.centre(firstEl.getBBox(), 1.35);
       applyHighlight(firstEl.dataset.nodeId);
     }
   }
@@ -747,9 +919,9 @@
     const n = DATA.nodes[id];
     if (!n) return;
     actionsEl.style.display = 'none';
-    const axBadge = n.unexpectedAxioms.length
-      ? '<span class="pill pill-counterexample">Unexpected axioms: ' + escHtml(n.unexpectedAxioms.join(', ')) + '</span>'
-      : (n.leanDecl ? '<span class="pill pill-proved">Standard axioms only</span>' : '');
+    const axClass = n.verification === 'Failed' ? 'pill-counterexample' : 'pill-out_of_scope';
+    const axBadge = n.status === 'out_of_scope' ? '' : '<span class="pill ' + axClass + '">Axiom check · ' +
+      escHtml(n.axiomLabel) + '</span>';
     const errHtml = n.errataIds.map(eid => {
       const e = DATA.errata[eid];
       if (!e) return '';
@@ -775,6 +947,12 @@
       '<button type="button" data-dir="up">Prerequisites</button>' +
       '<button type="button" data-dir="down">Dependents</button>' +
       '<button type="button" data-dir="both">Both</button></div>';
+    if (DATA.reportHref && !n.isLibrary) {
+      const proof = document.createElement('a');
+      proof.href = DATA.reportHref + '#proof-' + encodeURIComponent(id);
+      proof.textContent = 'Steps of this proof in the report';
+      modalContent.append(proof);
+    }
 
     if (n.leanDecl) {
       const row = document.getElementById('modal-decl');
@@ -807,13 +985,16 @@
 
   for (const el of nodeEls) {
     const id = el.dataset.nodeId;
-    el.addEventListener('pointerenter', () => {
+    // Touch has no hover: the menu would open under the finger. A tap opens the statement, which has the same actions.
+    el.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
       clearTimeout(hideActionsTimer);
       hoveredId = id;
       if (!pinnedId) applyHighlight(id);
       positionActions(el, id);
     });
-    el.addEventListener('pointerleave', () => {
+    el.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
       hoveredId = null;
       hideActionsSoon();
       if (!pinnedId) applyHighlight(focusView ? focusView.id : null);
@@ -823,6 +1004,8 @@
   }
 
   applyVisibility();
+  // The node count just written can wrap the toolbar, which shrinks the stage.
+  view.reset();
   if (location.hash.length > 1) {
     const target = decodeURIComponent(location.hash.slice(1));
     if (DATA.nodes[target]) enterFocus(target, 'both');
