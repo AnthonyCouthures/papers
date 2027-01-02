@@ -37,18 +37,6 @@
         --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
         --edge: #a79cb5;
       }
-      :root[data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
-      :root[data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
-      :root[data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
-      :root[data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
-      :root[data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
-      :root[data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
-      :root[data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
-      :root[data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
-      :root[data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
-      :root[data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
-      :root[data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
-      :root[data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
     }
     * { box-sizing: border-box }
     body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
@@ -60,10 +48,10 @@
     /* Native GameTheoryLib topbar */
     header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
     .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
-    .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 1.04rem/1 var(--sans); letter-spacing: -.025em; color: var(--ink); white-space: nowrap }
+    .brand { display: inline-flex; align-items: baseline; gap: .13em; font: 400 1.26rem/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap }
     .brand:hover { color: var(--accent); text-decoration: none }
-    .brand .mark { color: var(--mark); flex-shrink: 0 }
-    .brand .mark-dot { fill: var(--mark-dot) }
+    .brand .mark { width: auto; height: .76em; color: var(--mark); flex-shrink: 0 }
+    .brand .mark-accent { color: var(--mark-dot) }
     .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
     .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
     .top-nav a:hover { color: var(--accent); text-decoration: none }
@@ -103,31 +91,110 @@
     .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
     .cov-seg { height: 100% }
 
-    /* Classical Blueprint Graph Panel */
-    .bp-shell { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); overflow: hidden }
-    .bp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: .84rem }
-    .bp-toolbar input, .bp-toolbar select, .bp-toolbar button { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--surface); color: var(--ink); font: 600 .82rem var(--sans) }
-    .bp-toolbar input[type="search"] { min-width: 220px }
-    .bp-toolbar button { cursor: pointer }
-    .bp-toolbar button:hover { border-color: var(--accent); color: var(--accent) }
-    .bp-open-full { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 10px; background: var(--wash-plum); color: var(--plum); font: 600 .82rem var(--sans); text-decoration: none }
-    .bp-open-full:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
-    .bp-stage { position: relative; min-height: 360px; max-height: 640px; overflow: hidden; background: var(--bg); cursor: grab; user-select: none }
-    .bp-stage.panning { cursor: grabbing }
-    .bp-canvas { transform-origin: 0 0; display: inline-block; padding: 12px }
-    .bp-svg { display: block }
-    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45; color: var(--edge); transition: opacity .15s, stroke .15s }
-    .bp-node { cursor: pointer; transition: opacity .15s }
-    .bp-node:hover .bp-shape, .bp-node:focus-visible .bp-shape { stroke-width: 3px }
-    .bp-node.is-dimmed, .bp-edge.is-dimmed { opacity: .16 }
-    .bp-node.is-selected .bp-shape { stroke-width: 3.4px; filter: drop-shadow(0 2px 6px rgba(77, 34, 122, .35)) }
-    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.2; marker-end: url(#bp-arrow-accent) }
-    .bp-label { font: 600 11.5px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+    /* Result cards and proof figure */
+    .pc-note { margin: 0 0 12px; color: var(--muted) }
+    .pc-pick { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface) }
+    .pc-pick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 15px 8px }
+    .pc-pick-bar .top-btn { margin-left: auto }
+    .pc-views { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden }
+    .pc-views[hidden] { display: none }
+    .pc-views button { border: 0; padding: 0 16px; min-height: 40px; background: var(--surface); color: var(--ink); font: 600 .9rem var(--sans); cursor: pointer }
+    .pc-views button[aria-pressed="true"] { background: var(--plum-fill); color: #fff }
+    .pc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; color: var(--muted) }
+    .pc-legend span { display: inline-flex; align-items: center; gap: 6px }
+    .pc-legend svg { flex-shrink: 0 }
+    .pc-pick[data-view="list"] .pc-legend { visibility: hidden }
+    .pc-map { overflow-x: auto; padding: 0 12px 12px }
+    .pc-map[hidden], .pc-pick ul[hidden] { display: none }
+    .bp-svg { display: block; margin: 0 auto; width: 100%; height: auto }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45 }
+    .bp-node { cursor: pointer; outline: none }
+    .bp-node:hover .bp-shape { stroke-width: 3px }
+    .bp-node:focus-visible .bp-shape { stroke-width: 4px; stroke: var(--accent) }
+    .bp-label { font: 600 13px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+    .bp-node.is-chosen .bp-shape { stroke-width: 4.5px }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.4; marker-end: url(#bp-arrow-accent) }
+    @media screen {
+      /* Hollow rather than transparent, so that no arrow shows through a label. */
+      .pc-map .bp-node.is-dimmed .bp-shape { fill: var(--surface); stroke-opacity: .55 }
+      .pc-map .bp-node.is-dimmed .bp-label { fill: var(--muted) }
+      .bp-edge.is-dimmed { opacity: .25 }
+      [data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      [data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      [data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      [data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      [data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      [data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      [data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      [data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      [data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      [data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    .pc-pick ul { list-style: none; margin: 0; padding: 4px 10px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 2px 10px }
+    .pc-pick li a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 8px; border-radius: 6px; color: var(--ink); font-size: .92rem; line-height: 1.3 }
+    .pc-pick li a:hover { background: var(--paper-alt); text-decoration: none }
+    .pc-pick li a[aria-current] { background: var(--wash-plum); color: var(--plum); font-weight: 600 }
+    .pc-proof { margin-top: 16px; border: 2px solid var(--plum); border-radius: 12px; background: var(--paper); scroll-margin: 10px }
+    .pc-proof[hidden] { display: none }
+    .pc-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--line-strong); background: var(--wash-plum) }
+    .pc-bar h3 { margin: 0; flex: 1; font-size: 1.05rem; line-height: 1.3; color: var(--plum); outline: none }
+    .pc-proof .top-btn, .pc-pick .top-btn { flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; font-size: .9rem }
+    .pc-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px 0 }
+    .pc-tools .top-btn[hidden] { display: none }
 
-    .bp-legend { position: absolute; top: 10px; left: 10px; z-index: 10; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 11px; font-size: .78rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); max-width: 280px }
-    .bp-legend summary { cursor: pointer; font-weight: 700; color: var(--plum); list-style: none }
-    .bp-legend-rows { display: grid; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line) }
-    .bp-legend-row { display: flex; align-items: center; gap: 8px }
+    .pc-figure { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 14px }
+    .pc-row { display: flex; justify-content: center; align-items: center; gap: 16px }
+    .pc-lane { flex: 0 0 8px; align-self: stretch }
+    .pc-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; color: var(--edge) }
+    .pc-arrows path { fill: none; stroke: currentColor; stroke-width: 2 }
+    .pc-arrows path.on { color: var(--accent); stroke-width: 3 }
+    .pc-arrows path.off { opacity: .25 }
+    .pc-card { position: relative; min-width: 0; padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere }
+    .pc-row .pc-card { flex: 0 1 310px; padding: 8px 12px; font-size: .875rem; line-height: 1.45 }
+    .pc-row .pc-card.pc-alone { flex-basis: 440px }
+    .pc-row .pc-card.pc-goal { border-color: var(--plum); box-shadow: 0 0 0 1px var(--plum) }
+    .pc-row .pc-card p { margin-top: 6px }
+    .pc-row .pc-card:has(.pc-lean[open]) { flex-basis: 100% }
+    .pc-row .pc-card.pc-foundation { flex-basis: 235px; background: var(--wash-plum) }
+    .pc-foundation strong { color: var(--plum) }
+    .pc-card.pc-near { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+    .pc-row .pc-card header { margin-bottom: 3px }
+    .pc-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px }
+    .pc-card h3 { margin: 0; font-size: 1rem; line-height: 1.35 }
+    .pc-card .pill, .pc-pick .pill { font-size: .875rem; font-weight: 600 }
+    .pc-statement { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px }
+    .pc-card p { margin: 8px 0 0 }
+    .pc-finding { font-size: .9rem; padding-left: 10px; border-left: 3px solid var(--fixed-line) }
+    .pc-alert { padding: 6px 10px; border: 1px solid var(--counter-line); border-radius: 6px; background: var(--counter-bg); color: var(--counter) }
+    .pc-links { font-size: .875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+    .pc-links > span { color: var(--muted) }
+    .pc-link { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; color: var(--ink); background: var(--paper) }
+    .pc-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .pc-link-lib { background: var(--wash-plum); color: var(--plum) }
+    .pc-figure .pc-card:not(.pc-goal) .pc-used { display: none }
+    .pc-lean { margin: 8px 0 0; font-size: .875rem }
+    .pc-lean summary { cursor: pointer; min-height: 30px; padding-top: 4px; color: var(--plum) }
+    .pc-lean pre { margin: 4px 0 6px; padding: 10px 12px; overflow-x: auto; background: var(--paper-alt); border-radius: 7px; font: .8125rem/1.55 var(--mono) }
+    .pc-lean pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal }
+    .pc-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+    @media (pointer: coarse) { .pc-proof .top-btn, .pc-pick .top-btn { min-height: 40px } .pc-link { min-height: 40px; display: inline-flex; align-items: center } .pc-lean summary { padding: 9px 0 } }
+    /* An arrow already shows this link. */
+    @media (min-width: 721px) { .pc-figure .pc-drawn { display: none } }
+    @media (max-width: 720px) {
+      .pc-figure { gap: 10px; padding: 10px }
+      .pc-row { flex-direction: column; align-items: stretch; gap: 10px }
+      .pc-row .pc-card.pc-card { flex: none }
+      .pc-arrows, .pc-lane { display: none }
+    }
+    @media print {
+      .pc-proof.pc-proof, .pc-views, .pc-pick .top-btn { display: none }
+      .pc-map { display: block !important; overflow: visible }
+      .bp-svg { min-width: 0 !important; max-width: 100% !important }
+      .pc-pick ul { display: none !important }
+      .pc-card { break-inside: avoid }
+    }
 
     /* Errata / Findings Cards */
     .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
@@ -140,7 +207,6 @@
     .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
     .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
     .erratum-back { font-size: .8rem; margin-left: auto }
-    .finding-links { white-space: nowrap; font-size: .84rem; color: var(--muted) }
     .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
     .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
     .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
@@ -160,6 +226,7 @@
     .finding-details-body { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
     .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
     .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-head span { min-width: 0; overflow-wrap: anywhere }
     .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
     .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
     .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
@@ -186,7 +253,7 @@
     .delta-line:last-child { margin-bottom: 0 }
     .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
     .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
-    .gtl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
     .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
     .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
     .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
@@ -205,21 +272,6 @@
     .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
     .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
     .map-table thead th { background: var(--paper-alt); font-size: .8rem }
-    .row-node-btn { background: none; border: 0; padding: 0; font: 700 .91rem var(--sans); color: var(--plum); cursor: pointer; text-align: left }
-    .row-node-btn:hover { color: var(--accent); text-decoration: underline }
-
-    /* Blueprint Statement Modal */
-    dialog.bp-modal { width: min(680px, 94vw); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 22px 60px rgba(0,0,0,.28) }
-    dialog.bp-modal::backdrop { background: rgba(20, 12, 32, .5); backdrop-filter: blur(2px) }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--paper); border-bottom: 1px solid var(--line) }
-    .modal-head h3 { margin: 0; font-size: 1.12rem }
-    .modal-close { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-weight: 700 }
-    .modal-body { padding: 16px 20px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: .94rem; overflow-wrap: anywhere }
-    .modal-stmt { padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; overflow-x: auto }
-    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px }
-    .modal-chip { border: 1px solid var(--line-strong); background: var(--paper-alt); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; cursor: pointer }
-    .modal-chip:hover { border-color: var(--accent); color: var(--accent) }
-    .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line) }
 
     .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
     .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
@@ -238,19 +290,16 @@
       .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: minmax(0, 1fr) }
     }
     @media print {
-      header.topbar, .bp-toolbar, .bp-legend, .copy-btn, dialog.bp-modal { display: none !important }
-      .bp-stage { min-height: 0; max-height: none; overflow: visible }
-      .bp-canvas { display: block; transform: none !important }
-      .bp-svg { max-width: 100%; height: auto }
+      header.topbar, .copy-btn, [data-copy] { display: none !important }
       body { font-size: 11pt }
-      .erratum-card, .bp-shell { break-inside: avoid }
+      .erratum-card { break-inside: avoid }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap bar">
-      <a class="brand" href="https://gametheorylib.org/"><svg class="mark" aria-hidden="true" width="24" height="24" viewBox="0 0 42 42"><path d="M5 30 18 5l19 11-13 21L5 30l32-14M18 5l6 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/><circle cx="18" cy="5" r="4.3" fill="currentColor"/><circle cx="37" cy="16" r="4.3" fill="currentColor"/><circle cx="24" cy="37" r="4.3" fill="currentColor"/><circle cx="5" cy="30" r="4.3" fill="currentColor"/><circle cx="21.4" cy="22.8" r="4.3" class="mark-dot"/></svg><span>GameTheoryLib</span></a>
+      <a class="brand" href="https://gametheorylib.org/" aria-label="GameTheoryLib"><svg class="mark" aria-hidden="true" width="53" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="1.85 6.75 272.2 82.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5"><path d="M70.9 29 38 10 5.1 29v38L38 86l32.9-19V48H54M85.5 12l30 72 30-72M100.5 48h30M145.5 84V12l30 38 30-38v72M224.8 12h46v72h-46M232.8 48h38"/><circle class="mark-accent" cx="38" cy="48" r="7" fill="currentColor" stroke="none"/></svg><span>TheoryLib</span></a>
       <nav class="top-nav" aria-label="Paper navigation">
         <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
         <a href="#" aria-current="page">Audit Report</a>
@@ -275,11 +324,11 @@
       <h1>A Difficulty in the Concept of Social Welfare</h1>
       <p class="hero-meta">Kenneth J. Arrow — <em>Journal of Political Economy, 58(4), 328–346, (1950)</em></p>
       <div class="cert-bar">
-        <span class="cert-ok">✓ 0 sorry · Standard axioms only</span>
+        <span class="cert-ok">Axiom check · Verified · 25/25 results checked · only standard axioms</span>
         <span>Lean v4.36.0</span>
         <span>GameTheoryLib <code>d32707d1</code></span>
         <span>Audited 2026-12-30</span>
-        <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener">✓ Non-vacuity witness ↗</a>
+        <a class="cert-ok" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener" title="compiled · standard axioms · applies paper result">✓ Non-vacuity witness (verified) ↗</a>
         <span>License <code>Apache-2.0</code></span>
         <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
         <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
@@ -292,6 +341,7 @@
   <main class="wrap">
     <section id="scorecard">
       <h2>Verification Scorecard</h2>
+      <p>The report classifies the listed results by their correspondence with the paper. A correction can concern a proof or surrounding prose even when the theorem holds as stated. The axiom check covers the linked Lean declarations separately.</p>
       <div class="score-grid">
         <div class="score-card sc-proved"><strong>13</strong><span>Proved as stated</span></div>
         <div class="score-card sc-fixed"><strong>9</strong><span>Proved (fixed / qualified)</span></div>
@@ -306,40 +356,16 @@
       </div>
     </section>
 
-    <section id="blueprint-graph">
-      <h2>Dependency Graph (Classical Lean Blueprint)</h2>
-      <div class="bp-shell">
-        <div class="bp-toolbar">
-          <input type="search" id="bp-search" placeholder="Find theorem or definition…">
-          <select id="bp-filter" aria-label="Filter by status">
-            <option value="all">All statuses</option>
-            <option value="proved">Proved as stated</option>
-            <option value="fixed">Proved (fixed)</option>
-            <option value="counterexample">Counterexample</option>
-            <option value="out_of_scope">Out of scope</option>
-            <option value="library">GameTheoryLib</option>
-          </select>
-          <button type="button" id="bp-zoom-in" title="Zoom in">+</button>
-          <button type="button" id="bp-zoom-out" title="Zoom out">−</button>
-          <button type="button" id="bp-fit">Fit</button>
-          <button type="button" id="bp-reset">Reset focus</button>
-          <a class="bp-open-full" href="dep_graph.html">Full-screen graph ↗</a>
-          <span style="margin-left:auto;color:var(--muted)">Click any box or ellipse to inspect its statement</span>
+    <section id="whole-paper">
+      <h2>The paper and its proofs</h2>
+      <p class="pc-note">Choose a result to see what its proof rests on. The maths is written by people, and Lean prints the Lean statements.</p>
+      <div class="pc-pick">
+        <div class="pc-pick-bar">
+          <span class="pc-views" role="group" aria-label="Show the paper as" hidden><button type="button" data-view="map">Map</button><button type="button" data-view="list">List</button></span>
+          <span class="pc-legend"><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-proved"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#9cec8b" stroke="#1a7f37"/></g></svg>Proved as stated</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-fixed"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fde68a" stroke="#b45309"/></g></svg>Proved, corrected</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-counterexample"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fecdd3" stroke="#be123c"/></g></svg>Counterexample</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-out_of_scope"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f8fafc" stroke="#64748b"/></g></svg>Out of scope</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-library"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f0eaf7" stroke="#4d227a"/></g></svg>GameTheoryLib</span><span><svg width="24" height="14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/></svg>Definition</span></span>
+          <a class="top-btn" id="pc-map" href="dep_graph.html">Full-screen map</a>
         </div>
-        <div class="bp-stage" id="bp-stage">
-          <details class="bp-legend">
-            <summary>Blueprint Legend ▾</summary>
-            <div class="bp-legend-rows">
-              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Definition / assumption</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></svg> Theorem / lemma / remark</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.5"/></svg> Proved as stated</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/></svg> Proved (fixed / qualified)</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/></svg> Refuted (counterexample)</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><ellipse cx="17" cy="8" rx="15" ry="6.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/></svg> Out of scope / conjecture</div>
-              <div class="bp-legend-row"><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="2" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.5"/></svg> GameTheoryLib foundation</div>
-            </div>
-          </details>
-          <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 1084" width="966" height="1084" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+        <div class="pc-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 949 874" width="949" height="874" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
 <defs>
   <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
     <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
@@ -355,377 +381,230 @@
   </marker>
 </defs>
 <g class="bp-lib-cluster">
-  <rect x="311.0" y="6.0" width="344.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
-  <text x="321.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+  <rect x="310.5" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="320.5" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
 </g>
 <g class="bp-edges">
-  <path class="bp-edge" data-from="c2" data-to="econgap" d="M 304.5 389.0 C 371.7 459.1, 713.2 485.8, 646.0 555.8" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c2" data-to="printed" d="M 278.0 389.0 C 308.6 461.0, 476.6 489.0, 446.0 561.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c2" data-to="q1" d="M 264.8 389.0 C 210.9 461.0, 211.1 488.7, 265.0 560.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c2" data-to="q2" d="M 251.5 389.0 C 251.5 413.2, 135.0 422.5, 135.0 446.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c2" data-to="split" d="M 291.2 389.0 C 291.2 413.2, 641.0 422.4, 641.0 446.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c3" data-to="c3pair" d="M 857.0 389.0 C 857.0 411.0, 293.0 418.5, 293.0 440.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c3" data-to="econgap" d="M 893.0 389.0 C 849.4 459.1, 656.4 485.8, 700.0 555.8" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c3" data-to="split" d="M 875.0 389.0 C 875.0 413.6, 677.0 423.0, 677.0 447.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c3pair" data-to="printed" d="M 302.0 503.0 C 302.0 527.1, 464.0 536.4, 464.0 560.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c3pair" data-to="q1" d="M 284.0 503.0 C 284.0 527.2, 283.0 536.5, 283.0 560.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c4" data-to="one" d="M 707.0 389.0 C 707.0 413.1, 840.0 422.4, 840.0 446.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c4" data-to="printed" d="M 689.0 389.0 C 636.3 461.0, 447.3 490.4, 500.0 562.4" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c4" data-to="q1" d="M 671.0 389.0 C 725.4 461.0, 355.4 490.2, 301.0 562.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c5" data-to="econgap" d="M 503.5 389.0 C 453.8 458.6, 632.3 485.1, 682.0 554.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c5" data-to="printed" d="M 449.5 389.0 C 526.1 461.0, 558.6 489.0, 482.0 561.0" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c5" data-to="q3" d="M 467.5 389.0 C 520.9 461.0, 636.9 704.5, 583.5 776.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c5" data-to="split" d="M 485.5 389.0 C 485.5 413.2, 659.0 422.4, 659.0 446.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="c5" data-to="thmon" d="M 431.5 389.0 C 376.8 461.0, 342.8 698.5, 397.5 770.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="free" data-to="printed" d="M 124.2 389.0 C 64.8 461.0, 368.6 490.4, 428.0 562.4" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="free" data-to="q1" d="M 90.8 389.0 C 137.5 461.0, 293.7 490.2, 247.0 562.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="free" data-to="q2" d="M 74.1 389.0 C 74.1 413.2, 117.0 422.5, 117.0 446.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="free" data-to="split" d="M 140.9 389.0 C 140.9 413.6, 623.0 423.0, 623.0 447.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="free" data-to="table" d="M 107.5 389.0 C 107.5 411.0, 451.0 418.7, 451.0 440.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lemma" data-to="steps" d="M 313.0 281.0 C 423.5 353.0, 602.5 596.7, 492.0 668.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lemma" data-to="table" d="M 295.0 281.0 C 259.7 348.1, 433.7 373.6, 469.0 440.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="game" d="M 393.0 71.0 C 352.1 135.8, 591.6 160.4, 632.5 225.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="game" d="M 565.0 71.0 C 598.7 135.8, 702.2 160.4, 668.5 225.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="order" data-to="game" d="M 415.5 173.0 C 415.5 195.0, 650.5 202.5, 650.5 224.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="order" data-to="lemma" d="M 379.5 173.0 C 379.5 197.2, 304.0 206.3, 304.0 230.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="order" data-to="swf" d="M 397.5 173.0 C 397.5 195.9, 471.5 204.6, 471.5 227.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="q1" data-to="steps" d="M 274.0 611.0 C 274.0 635.2, 474.0 644.5, 474.0 668.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="q2" data-to="q3" d="M 135.0 497.0 C 54.5 569.0, 485.0 705.2, 565.5 777.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="q2" data-to="thmon" d="M 117.0 497.0 C 86.4 569.0, 348.9 699.1, 379.5 771.1" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="steps" data-to="q3" d="M 492.0 719.0 C 492.0 743.5, 601.5 752.8, 601.5 777.2" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="steps" data-to="thmon" d="M 474.0 719.0 C 474.0 741.0, 415.5 749.1, 415.5 771.1" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="swf" data-to="c2" d="M 457.2 284.0 C 457.2 306.9, 278.0 315.6, 278.0 338.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="swf" data-to="c3" d="M 500.1 284.0 C 500.1 306.9, 875.0 315.6, 875.0 338.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="swf" data-to="c4" d="M 485.8 284.0 C 485.8 306.9, 689.0 315.6, 689.0 338.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="swf" data-to="c5" d="M 471.5 284.0 C 471.5 306.9, 467.5 315.6, 467.5 338.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="swf" data-to="free" d="M 442.9 284.0 C 442.9 306.9, 107.5 315.6, 107.5 338.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="table" data-to="econ" d="M 451.0 503.0 C 517.1 575.0, 743.1 812.7, 677.0 884.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="table" data-to="econgap" d="M 469.0 503.0 C 469.0 525.0, 664.0 532.6, 664.0 554.6" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm" data-to="contra" d="M 304.0 941.0 C 304.0 965.1, 405.0 974.4, 405.0 998.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thm" data-to="serial" d="M 322.0 941.0 C 322.0 967.7, 572.0 977.8, 572.0 1004.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thmon" data-to="econ" d="M 415.5 833.0 C 415.5 855.0, 659.0 862.7, 659.0 884.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thmon" data-to="splitapp" d="M 397.5 833.0 C 397.5 857.1, 498.0 866.4, 498.0 890.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" data-from="thmon" data-to="thm" d="M 379.5 833.0 C 379.5 857.1, 313.0 866.4, 313.0 890.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="econgap" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 309.5 420.5 309.5 433V438.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="printed" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 668.5 420.5 668.5 433V444.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="q1" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 483.5 420.5 483.5 433V444.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="q2" d="M433.5 317V316C433.5 328.5 653.5 328.5 653.5 341V352.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c2" data-to="split" d="M415.5 317V316C415.5 328.5 479.5 328.5 479.5 341V352.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c3" data-to="c3pair" d="M124.5 317V316C124.5 328.5 280.5 328.5 280.5 341V346.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c3" data-to="econgap" d="M106.5 317V316C106.5 333 197 333 197 350V408C197 420.5 291.5 420.5 291.5 433V438.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c3" data-to="split" d="M142.5 317V316C142.5 328.5 443.5 328.5 443.5 341V353.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c3pair" data-to="printed" d="M289.5 408.7V408C289.5 420.5 632.5 420.5 632.5 433V446.4" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c3pair" data-to="q1" d="M271.5 408.7V408C271.5 420.5 447.5 420.5 447.5 433V446.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c4" data-to="one" d="M821.5 317V316C821.5 328.5 859.5 328.5 859.5 341V352.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c4" data-to="printed" d="M803.5 317V316C803.5 333 772 333 772 350V408C772 420.5 704.5 420.5 704.5 433V446.4" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c4" data-to="q1" d="M803.5 317V316C803.5 333 772 333 772 350V408C772 420.5 501.5 420.5 501.5 433V446.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c5" data-to="econgap" d="M616 317V316C616 333 752 333 752 350V408C752 420.5 327.5 420.5 327.5 433V439.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c5" data-to="printed" d="M616 317V316C616 333 752 333 752 350V408C752 420.5 686.5 420.5 686.5 433V445" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c5" data-to="q3" d="M616 317V316C616 333 752 333 752 350V408C752 425 775 425 775 442V500C775 517 572 517 572 534V580C572 592.5 595 592.5 595 605V617.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c5" data-to="split" d="M598 317V316C598 328.5 497.5 328.5 497.5 341V353.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="c5" data-to="thmon" d="M616 317V316C616 333 752 333 752 350V408C752 425 775 425 775 442V500C775 517 572 517 572 534V580C572 592.5 425 592.5 425 605V611.1" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="free" data-to="printed" d="M270 317V316C270 333 364 333 364 350V408C364 420.5 650.5 420.5 650.5 433V445" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="free" data-to="q1" d="M270 317V316C270 333 364 333 364 350V408C364 420.5 465.5 420.5 465.5 433V444.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="free" data-to="q2" d="M306 317V316C306 328.5 635.5 328.5 635.5 341V352.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="free" data-to="split" d="M288 317V316C288 328.5 461.5 328.5 461.5 341V352.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="free" data-to="table" d="M252 317V316C252 328.5 118.5 328.5 118.5 341V346.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma" data-to="steps" d="M311.5 231V236C311.5 253 45.5 253 45.5 270V316C45.5 333 22 333 22 350V408C22 425 174 425 174 442V500C174 512.5 455.5 512.5 455.5 525V530.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lemma" data-to="table" d="M311.5 231V236C311.5 253 45.5 253 45.5 270V316C45.5 328.5 100.5 328.5 100.5 341V346.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="game" d="M392.5 65V64C392.5 81 457.5 81 457.5 98V144C457.5 156.5 626 156.5 626 169V174.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="game" d="M548.5 65V64C548.5 81 632.5 81 632.5 98V144C632.5 156.5 644 156.5 644 169V175.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="order" data-to="game" d="M395 145V144C395 156.5 608 156.5 608 169V175.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="order" data-to="lemma" d="M359 145V144C359 156.5 311.5 156.5 311.5 169V180.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="order" data-to="swf" d="M377 145V144C377 156.5 463 156.5 463 169V177.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="q1" data-to="steps" d="M474.5 495V500C474.5 512.5 473.5 512.5 473.5 525V530.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="q2" data-to="q3" d="M644.5 403V408C644.5 425 562 425 562 442V500C562 517 552 517 552 534V580C552 592.5 577 592.5 577 605V616.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="q2" data-to="thmon" d="M644.5 403V408C644.5 425 562 425 562 442V500C562 517 552 517 552 534V580C552 592.5 407 592.5 407 605V610.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="steps" data-to="q3" d="M473.5 580.8V580C473.5 592.5 559 592.5 559 605V617.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="steps" data-to="thmon" d="M455.5 580.8V580C455.5 592.5 389 592.5 389 605V611.1" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="swf" data-to="c2" d="M463 234V236C463 248.5 433.5 248.5 433.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="swf" data-to="c3" d="M434.4 234V236C434.4 248.5 124.5 248.5 124.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="swf" data-to="c4" d="M491.6 234V236C491.6 248.5 812.5 248.5 812.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="swf" data-to="c5" d="M477.3 234V236C477.3 248.5 607 248.5 607 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="swf" data-to="free" d="M448.7 234V236C448.7 248.5 279 248.5 279 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="table" data-to="econ" d="M100.5 408.8V408C100.5 425 194 425 194 442V500C194 517 377 517 377 534V580C377 597 304.5 597 304.5 614V672C304.5 684.5 296.5 684.5 296.5 697V702.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="table" data-to="econgap" d="M118.5 408.8V408C118.5 420.5 273.5 420.5 273.5 433V439.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm" data-to="contra" d="M481.5 758.9V764C481.5 776.5 404.5 776.5 404.5 789V794.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm" data-to="serial" d="M499.5 758.9V764C499.5 776.5 555.5 776.5 555.5 789V800.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmon" data-to="econ" d="M389 672.4V672C389 684.5 314.5 684.5 314.5 697V702.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmon" data-to="splitapp" d="M425 672.4V672C425 684.5 659.5 684.5 659.5 697V708.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thmon" data-to="thm" d="M407 673V672C407 684.5 490.5 684.5 490.5 697V708.5" marker-end="url(#bp-arrow)"/>
 </g>
 <g class="bp-nodes">
   <g class="bp-node bp-status-proved" data-node-id="order" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Weak ordering (Proved)">
     <title>Weak ordering — Proved as stated (Arr50.WeakOrdering)</title>
-    <rect class="bp-shape" x="333.0" y="126.0" width="129.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="397.5" y="149.0" fill="#0b3d1a">Weak ordering</text>
+    <rect class="bp-shape" x="312.5" y="98.0" width="129.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="377.0" y="121.0" fill="#0b3d1a">Weak ordering</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="lemma" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Lemma (a)–(f) (Proved)">
     <title>Lemma (a)–(f) — Proved as stated (Arr50.WeakOrdering.P.trans_le)</title>
-    <ellipse class="bp-shape" cx="304.0" cy="257.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="304.0" y="257.0" fill="#0b3d1a">Lemma (a)–(f)</text>
+    <ellipse class="bp-shape" cx="311.5" cy="207.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="311.5" y="207.0" fill="#0b3d1a">Lemma (a)–(f)</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="swf" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Social welfare function (Proved)">
     <title>Social welfare function — Proved as stated (Arr50.SocialWelfareFunction)</title>
-    <rect class="bp-shape" x="403.5" y="231.0" width="136.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="471.5" y="250.0" fill="#0b3d1a">Social welfare</text>
-    <text class="bp-label" x="471.5" y="264.0" fill="#0b3d1a">function</text>
+    <rect class="bp-shape" x="395.0" y="181.0" width="136.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="463.0" y="200.0" fill="#0b3d1a">Social welfare</text>
+    <text class="bp-label" x="463.0" y="214.0" fill="#0b3d1a">function</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="free" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Free alternatives (Proved)">
     <title>Free alternatives — Proved as stated (Arr50.FreeOn)</title>
-    <rect class="bp-shape" x="28.0" y="342.0" width="159.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="107.5" y="365.0" fill="#0b3d1a">Free alternatives</text>
+    <rect class="bp-shape" x="199.5" y="270.0" width="159.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="279.0" y="293.0" fill="#0b3d1a">Free alternatives</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="c2" data-status="fixed" data-kind="definition" tabindex="0" role="button" aria-label="Condition 2 (Fixed)">
     <title>Condition 2 — Proved (corrected / extra hypothesis) (Arr50.PositiveAssociationOn)</title>
-    <rect class="bp-shape" x="215.0" y="342.0" width="126.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="278.0" y="365.0" fill="#5c2b06">Condition 2</text>
+    <rect class="bp-shape" x="370.5" y="270.0" width="126.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="433.5" y="293.0" fill="#5c2b06">Condition 2</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="c3" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Condition 3 (Proved)">
     <title>Condition 3 — Proved as stated (Arr50.Independence)</title>
-    <rect class="bp-shape" x="812.0" y="342.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="875.0" y="365.0" fill="#0b3d1a">Condition 3</text>
+    <rect class="bp-shape" x="61.5" y="270.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="124.5" y="293.0" fill="#0b3d1a">Condition 3</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="c3pair" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Pairwise independence (Proved)">
     <title>Pairwise independence — Proved as stated (Arr50.independence_iff_pairwise)</title>
-    <ellipse class="bp-shape" cx="293.0" cy="473.0" rx="67.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="293.0" y="466.0" fill="#0b3d1a">Pairwise</text>
-    <text class="bp-label" x="293.0" y="480.0" fill="#0b3d1a">independence</text>
+    <ellipse class="bp-shape" cx="280.5" cy="379.0" rx="67.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="280.5" y="372.0" fill="#0b3d1a">Pairwise</text>
+    <text class="bp-label" x="280.5" y="386.0" fill="#0b3d1a">independence</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="c4" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Imposed (Condition 4) (Proved)">
     <title>Imposed (Condition 4) — Proved as stated (Arr50.ImposedOn)</title>
-    <rect class="bp-shape" x="594.0" y="342.0" width="190.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="689.0" y="365.0" fill="#0b3d1a">Imposed (Condition 4)</text>
+    <rect class="bp-shape" x="717.5" y="270.0" width="190.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="293.0" fill="#0b3d1a">Imposed (Condition 4)</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="c5" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Dictator (Condition 5) (Proved)">
     <title>Dictator (Condition 5) — Proved as stated (Arr50.DictatorOn)</title>
-    <rect class="bp-shape" x="369.0" y="342.0" width="197.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="467.5" y="365.0" fill="#0b3d1a">Dictator (Condition 5)</text>
+    <rect class="bp-shape" x="508.5" y="270.0" width="197.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="607.0" y="293.0" fill="#0b3d1a">Dictator (Condition 5)</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="q1" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Consequence 1 (Fixed)">
     <title>Consequence 1 — Proved (corrected / extra hypothesis) (Arr50.consequence1)</title>
-    <ellipse class="bp-shape" cx="274.0" cy="587.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="274.0" y="587.0" fill="#5c2b06">Consequence 1</text>
+    <ellipse class="bp-shape" cx="474.5" cy="471.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="474.5" y="471.0" fill="#5c2b06">Consequence 1</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="q2" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Consequence 2 (Fixed)">
     <title>Consequence 2 — Proved (corrected / extra hypothesis) (Arr50.consequence2)</title>
-    <ellipse class="bp-shape" cx="126.0" cy="473.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="126.0" y="473.0" fill="#5c2b06">Consequence 2</text>
+    <ellipse class="bp-shape" cx="644.5" cy="379.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="644.5" y="379.0" fill="#5c2b06">Consequence 2</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="steps" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Steps (1)–(6) (Proved)">
     <title>Steps (1)–(6) — Proved as stated (Arr50.Prevails.all_pairs)</title>
-    <ellipse class="bp-shape" cx="483.0" cy="695.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="483.0" y="695.0" fill="#0b3d1a">Steps (1)–(6)</text>
+    <ellipse class="bp-shape" cx="464.5" cy="557.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="464.5" y="557.0" fill="#0b3d1a">Steps (1)–(6)</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="q3" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Consequence 3 (Fixed)">
     <title>Consequence 3 — Proved (corrected / extra hypothesis) (Arr50.consequence3)</title>
-    <ellipse class="bp-shape" cx="583.5" cy="803.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="583.5" y="803.0" fill="#5c2b06">Consequence 3</text>
+    <ellipse class="bp-shape" cx="577.0" cy="643.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="577.0" y="643.0" fill="#5c2b06">Consequence 3</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="thmon" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem on a free set (Fixed)">
     <title>Theorem on a free set — Proved (corrected / extra hypothesis) (Arr50.possibility_theorem_on)</title>
-    <ellipse class="bp-shape" cx="397.5" cy="803.0" rx="86.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="397.5" y="796.0" fill="#5c2b06">Theorem on a free</text>
-    <text class="bp-label" x="397.5" y="810.0" fill="#5c2b06">set</text>
+    <ellipse class="bp-shape" cx="407.0" cy="643.0" rx="86.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="407.0" y="636.0" fill="#5c2b06">Theorem on a free</text>
+    <text class="bp-label" x="407.0" y="650.0" fill="#5c2b06">set</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="thm" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Possibility Theorem (Fixed)">
     <title>Possibility Theorem — Proved (corrected / extra hypothesis) (Arr50.possibility_theorem)</title>
-    <ellipse class="bp-shape" cx="313.0" cy="917.0" rx="94.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="313.0" y="917.0" fill="#5c2b06">Possibility Theorem</text>
+    <ellipse class="bp-shape" cx="490.5" cy="735.0" rx="94.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="490.5" y="735.0" fill="#5c2b06">Possibility Theorem</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="contra" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Conditions 1–5 conflict (Fixed)">
     <title>Conditions 1–5 conflict — Proved (corrected / extra hypothesis) (Arr50.no_social_welfare_function)</title>
-    <ellipse class="bp-shape" cx="405.0" cy="1031.0" rx="75.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="405.0" y="1024.0" fill="#5c2b06">Conditions 1–5</text>
-    <text class="bp-label" x="405.0" y="1038.0" fill="#5c2b06">conflict</text>
+    <ellipse class="bp-shape" cx="404.5" cy="827.0" rx="75.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="404.5" y="820.0" fill="#5c2b06">Conditions 1–5</text>
+    <text class="bp-label" x="404.5" y="834.0" fill="#5c2b06">conflict</text>
   </g>
   <g class="bp-node bp-status-counterexample" data-node-id="printed" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem as printed (Counterexample)">
     <title>Theorem as printed — Refuted (counterexample proved) (Arr50.printed_theorem_fails)</title>
-    <ellipse class="bp-shape" cx="464.0" cy="587.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
-    <text class="bp-label" x="464.0" y="587.0" fill="#6b0b22">Theorem as printed</text>
+    <ellipse class="bp-shape" cx="668.5" cy="471.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="668.5" y="471.0" fill="#6b0b22">Theorem as printed</text>
   </g>
   <g class="bp-node bp-status-counterexample" data-node-id="split" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="No global dictator (Counterexample)">
     <title>No global dictator — Refuted (counterexample proved) (Arr50.split_not_dictatorial)</title>
-    <ellipse class="bp-shape" cx="650.0" cy="473.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
-    <text class="bp-label" x="650.0" y="473.0" fill="#6b0b22">No global dictator</text>
+    <ellipse class="bp-shape" cx="470.5" cy="379.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="470.5" y="379.0" fill="#6b0b22">No global dictator</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="table" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Two-commodity example (Proved)">
     <title>Two-commodity example — Proved as stated (Arr50.individualisticLists_freeOn)</title>
-    <ellipse class="bp-shape" cx="460.0" cy="473.0" rx="71.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="460.0" y="466.0" fill="#0b3d1a">Two-commodity</text>
-    <text class="bp-label" x="460.0" y="480.0" fill="#0b3d1a">example</text>
+    <ellipse class="bp-shape" cx="109.5" cy="379.0" rx="71.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="109.5" y="372.0" fill="#0b3d1a">Two-commodity</text>
+    <text class="bp-label" x="109.5" y="386.0" fill="#0b3d1a">example</text>
   </g>
   <g class="bp-node bp-status-counterexample" data-node-id="econgap" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Condition 2 in the example (Counterexample)">
     <title>Condition 2 in the example — Refuted (counterexample proved) (Arr50.mirrorEconomy_no_dictator)</title>
-    <ellipse class="bp-shape" cx="673.0" cy="587.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
-    <text class="bp-label" x="673.0" y="580.0" fill="#6b0b22">Condition 2 in the</text>
-    <text class="bp-label" x="673.0" y="594.0" fill="#6b0b22">example</text>
+    <ellipse class="bp-shape" cx="300.5" cy="471.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="300.5" y="464.0" fill="#6b0b22">Condition 2 in the</text>
+    <text class="bp-label" x="300.5" y="478.0" fill="#6b0b22">example</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="econ" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem for the example (Fixed)">
     <title>Theorem for the example — Proved (corrected / extra hypothesis) (Arr50.economy_possibility_theorem)</title>
-    <ellipse class="bp-shape" cx="668.0" cy="917.0" rx="79.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="668.0" y="910.0" fill="#5c2b06">Theorem for the</text>
-    <text class="bp-label" x="668.0" y="924.0" fill="#5c2b06">example</text>
+    <ellipse class="bp-shape" cx="305.5" cy="735.0" rx="79.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="305.5" y="728.0" fill="#5c2b06">Theorem for the</text>
+    <text class="bp-label" x="305.5" y="742.0" fill="#5c2b06">example</text>
   </g>
   <g class="bp-node bp-status-fixed" data-node-id="one" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="One commodity (Fixed)">
     <title>One commodity — Proved (corrected / extra hypothesis) (Arr50.imposed_of_single_list)</title>
-    <ellipse class="bp-shape" cx="840.0" cy="473.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="840.0" y="473.0" fill="#5c2b06">One commodity</text>
+    <ellipse class="bp-shape" cx="859.5" cy="379.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="859.5" y="379.0" fill="#5c2b06">One commodity</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="serial" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Serial rule (Proved)">
     <title>Serial rule — Proved as stated (Arr50.serial_dictatorial)</title>
-    <ellipse class="bp-shape" cx="572.0" cy="1031.0" rx="64.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="572.0" y="1031.0" fill="#0b3d1a">Serial rule</text>
+    <ellipse class="bp-shape" cx="555.5" cy="827.0" rx="64.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="555.5" y="827.0" fill="#0b3d1a">Serial rule</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="splitapp" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Split rule (Proved)">
     <title>Split rule — Proved as stated (Arr50.split_dictator_exists)</title>
-    <ellipse class="bp-shape" cx="498.0" cy="917.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="498.0" y="917.0" fill="#0b3d1a">Split rule</text>
+    <ellipse class="bp-shape" cx="659.5" cy="735.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="659.5" y="735.0" fill="#0b3d1a">Split rule</text>
   </g>
   <g class="bp-node bp-status-proved" data-node-id="game" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Orderings from a game (Proved)">
     <title>Orderings from a game — Proved as stated (Arr50.isNashEquilibrium_iff_gameOrderings)</title>
-    <ellipse class="bp-shape" cx="650.5" cy="257.0" rx="83.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="650.5" y="250.0" fill="#0b3d1a">Orderings from a</text>
-    <text class="bp-label" x="650.5" y="264.0" fill="#0b3d1a">game</text>
+    <ellipse class="bp-shape" cx="626.0" cy="207.0" rx="83.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="626.0" y="200.0" fill="#0b3d1a">Orderings from a</text>
+    <text class="bp-label" x="626.0" y="214.0" fill="#0b3d1a">game</text>
   </g>
   <g class="bp-node bp-status-out_of_scope" data-node-id="disc" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="Parts I and V (Out of scope)">
     <title>Parts I and V — Not formalized / out of scope</title>
-    <ellipse class="bp-shape" cx="561.5" cy="149.0" rx="71.5" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
-    <text class="bp-label" x="561.5" y="149.0" fill="#475569">Parts I and V</text>
+    <ellipse class="bp-shape" cx="545.0" cy="121.0" rx="71.5" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="545.0" y="121.0" fill="#475569">Parts I and V</text>
   </g>
   <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Strategic game (GameTheoryLib)">
     <title>Strategic game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
-    <rect class="bp-shape" x="325.0" y="24.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="393.0" y="47.0" fill="#321963">Strategic game</text>
+    <rect class="bp-shape" x="324.5" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="392.5" y="41.0" fill="#321963">Strategic game</text>
   </g>
   <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Nash equilibrium (GameTheoryLib)">
     <title>Nash equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
-    <rect class="bp-shape" x="489.0" y="24.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="565.0" y="47.0" fill="#321963">Nash equilibrium</text>
+    <rect class="bp-shape" x="472.5" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="548.5" y="41.0" fill="#321963">Nash equilibrium</text>
   </g>
 </g>
 </svg>
 </div>
+        <ul hidden><li><a href="#result-1" data-proof="order"><span>Weak ordering</span></a></li><li><a href="#result-2" data-proof="lemma"><span>Lemma (a)–(f)</span></a></li><li><a href="#result-3" data-proof="swf"><span>Social welfare function</span></a></li><li><a href="#result-4" data-proof="free"><span>Free alternatives</span></a></li><li><a href="#result-5" data-proof="c2"><span>Condition 2</span><span class="pill pill-fixed">Corrected</span></a></li><li><a href="#result-6" data-proof="c3"><span>Condition 3</span></a></li><li><a href="#result-7" data-proof="c3pair"><span>Pairwise independence</span></a></li><li><a href="#result-8" data-proof="c4"><span>Imposed (Condition 4)</span></a></li><li><a href="#result-9" data-proof="c5"><span>Dictator (Condition 5)</span></a></li><li><a href="#result-10" data-proof="q1"><span>Consequence 1</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-11" data-proof="q2"><span>Consequence 2</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-12" data-proof="steps"><span>Steps (1)–(6)</span></a></li><li><a href="#result-13" data-proof="q3"><span>Consequence 3</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-14" data-proof="thmon"><span>Theorem on a free set</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-15" data-proof="thm"><span>Possibility Theorem</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-16" data-proof="contra"><span>Conditions 1–5 conflict</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-17" data-proof="printed"><span>Theorem as printed</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-18" data-proof="split"><span>No global dictator</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-19" data-proof="table"><span>Two-commodity example</span></a></li><li><a href="#result-20" data-proof="econgap"><span>Condition 2 in the example</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-21" data-proof="econ"><span>Theorem for the example</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-22" data-proof="one"><span>One commodity</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-23" data-proof="serial"><span>Serial rule</span></a></li><li><a href="#result-24" data-proof="splitapp"><span>Split rule</span></a></li><li><a href="#result-25" data-proof="game"><span>Orderings from a game</span></a></li><li><a href="#result-26" data-proof="disc"><span>Parts I and V</span><span class="pill pill-out_of_scope">Out of scope</span></a></li></ul>
+      </div>
+      <div class="pc-proof" id="pc-proof" role="region" aria-labelledby="pc-title" hidden>
+        <div class="pc-bar">
+          <h3 id="pc-title" tabindex="-1"></h3>
+          <button type="button" class="top-btn" id="pc-close">Close ✕</button>
         </div>
+        <div class="pc-tools">
+          <button type="button" class="top-btn" id="pc-more" hidden></button>
+          <button type="button" class="top-btn" id="pc-unfold" aria-pressed="false">Show Lean</button>
+        </div>
+        <div class="pc-figure" id="pc-figure"></div>
       </div>
-    </section>
-
-    <section id="paper-map">
-      <h2>Paper-to-Lean Result Map</h2>
-      <div style="overflow-x:auto">
-        <table class="map-table">
-          <thead><tr><th>Paper result</th><th>Status</th><th>Lean declaration</th><th>Summary</th></tr></thead>
-          <tbody><tr id="result-1">
-      <td><button type="button" class="row-node-btn" data-open-node="order">Weak ordering</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L46" target="_blank" rel="noopener"><code>Arr50.WeakOrdering</code></a></td>
-      <td>A total and transitive relation $R$ on the alternatives (Axioms I and II).</td>
-    </tr>
-<tr id="result-2">
-      <td><button type="button" class="row-node-btn" data-open-node="lemma">Lemma (a)–(f)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L85" target="_blank" rel="noopener"><code>Arr50.WeakOrdering.P.trans_le</code></a></td>
-      <td>Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file.</td>
-    </tr>
-<tr id="result-3">
-      <td><button type="button" class="row-node-btn" data-open-node="swf">Social welfare function</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L161" target="_blank" rel="noopener"><code>Arr50.SocialWelfareFunction</code></a></td>
-      <td>Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings.</td>
-    </tr>
-<tr id="result-4">
-      <td><button type="button" class="row-node-btn" data-open-node="free">Free alternatives</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L167" target="_blank" rel="noopener"><code>Arr50.FreeOn</code></a></td>
-      <td>The individuals can order the alternatives of $S$ in any way.</td>
-    </tr>
-<tr id="result-5">
-      <td><button type="button" class="row-node-btn" data-open-node="c2">Condition 2</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L178" target="_blank" rel="noopener"><code>Arr50.PositiveAssociationOn</code></a></td>
-      <td>Positive association, read on a set $S$. The printed condition is the case of all alternatives.</td>
-    </tr>
-<tr id="result-6">
-      <td><button type="button" class="row-node-btn" data-open-node="c3">Condition 3</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L191" target="_blank" rel="noopener"><code>Arr50.Independence</code></a></td>
-      <td>Independence of irrelevant alternatives, stated with choice sets as in the paper.</td>
-    </tr>
-<tr id="result-7">
-      <td><button type="button" class="row-node-btn" data-open-node="c3pair">Pairwise independence</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L343" target="_blank" rel="noopener"><code>Arr50.independence_iff_pairwise</code></a></td>
-      <td>Condition 3 is equivalent to its version for pairs, which the paper uses in every proof.</td>
-    </tr>
-<tr id="result-8">
-      <td><button type="button" class="row-node-btn" data-open-node="c4">Imposed (Condition 4)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L200" target="_blank" rel="noopener"><code>Arr50.ImposedOn</code></a></td>
-      <td>Definition 4, on a set $S$. Condition 4 is the negation.</td>
-    </tr>
-<tr id="result-9">
-      <td><button type="button" class="row-node-btn" data-open-node="c5">Dictator (Condition 5)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L212" target="_blank" rel="noopener"><code>Arr50.DictatorOn</code></a></td>
-      <td>Definition 5, on a set $S$. Condition 5 says that there is no dictator.</td>
-    </tr>
-<tr id="result-10">
-      <td><button type="button" class="row-node-btn" data-open-node="q1">Consequence 1</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L421" target="_blank" rel="noopener"><code>Arr50.consequence1</code></a></td>
-      <td>Unanimous strict preference is followed. Condition 2 is read on the free set $S$.</td>
-    </tr>
-<tr id="result-11">
-      <td><button type="button" class="row-node-btn" data-open-node="q2">Consequence 2</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L457" target="_blank" rel="noopener"><code>Arr50.consequence2</code></a></td>
-      <td>If a coalition prevails against the opposition of all others, it always prevails. <span class="finding-links">See <a href="#erratum-coalitions">Finding 6</a>.</span></td>
-    </tr>
-<tr id="result-12">
-      <td><button type="button" class="row-node-btn" data-open-node="steps">Steps (1)–(6)</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L502" target="_blank" rel="noopener"><code>Arr50.Prevails.all_pairs</code></a></td>
-      <td>A coalition that prevails for one pair prevails for every pair of $S$.</td>
-    </tr>
-<tr id="result-13">
-      <td><button type="button" class="row-node-btn" data-open-node="q3">Consequence 3</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L572" target="_blank" rel="noopener"><code>Arr50.consequence3</code></a></td>
-      <td>Two individuals with opposite preferences: society is indifferent, or someone is a dictator.</td>
-    </tr>
-<tr id="result-14">
-      <td><button type="button" class="row-node-btn" data-open-node="thmon">Theorem on a free set</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L600" target="_blank" rel="noopener"><code>Arr50.possibility_theorem_on</code></a></td>
-      <td>Corrected form: Condition 2 is read on the free set, and so is the conclusion.</td>
-    </tr>
-<tr id="result-15">
-      <td><button type="button" class="row-node-btn" data-open-node="thm">Possibility Theorem</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L668" target="_blank" rel="noopener"><code>Arr50.possibility_theorem</code></a></td>
-      <td>Corrected form: every list of orderings is admissible. Any finite number of individuals. <span class="finding-links">See <a href="#erratum-any-number">Finding 5</a>.</span></td>
-    </tr>
-<tr id="result-16">
-      <td><button type="button" class="row-node-btn" data-open-node="contra">Conditions 1–5 conflict</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L677" target="_blank" rel="noopener"><code>Arr50.no_social_welfare_function</code></a></td>
-      <td>No social welfare function defined for all lists satisfies all the conditions.</td>
-    </tr>
-<tr id="result-17">
-      <td><button type="button" class="row-node-btn" data-open-node="printed">Theorem as printed</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L785" target="_blank" rel="noopener"><code>Arr50.printed_theorem_fails</code></a></td>
-      <td>False when only some of the alternatives can be ordered freely. <span class="finding-links">See <a href="#erratum-free-triple">Finding 1</a>.</span></td>
-    </tr>
-<tr id="result-18">
-      <td><button type="button" class="row-node-btn" data-open-node="split">No global dictator</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L883" target="_blank" rel="noopener"><code>Arr50.split_not_dictatorial</code></a></td>
-      <td>A dictator on the free alternatives need not be a dictator over all alternatives. <span class="finding-links">See <a href="#erratum-local-dictator">Finding 2</a>.</span></td>
-    </tr>
-<tr id="result-19">
-      <td><button type="button" class="row-node-btn" data-open-node="table">Two-commodity example</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L912" target="_blank" rel="noopener"><code>Arr50.individualisticLists_freeOn</code></a></td>
-      <td>Under the individualistic assumptions, the three tabulated distributions can be ordered freely.</td>
-    </tr>
-<tr id="result-20">
-      <td><button type="button" class="row-node-btn" data-open-node="econgap">Condition 2 in the example</button></td>
-      <td><span class="pill pill-counterexample">Counterexample</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1016" target="_blank" rel="noopener"><code>Arr50.mirrorEconomy_no_dictator</code></a></td>
-      <td>With Condition 2 over all distributions, the argument does not reach the example. <span class="finding-links">See <a href="#erratum-economy">Finding 3</a>.</span></td>
-    </tr>
-<tr id="result-21">
-      <td><button type="button" class="row-node-btn" data-open-node="econ">Theorem for the example</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1116" target="_blank" rel="noopener"><code>Arr50.economy_possibility_theorem</code></a></td>
-      <td>With Condition 2 on the table, the function is imposed or dictatorial on the table.</td>
-    </tr>
-<tr id="result-22">
-      <td><button type="button" class="row-node-btn" data-open-node="one">One commodity</button></td>
-      <td><span class="pill pill-fixed">Fixed</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1049" target="_blank" rel="noopener"><code>Arr50.imposed_of_single_list</code></a></td>
-      <td>With a single admissible list, every function is imposed in the sense of Definition 4. <span class="finding-links">See <a href="#erratum-one-commodity">Finding 4</a>.</span></td>
-    </tr>
-<tr id="result-23">
-      <td><button type="button" class="row-node-btn" data-open-node="serial">Serial rule</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener"><code>Arr50.serial_dictatorial</code></a></td>
-      <td>The theorem applied to a concrete rule: its hypotheses hold together.</td>
-    </tr>
-<tr id="result-24">
-      <td><button type="button" class="row-node-btn" data-open-node="splitapp">Split rule</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1105" target="_blank" rel="noopener"><code>Arr50.split_dictator_exists</code></a></td>
-      <td>The theorem on a free set applied to a rule with a restricted domain.</td>
-    </tr>
-<tr id="result-25">
-      <td><button type="button" class="row-node-btn" data-open-node="game">Orderings from a game</button></td>
-      <td><span class="pill pill-proved">Proved</span></td>
-      <td><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L241" target="_blank" rel="noopener"><code>Arr50.isNashEquilibrium_iff_gameOrderings</code></a></td>
-      <td>Link with the library: the players of a game order the action profiles by payoff.</td>
-    </tr>
-<tr id="result-26">
-      <td><button type="button" class="row-node-btn" data-open-node="disc">Parts I and V</button></td>
-      <td><span class="pill pill-out_of_scope">Out of scope</span></td>
-      <td>—</td>
-      <td>Voting paradox, rank-order voting, and the discussion of welfare economics.</td>
-    </tr></tbody>
-        </table>
-      </div>
+      <template id="pc-foundations"><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.StrategicGame" data-rests="[]">
+        <header><strong>Strategic game</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">Players, actions, and a payoff for each player at each action profile.</div>
+      </div><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-rests="[]">
+        <header><strong>Nash equilibrium</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">No player gains from a unilateral deviation.</div>
+      </div></template>
     </section>
 
     <section id="errata">
@@ -735,7 +614,7 @@
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">Possibility Theorem, p. 342; proof of Consequence 1, p. 340</span>
-        <a class="erratum-back" href="#result-17">Table entry: Theorem as printed</a>
+        <a class="erratum-back" href="#result-17">Result: Theorem as printed</a>
         <h3>Finding 1: Three free alternatives are not enough</h3>
       </header>
       <div class="erratum-grid">
@@ -744,7 +623,7 @@
           <p>If at least three alternatives can be ordered freely by the members of society, then every social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.</p>
         </div>
         <div class="erratum-col">
-          <h4>Machine-checked counterexample</h4>
+          <h4>Counterexample</h4>
           <p>Take two copies of three alternatives. Each individual orders the three alternatives in any way, repeats the ordering on the second copy, and puts one copy entirely above the other. Society takes the opposite of the ordering of individual 1. No alternative can rise alone, so Condition 2 holds trivially. Condition 3 holds, and no pair is imposed. The failing claim is that some individual $i$ satisfies $xP_iy\Rightarrow xPy$: when both individuals prefer $x$ to $y$ in the first copy, society has $yPx$.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L785" target="_blank" rel="noopener" title="Arr50.printed_theorem_fails"><code>Arr50.printed_theorem_fails</code></a></p>
         </div>
@@ -771,7 +650,7 @@ theorem mirror_against_all :
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">Possibility Theorem, p. 342; Definition 5, p. 339; remark on more alternatives, p. 336</span>
-        <a class="erratum-back" href="#result-18">Table entry: No global dictator</a>
+        <a class="erratum-back" href="#result-18">Result: No global dictator</a>
         <h3>Finding 2: The dictator rules only over the free alternatives</h3>
       </header>
       <div class="erratum-grid">
@@ -780,7 +659,7 @@ theorem mirror_against_all :
           <p>A function that satisfies the conditions is dictatorial, which by Definition 5 concerns all alternatives. An impossibility for three alternatives is said to carry over a fortiori to more.</p>
         </div>
         <div class="erratum-col">
-          <h4>Machine-checked counterexample</h4>
+          <h4>Counterexample</h4>
           <p>Each individual orders three alternatives freely and puts a fourth one, $w$, above or below all of them. Individual 1 ranks the three for society, and individual 2 places $w$. Conditions 1–4 hold. The failing claim is Definition 5 for all pairs: individual 1 can have $xP_1w$ while $wPx$, and individual 2 can have $xP_2y$ while $yPx$.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L883" target="_blank" rel="noopener" title="Arr50.split_not_dictatorial"><code>Arr50.split_not_dictatorial</code></a></p>
         </div>
@@ -805,7 +684,7 @@ theorem split_dictatorOn : DictatorOn split regular 0</code></pre></div>
       <header class="erratum-head">
         <span class="pill tag-counter">Counterexample proved</span>
         <span class="erratum-ref">Part IV, Section 1, pp. 339–340; Part V, Section 2, p. 343</span>
-        <a class="erratum-back" href="#result-20">Table entry: Condition 2 in the example</a>
+        <a class="erratum-back" href="#result-20">Result: Condition 2 in the example</a>
         <h3>Finding 3: Condition 2 is empty in the two-commodity example</h3>
       </header>
       <div class="erratum-grid">
@@ -814,7 +693,7 @@ theorem split_dictatorOn : DictatorOn split regular 0</code></pre></div>
           <p>Under the individualistic assumptions the three tabulated distributions can be ordered freely, so the theorem applies, and no satisfactory social welfare function exists with more than one commodity.</p>
         </div>
         <div class="erratum-col">
-          <h4>Machine-checked counterexample</h4>
+          <h4>Counterexample</h4>
           <p>Let society take the opposite of the ordering of individual 1. Conditions 1–3 hold, and no pair of tabulated distributions is imposed. The failing claim is that some $i$ satisfies $xP_iy\Rightarrow xPy$ on the table: if both individuals prefer the first distribution to the second, society prefers the second.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1016" target="_blank" rel="noopener" title="Arr50.mirrorEconomy_no_dictator"><code>Arr50.mirrorEconomy_no_dictator</code></a></p>
         </div>
@@ -841,7 +720,7 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
       <header class="erratum-head">
         <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">Part V, Section 3, p. 344</span>
-        <a class="erratum-back" href="#result-22">Table entry: One commodity</a>
+        <a class="erratum-back" href="#result-22">Result: One commodity</a>
         <h3>Finding 4: With one commodity, Condition 4 fails</h3>
       </header>
       <div class="erratum-grid">
@@ -874,7 +753,7 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
       <header class="erratum-head">
         <span class="pill tag-omitted">Routine case completed</span>
         <span class="erratum-ref">Part III, Section 1, p. 336; Possibility Theorem, p. 342</span>
-        <a class="erratum-back" href="#result-15">Table entry: Possibility Theorem</a>
+        <a class="erratum-back" href="#result-15">Result: Possibility Theorem</a>
         <h3>Finding 5: Any finite number of individuals</h3>
       </header>
       <div class="erratum-grid">
@@ -908,7 +787,7 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
       <header class="erratum-head">
         <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
         <span class="erratum-ref">Consequence 2, pp. 340–341</span>
-        <a class="erratum-back" href="#result-11">Table entry: Consequence 2</a>
+        <a class="erratum-back" href="#result-11">Result: Consequence 2</a>
         <h3>Finding 6: Consequence 2 for coalitions</h3>
       </header>
       <div class="erratum-grid">
@@ -917,7 +796,7 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
           <p>If the will of individual 1 prevails against the opposition of individual 2 for some pair, then individual 1 prevails for that pair whatever individual 2 thinks.</p>
         </div>
         <div class="erratum-col">
-          <h4>Stronger result proved in Lean</h4>
+          <h4>Stronger result</h4>
           <p>The same argument works for any coalition in a society of any size, finite or not. It uses only Condition 2 on the free set.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L457" target="_blank" rel="noopener" title="Arr50.consequence2"><code>Arr50.consequence2</code></a></p>
         </div>
@@ -938,6 +817,242 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
       </div>
     </details>
     </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>All results</h2>
+      <div class="pc-list">
+      <article class="pc-card pc-proved" id="result-1" data-card="order" data-rests="[]">
+        <header><h3>Weak ordering</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">$xRy$ says that $x$ is preferred or indifferent to $y$. Any two alternatives are comparable, and $R$ is transitive. Strict preference $xPy$ means not $yRx$. Indifference $xIy$ means $xRy$ and $yRx$.</div>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-25" data-proof="game" data-to="game">Orderings from a game</a> <a class="pc-link" href="#result-2" data-proof="lemma" data-to="lemma">Lemma (a)–(f)</a> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.WeakOrdering">Arr50.WeakOrdering</code></summary><pre tabindex="0"><code>structure WeakOrdering (X : Type u_1) : Type u_1 where
+  R : X → X → Prop
+  total : ∀ (x y : X), R x y ∨ R y x
+  trans : ∀ (x y z : X), R x y → R y z → R x z</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L46" target="_blank" rel="noopener">Arr50.lean:46 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-2" data-card="lemma" data-rests="[&quot;order&quot;]">
+        <header><h3>Lemma (a)–(f)</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">$xRx$. If $xPy$, then $xRy$. $P$ and $I$ are transitive. Either $xRy$ or $yPx$. If $xPy$ and $yRz$, then $xPz$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="order" data-to="order">Weak ordering</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-12" data-proof="steps" data-to="steps">Steps (1)–(6)</a> <a class="pc-link" href="#result-19" data-proof="table" data-to="table">Two-commodity example</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.WeakOrdering.P.trans_le">trans_le</code></summary><pre tabindex="0"><code>theorem trans_le {X : Type*} {r : WeakOrdering X} {x y z : X}
+  (hxy : r.P x y) (hyz : r.R y z) : r.P x z</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L85" target="_blank" rel="noopener">Arr50.lean:85 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-3" data-card="swf" data-rests="[&quot;order&quot;]">
+        <header><h3>Social welfare function</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">Let $D$ be the set of admissible lists $(R_i)_{i\in N}$. A social welfare function gives a social ordering $R$ for each list in $D$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="order" data-to="order">Weak ordering</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-6" data-proof="c3" data-to="c3">Condition 3</a> <a class="pc-link" href="#result-8" data-proof="c4" data-to="c4">Imposed (Condition 4)</a> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.SocialWelfareFunction">Arr50.SocialWelfareFunction</code></summary><pre tabindex="0"><code>def SocialWelfareFunction {N : Type u_1} {X : Type u_2}
+  (D : Set (Profile N X)) : Type (max u_1 u_2) :=
+  ↑D → WeakOrdering X</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L161" target="_blank" rel="noopener">Arr50.lean:161 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-4" data-card="free" data-rests="[&quot;swf&quot;]">
+        <header><h3>Free alternatives</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">For every list of orderings, some admissible list agrees with it on $S$. The admissible lists may be restricted outside $S$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-17" data-proof="printed" data-to="printed">Theorem as printed</a> <a class="pc-link" href="#result-10" data-proof="q1" data-to="q1">Consequence 1</a> <a class="pc-link" href="#result-11" data-proof="q2" data-to="q2">Consequence 2</a> <a class="pc-link" href="#result-18" data-proof="split" data-to="split">No global dictator</a> <a class="pc-link" href="#result-19" data-proof="table" data-to="table">Two-commodity example</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.FreeOn">Arr50.FreeOn</code></summary><pre tabindex="0"><code>def FreeOn {N : Type*} {X : Type*} (D : Set (Profile N X))
+  (S : Set X) : Prop :=
+  ∀ (q : Profile N X), ∃ p ∈ D, ∀ (i : N), ∀ x ∈ S, ∀ y ∈ S, (p i).R x y ↔ (q i).R x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L167" target="_blank" rel="noopener">Arr50.lean:167 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-5" data-card="c2" data-rests="[&quot;swf&quot;]">
+        <header><h3>Condition 2</h3><span class="pill pill-fixed">Corrected</span></header>
+        <div class="pc-statement">Suppose that, on $S$, the alternative $x$ rises or does not fall for every individual, and nothing else changes. If society preferred $x$ to $y\in S$ before, it still does.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-20" data-proof="econgap" data-to="econgap">Condition 2 in the example</a> <a class="pc-link" href="#result-17" data-proof="printed" data-to="printed">Theorem as printed</a> <a class="pc-link" href="#result-10" data-proof="q1" data-to="q1">Consequence 1</a> <a class="pc-link" href="#result-11" data-proof="q2" data-to="q2">Consequence 2</a> <a class="pc-link" href="#result-18" data-proof="split" data-to="split">No global dictator</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.PositiveAssociationOn">Arr50.PositiveAssociationOn</code></summary><pre tabindex="0"><code>def PositiveAssociationOn {N : Type*} {X : Type*}
+  {D : Set (Profile N X)} (F : SocialWelfareFunction D) (S : Set X) : Prop :=
+  ∀ (p p&#39; : ↑D),
+    ∀ x ∈ S,
+      (∀ (i : N), WeakOrdering.RisesOn S x (↑p i) (↑p&#39; i)) →
+        ∀ y ∈ S, (F p).P x y → (F p&#39;).P x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L178" target="_blank" rel="noopener">Arr50.lean:178 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-6" data-card="c3" data-rests="[&quot;swf&quot;]">
+        <header><h3>Condition 3</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">If two admissible lists agree on a set $A$, then society chooses the same best alternatives from $A$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-7" data-proof="c3pair" data-to="c3pair">Pairwise independence</a> <a class="pc-link" href="#result-20" data-proof="econgap" data-to="econgap">Condition 2 in the example</a> <a class="pc-link" href="#result-18" data-proof="split" data-to="split">No global dictator</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.Independence">Arr50.Independence</code></summary><pre tabindex="0"><code>def Independence {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  (F : SocialWelfareFunction D) : Prop :=
+  ∀ (A : Set X) (p p&#39; : ↑D),
+    (∀ (i : N), ∀ x ∈ A, ∀ y ∈ A, (↑p i).R x y ↔ (↑p&#39; i).R x y) →
+      (F p).choice A = (F p&#39;).choice A</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L191" target="_blank" rel="noopener">Arr50.lean:191 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-7" data-card="c3pair" data-rests="[&quot;c3&quot;]">
+        <header><h3>Pairwise independence</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Condition 3 holds exactly when the social ranking of $x$ and $y$ depends only on how each individual ranks $x$ and $y$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-6" data-proof="c3" data-to="c3">Condition 3</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-17" data-proof="printed" data-to="printed">Theorem as printed</a> <a class="pc-link" href="#result-10" data-proof="q1" data-to="q1">Consequence 1</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.independence_iff_pairwise">Arr50.independence_iff_pairwise</code></summary><pre tabindex="0"><code>theorem independence_iff_pairwise {N : Type*} {X : Type*}
+  {D : Set (Profile N X)} {F : SocialWelfareFunction D} :
+  Independence F ↔
+    ∀ (x y : X) (p p&#39; : ↑D),
+      (∀ (i : N), ((↑p i).R x y ↔ (↑p&#39; i).R x y) ∧ ((↑p i).R y x ↔ (↑p&#39; i).R y x)) →
+        ((F p).R x y ↔ (F p&#39;).R x y)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L343" target="_blank" rel="noopener">Arr50.lean:343 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-8" data-card="c4" data-rests="[&quot;swf&quot;]">
+        <header><h3>Imposed (Condition 4)</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">$F$ is imposed on $S$ if some distinct $x,y\in S$ satisfy $xRy$ for every admissible list.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-22" data-proof="one" data-to="one">One commodity</a> <a class="pc-link" href="#result-17" data-proof="printed" data-to="printed">Theorem as printed</a> <a class="pc-link" href="#result-10" data-proof="q1" data-to="q1">Consequence 1</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.ImposedOn">Arr50.ImposedOn</code></summary><pre tabindex="0"><code>def ImposedOn {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  (F : SocialWelfareFunction D) (S : Set X) : Prop :=
+  ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ ∀ (p : ↑D), (F p).R x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L200" target="_blank" rel="noopener">Arr50.lean:200 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-9" data-card="c5" data-rests="[&quot;swf&quot;]">
+        <header><h3>Dictator (Condition 5)</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">Individual $i$ is a dictator on $S$ if $xP_iy$ implies $xPy$ for all $x,y\in S$ and every admissible list.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="swf" data-to="swf">Social welfare function</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-20" data-proof="econgap" data-to="econgap">Condition 2 in the example</a> <a class="pc-link" href="#result-17" data-proof="printed" data-to="printed">Theorem as printed</a> <a class="pc-link" href="#result-13" data-proof="q3" data-to="q3">Consequence 3</a> <a class="pc-link" href="#result-18" data-proof="split" data-to="split">No global dictator</a> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.DictatorOn">Arr50.DictatorOn</code></summary><pre tabindex="0"><code>def DictatorOn {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  (F : SocialWelfareFunction D) (S : Set X) (i : N) : Prop :=
+  ∀ x ∈ S, ∀ y ∈ S, ∀ (p : ↑D), (↑p i).P x y → (F p).P x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L212" target="_blank" rel="noopener">Arr50.lean:212 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-10" data-card="q1" data-rests="[&quot;c2&quot;,&quot;c3pair&quot;,&quot;c4&quot;,&quot;free&quot;]">
+        <header><h3>Consequence 1</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">Let $S$ be free, let Condition 2 hold on $S$, let Condition 3 hold, and let $F$ not be imposed on $S$. For distinct $x,y\in S$, if $xP_iy$ for every $i$, then $xPy$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-7" data-proof="c3pair" data-to="c3pair">Pairwise independence</a> <a class="pc-link" href="#result-8" data-proof="c4" data-to="c4">Imposed (Condition 4)</a> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-12" data-proof="steps" data-to="steps">Steps (1)–(6)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.consequence1">Arr50.consequence1</code></summary><pre tabindex="0"><code>theorem consequence1 {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  {F : SocialWelfareFunction D} {S : Set X} {x y : X} (hD : FreeOn D S)
+  (h2 : PositiveAssociationOn F S) (h3 : Independence F) (h4 : ¬ImposedOn F S)
+  (hx : x ∈ S) (hy : y ∈ S) (hne : x ≠ y) (p : ↑D) (hp : ∀ (i : N), (↑p i).P x y) :
+  (F p).P x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L421" target="_blank" rel="noopener">Arr50.lean:421 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-11" data-card="q2" data-rests="[&quot;c2&quot;,&quot;free&quot;]">
+        <header><h3>Consequence 2</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">Let $S$ be free and let Condition 2 hold on $S$. Suppose $xPy$ holds each time $V$ prefers $x$ to $y$ and everyone else prefers $y$ to $x$. Then $xPy$ holds each time $V$ prefers $x$ to $y$. The paper has $V=\{1\}$.</div>
+        <p class="pc-finding"><strong>Strengthening:</strong> <a href="#erratum-coalitions">Consequence 2 for coalitions</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-13" data-proof="q3" data-to="q3">Consequence 3</a> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.consequence2">Arr50.consequence2</code></summary><pre tabindex="0"><code>theorem consequence2 {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  {F : SocialWelfareFunction D} {S : Set X} {x y : X} (hD : FreeOn D S)
+  (h2 : PositiveAssociationOn F S) (hx : x ∈ S) (hy : y ∈ S) (hne : x ≠ y) {V : Set N}
+  (hV : Prevails F V x y) (p : ↑D) (hp : ∀ i ∈ V, (↑p i).P x y) : (F p).P x y</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L457" target="_blank" rel="noopener">Arr50.lean:457 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-12" data-card="steps" data-rests="[&quot;lemma&quot;,&quot;q1&quot;]">
+        <header><h3>Steps (1)–(6)</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let $S$ be free with at least three alternatives, with Condition 2 on $S$, Condition 3, and $F$ not imposed on $S$. If $V$ prevails for one pair of distinct alternatives of $S$ when all others are opposed, then it does so for every such pair.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="lemma" data-to="lemma">Lemma (a)–(f)</a> <a class="pc-link" href="#result-10" data-proof="q1" data-to="q1">Consequence 1</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-13" data-proof="q3" data-to="q3">Consequence 3</a> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.Prevails.all_pairs">all_pairs</code></summary><pre tabindex="0"><code>theorem all_pairs {N : Type*} {X : Type*} {D : Set (Profile N X)}
+  {F : SocialWelfareFunction D} {S : Set X} {x y : X} (hS : 3 ≤ S.encard)
+  (hD : FreeOn D S) (h2 : PositiveAssociationOn F S) (h3 : Independence F)
+  (h4 : ¬ImposedOn F S) {V : Set N} (hx : x ∈ S) (hy : y ∈ S) (hne : x ≠ y)
+  (hV : Prevails F V x y) {a b : X} (ha : a ∈ S) (hb : b ∈ S) (hab : a ≠ b) :
+  Prevails F V a b</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L502" target="_blank" rel="noopener">Arr50.lean:502 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-13" data-card="q3" data-rests="[&quot;c5&quot;,&quot;q2&quot;,&quot;steps&quot;]">
+        <header><h3>Consequence 3</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">There are two individuals. Under the assumptions of steps (1)–(6), if $xP_1y$, $yP_2x$ and not $xIy$ for some admissible list, then one individual is a dictator on $S$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-11" data-proof="q2" data-to="q2">Consequence 2</a> <a class="pc-link" href="#result-12" data-proof="steps" data-to="steps">Steps (1)–(6)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.consequence3">Arr50.consequence3</code></summary><pre tabindex="0"><code>theorem consequence3 {X : Type*} {D : Set (Profile (Fin 2) X)}
+  {F : SocialWelfareFunction D} {S : Set X} {x y : X} (hS : 3 ≤ S.encard)
+  (hD : FreeOn D S) (h2 : PositiveAssociationOn F S) (h3 : Independence F)
+  (h4 : ¬ImposedOn F S) (hx : x ∈ S) (hy : y ∈ S) (p : ↑D) (hp0 : (↑p 0).P x y)
+  (hp1 : (↑p 1).P y x) (hI : ¬(F p).I x y) : ∃ i, DictatorOn F S i</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L572" target="_blank" rel="noopener">Arr50.lean:572 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-14" data-card="thmon" data-rests="[&quot;c5&quot;,&quot;q2&quot;,&quot;steps&quot;]">
+        <header><h3>Theorem on a free set</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">Let $N$ be finite and let $S$ contain at least three alternatives that can be ordered freely. If Condition 2 holds on $S$ and Condition 3 holds, then $F$ is imposed on $S$ or some individual is a dictator on $S$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-11" data-proof="q2" data-to="q2">Consequence 2</a> <a class="pc-link" href="#result-12" data-proof="steps" data-to="steps">Steps (1)–(6)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-21" data-proof="econ" data-to="econ">Theorem for the example</a> <a class="pc-link" href="#result-24" data-proof="splitapp" data-to="splitapp">Split rule</a> <a class="pc-link" href="#result-15" data-proof="thm" data-to="thm">Possibility Theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.possibility_theorem_on">Arr50.possibility_theorem_on</code></summary><pre tabindex="0"><code>theorem possibility_theorem_on {N : Type*} {X : Type*} [Finite N]
+  {D : Set (Profile N X)} (F : SocialWelfareFunction D) {S : Set X} (hS : 3 ≤ S.encard)
+  (hD : FreeOn D S) (h2 : PositiveAssociationOn F S) (h3 : Independence F) :
+  ImposedOn F S ∨ ∃ i, DictatorOn F S i</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L600" target="_blank" rel="noopener">Arr50.lean:600 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-15" data-card="thm" data-rests="[&quot;thmon&quot;]">
+        <header><h3>Possibility Theorem</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">Let there be at least three alternatives and finitely many individuals, and let every list of individual orderings be admissible. A social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.</div>
+        <p class="pc-finding"><strong>Routine case:</strong> <a href="#erratum-any-number">Any finite number of individuals</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-16" data-proof="contra" data-to="contra">Conditions 1–5 conflict</a> <a class="pc-link" href="#result-23" data-proof="serial" data-to="serial">Serial rule</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.possibility_theorem">Arr50.possibility_theorem</code></summary><pre tabindex="0"><code>theorem possibility_theorem {N : Type*} {X : Type*} [Finite N]
+  (F : SocialWelfareFunction Set.univ) (hX : 3 ≤ ENat.card X) (h2 : PositiveAssociation F)
+  (h3 : Independence F) : Imposed F ∨ Dictatorial F</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L668" target="_blank" rel="noopener">Arr50.lean:668 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-16" data-card="contra" data-rests="[&quot;thm&quot;]">
+        <header><h3>Conditions 1–5 conflict</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">With at least three alternatives and finitely many individuals, no function defined for every list of orderings satisfies Conditions 2 and 3 and is neither imposed nor dictatorial.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-15" data-proof="thm" data-to="thm">Possibility Theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.no_social_welfare_function">Arr50.no_social_welfare_function</code></summary><pre tabindex="0"><code>theorem no_social_welfare_function {N : Type*} {X : Type*} [Finite N]
+  (hX : 3 ≤ ENat.card X) :
+  ¬∃ F, PositiveAssociation F ∧ Independence F ∧ ¬Imposed F ∧ ¬Dictatorial F</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L677" target="_blank" rel="noopener">Arr50.lean:677 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-17" data-card="printed" data-rests="[&quot;c2&quot;,&quot;c3pair&quot;,&quot;c4&quot;,&quot;c5&quot;,&quot;free&quot;]">
+        <header><h3>Theorem as printed</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">The printed theorem asks only that at least three alternatives can be ordered freely. With six alternatives, three of them free, some function satisfies Conditions 1–4 and has no dictator.</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-free-triple">Three free alternatives are not enough</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-7" data-proof="c3pair" data-to="c3pair">Pairwise independence</a> <a class="pc-link" href="#result-8" data-proof="c4" data-to="c4">Imposed (Condition 4)</a> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.printed_theorem_fails">Arr50.printed_theorem_fails</code></summary><pre tabindex="0"><code>theorem printed_theorem_fails : ¬PrintedTheorem</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L785" target="_blank" rel="noopener">Arr50.lean:785 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-18" data-card="split" data-rests="[&quot;c2&quot;,&quot;c3&quot;,&quot;c5&quot;,&quot;free&quot;]">
+        <header><h3>No global dictator</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">Individual 1 ranks three free alternatives and individual 2 places a fourth one above or below them. Condition 2 holds on every set, Condition 3 holds, and the rule is not imposed. Nobody is a dictator over the four alternatives.</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-local-dictator">The dictator rules only over the free alternatives</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-6" data-proof="c3" data-to="c3">Condition 3</a> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.split_not_dictatorial">Arr50.split_not_dictatorial</code></summary><pre tabindex="0"><code>theorem split_not_dictatorial : ¬Dictatorial split</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L883" target="_blank" rel="noopener">Arr50.lean:883 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-19" data-card="table" data-rests="[&quot;free&quot;,&quot;lemma&quot;]">
+        <header><h3>Two-commodity example</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Each individual cares only about the own bundle and prefers larger bundles. The distributions $((5,1),(5,9))$, $((4,2),(6,8))$ and $((3,3),(7,7))$ can still be ordered in any way by each individual.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-4" data-proof="free" data-to="free">Free alternatives</a> <a class="pc-link" href="#result-2" data-proof="lemma" data-to="lemma">Lemma (a)–(f)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-21" data-proof="econ" data-to="econ">Theorem for the example</a> <a class="pc-link" href="#result-20" data-proof="econgap" data-to="econgap">Condition 2 in the example</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.individualisticLists_freeOn">Arr50.individualisticLists_freeOn</code></summary><pre tabindex="0"><code>theorem individualisticLists_freeOn : FreeOn individualisticLists (Set.range table)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L912" target="_blank" rel="noopener">Arr50.lean:912 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-20" data-card="econgap" data-rests="[&quot;c2&quot;,&quot;c3&quot;,&quot;c5&quot;,&quot;table&quot;]">
+        <header><h3>Condition 2 in the example</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">In the two-commodity example, the opposite of the ordering of individual 1 satisfies Conditions 1–3 and is not imposed on the three tabulated distributions. Nobody is a dictator on them.</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-economy">Condition 2 is empty in the two-commodity example</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="c2" data-to="c2">Condition 2</a> <a class="pc-link" href="#result-6" data-proof="c3" data-to="c3">Condition 3</a> <a class="pc-link" href="#result-9" data-proof="c5" data-to="c5">Dictator (Condition 5)</a> <a class="pc-link" href="#result-19" data-proof="table" data-to="table">Two-commodity example</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.mirrorEconomy_no_dictator">Arr50.mirrorEconomy_no_dictator</code></summary><pre tabindex="0"><code>theorem mirrorEconomy_no_dictator : ¬∃ i, DictatorOn mirrorEconomy (Set.range table) i</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1016" target="_blank" rel="noopener">Arr50.lean:1016 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-21" data-card="econ" data-rests="[&quot;table&quot;,&quot;thmon&quot;]">
+        <header><h3>Theorem for the example</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">In the two-commodity example, if Condition 2 holds on the three tabulated distributions and Condition 3 holds, then $F$ is imposed on them or some individual is a dictator on them.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-19" data-proof="table" data-to="table">Two-commodity example</a> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.economy_possibility_theorem">Arr50.economy_possibility_theorem</code></summary><pre tabindex="0"><code>theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLists)
+  (h2 : PositiveAssociationOn F (Set.range table)) (h3 : Independence F) :
+  ImposedOn F (Set.range table) ∨ ∃ i, DictatorOn F (Set.range table) i</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1116" target="_blank" rel="noopener">Arr50.lean:1116 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-22" data-card="one" data-rests="[&quot;c4&quot;]">
+        <header><h3>One commodity</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">If only one list of orderings is admissible and there are two distinct alternatives, then $F$ is imposed.</div>
+        <p class="pc-finding"><strong>Discrepancy:</strong> <a href="#erratum-one-commodity">With one commodity, Condition 4 fails</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-8" data-proof="c4" data-to="c4">Imposed (Condition 4)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.imposed_of_single_list">Arr50.imposed_of_single_list</code></summary><pre tabindex="0"><code>theorem imposed_of_single_list {N : Type*} {X : Type*}
+  {D : Set (Profile N X)} [Subsingleton ↑D] (F : SocialWelfareFunction D) {x y : X}
+  (hne : x ≠ y) : Imposed F</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1049" target="_blank" rel="noopener">Arr50.lean:1049 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-23" data-card="serial" data-rests="[&quot;thm&quot;]">
+        <header><h3>Serial rule</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Two individuals rank three alternatives. Society follows individual 1, and individual 2 breaks ties. This rule satisfies Conditions 1–4, so by the theorem it is dictatorial.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-15" data-proof="thm" data-to="thm">Possibility Theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.serial_dictatorial">Arr50.serial_dictatorial</code></summary><pre tabindex="0"><code>theorem serial_dictatorial : Dictatorial serial</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener">Arr50.lean:1099 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-24" data-card="splitapp" data-rests="[&quot;thmon&quot;]">
+        <header><h3>Split rule</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For the rule where individual 2 places the fourth alternative, the theorem gives a dictator on the three free alternatives.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-14" data-proof="thmon" data-to="thmon">Theorem on a free set</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.split_dictator_exists">Arr50.split_dictator_exists</code></summary><pre tabindex="0"><code>theorem split_dictator_exists : ∃ i, DictatorOn split regular i</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1105" target="_blank" rel="noopener">Arr50.lean:1105 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-25" data-card="game" data-rests="[&quot;lib:GameTheoryLib.StrategicGame&quot;,&quot;lib:GameTheoryLib.StrategicGame.IsNashEquilibrium&quot;,&quot;order&quot;]">
+        <header><h3>Orderings from a game</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">A profile $s$ is a Nash equilibrium exactly when each player ranks $s$ at least as high as every profile reached by a unilateral deviation.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.StrategicGame" href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener">Strategic game</a> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener">Nash equilibrium</a> <a class="pc-link" href="#result-1" data-proof="order" data-to="order">Weak ordering</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Arr50.isNashEquilibrium_iff_gameOrderings">Arr50.isNashEquilibrium_iff_gameOrderings</code></summary><pre tabindex="0"><code>theorem isNashEquilibrium_iff_gameOrderings {N : Type*} {U : Type*}
+  [LinearOrder U] [DecidableEq N] (G : StrategicGame N U) (s : G.Profile) :
+  G.IsNashEquilibrium s ↔
+    ∀ (i : N) (a : G.strategy i), (gameOrderings G i).R s (StrategicGame.deviate s i a)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L241" target="_blank" rel="noopener">Arr50.lean:241 ↗</a></details>
+      </article>
+      <article class="pc-card pc-out_of_scope" id="result-26" data-card="disc" data-rests="[]">
+        <header><h3>Parts I and V</h3><span class="pill pill-out_of_scope">Out of scope</span></header>
+        <div class="pc-statement">The examples of Part I, the rank-order example of Part III, and the informal discussion of Part V are not formalized.</div>
+      </article>
+      </div>
     </section>
 
     <section id="modeling-scope">
@@ -979,17 +1094,15 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
       </div>
       <div class="scope-grid">
         <div class="scope-box scope-yes">
-          <h3>Machine-checked by Lean 4</h3>
-          <ul>
-            <li>Every proved theorem follows logically from the formalized definitions with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
-            <li>Every counterexample is a constructive, kernel-verified refutation of the formalized claim.</li>
-            <li>All dependency edges and library foundations match the compiled Lean environment.</li>
-          </ul>
+          <h3>Lean axiom check · Verified</h3>
+          <p>InspectPaper.lean · 25/25 in-scope results have axiom lists.
+            The check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+            It rejects <code>sorryAx</code>.</p>
         </div>
         <div class="scope-box scope-no">
           <h3>What Lean does not automatically check</h3>
           <ul>
-            <li>Whether the Lean definitions faithfully capture the paper’s informal mathematical prose or economic interpretation (audited via the Blind LaTeX Audit below).</li>
+            <li>Whether the authors’ summaries, classifications, suggested corrections and curated graph edges accurately represent the paper and the proofs.</li>
             <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
             <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
           </ul>
@@ -999,7 +1112,7 @@ theorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLi
 
     <section id="blind-audit">
       <h2>Blind LaTeX Audit (Technical Appendix)</h2>
-      <p class="protocol-note"><strong>Audit protocol:</strong> Sections 1–6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <p class="protocol-note"><strong>Audit protocol:</strong> Sections 1–6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.</p>
       <details class="audit-details">
         <summary>
           <span>Expand full Blind LaTeX Audit ▾</span>
@@ -1150,7 +1263,7 @@ $$</div>
       <h2>Verification, Provenance &amp; Reproducibility</h2>
       <div class="prov-card">
         <h3>Audit Provenance &amp; AI Disclosure</h3>
-        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published version, Journal of Political Economy 58(4), 328–346, August 1950 (scanned PDF)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener" title="Arr50.serial_dictatorial"><code>Arr50.serial_dictatorial</code> ↗</a> — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.</dd></div><div><dt>Errata / author status</dt><dd>Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published version, Journal of Political Economy 58(4), 328–346, August 1950 (scanned PDF)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099" target="_blank" rel="noopener" title="Arr50.serial_dictatorial"><code>Arr50.serial_dictatorial</code> ↗</a> <span class="pill pill-proved" title="compiled · standard axioms · applies paper result">Verified</span> — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.</dd></div><div><dt>Errata / author status</dt><dd>Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
       </div>
       <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
       <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame"><code>GameTheoryLib.StrategicGame</code> ↗</a>
@@ -1162,50 +1275,79 @@ $$</div>
     </span></div>
       <details class="axiom-details">
         <summary>
-          <span>View verbatim <code>#print axioms</code> audit (25 declarations) ▾</span>
-          <span class="pill pill-proved">Machine-extracted via InspectPaper.lean</span>
+          <span>View axiom evidence · InspectPaper.lean ▾</span>
+          <span class="pill pill-proved">Verified</span>
         </summary>
-        <pre><code>&#39;Arr50.WeakOrdering&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.WeakOrdering.P.trans_le&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.SocialWelfareFunction&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.FreeOn&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.PositiveAssociationOn&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.Independence&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.independence_iff_pairwise&#39; depends on axioms: [Quot.sound, propext]
-&#39;Arr50.ImposedOn&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.DictatorOn&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
-&#39;Arr50.consequence1&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.consequence2&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.Prevails.all_pairs&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.consequence3&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.possibility_theorem_on&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.possibility_theorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.no_social_welfare_function&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.printed_theorem_fails&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.split_not_dictatorial&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.individualisticLists_freeOn&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.mirrorEconomy_no_dictator&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.economy_possibility_theorem&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.imposed_of_single_list&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.serial_dictatorial&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.split_dictator_exists&#39; depends on axioms: [Classical.choice, Quot.sound, propext]
-&#39;Arr50.isNashEquilibrium_iff_gameOrderings&#39; depends on axioms: [propext]</code></pre>
+        <pre><code>Arr50.WeakOrdering — []
+Arr50.WeakOrdering.P.trans_le — []
+Arr50.SocialWelfareFunction — []
+Arr50.FreeOn — []
+Arr50.PositiveAssociationOn — []
+Arr50.Independence — []
+Arr50.independence_iff_pairwise — [Quot.sound, propext]
+Arr50.ImposedOn — []
+Arr50.DictatorOn — []
+Arr50.consequence1 — [Classical.choice, Quot.sound, propext]
+Arr50.consequence2 — [Classical.choice, Quot.sound, propext]
+Arr50.Prevails.all_pairs — [Classical.choice, Quot.sound, propext]
+Arr50.consequence3 — [Classical.choice, Quot.sound, propext]
+Arr50.possibility_theorem_on — [Classical.choice, Quot.sound, propext]
+Arr50.possibility_theorem — [Classical.choice, Quot.sound, propext]
+Arr50.no_social_welfare_function — [Classical.choice, Quot.sound, propext]
+Arr50.printed_theorem_fails — [Classical.choice, Quot.sound, propext]
+Arr50.split_not_dictatorial — [Classical.choice, Quot.sound, propext]
+Arr50.individualisticLists_freeOn — [Classical.choice, Quot.sound, propext]
+Arr50.mirrorEconomy_no_dictator — [Classical.choice, Quot.sound, propext]
+Arr50.economy_possibility_theorem — [Classical.choice, Quot.sound, propext]
+Arr50.imposed_of_single_list — [Classical.choice, Quot.sound, propext]
+Arr50.serial_dictatorial — [Classical.choice, Quot.sound, propext]
+Arr50.split_dictator_exists — [Classical.choice, Quot.sound, propext]
+Arr50.isNashEquilibrium_iff_gameOrderings — [propext]</code></pre>
       </details>
       <div class="repro-box">
         <div class="repro-head">
           <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib d32707d1)</span>
           <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
         </div>
         <pre><code>lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       </div>
     </section>
 
     <section id="references">
-      <h2>References</h2>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+        <h2 style="margin:0;border:0;padding-bottom:6px">References</h2>
+        <button type="button" class="top-btn" data-copy="@article{arrow1950,
+  author  = {Kenneth J. Arrow},
+  title   = {{A Difficulty in the Concept of Social Welfare}},
+  journal = {Journal of Political Economy},
+  volume  = {58},
+  number  = {4},
+  pages   = {328--346},
+  year    = {1950},
+  doi     = {10.1086/256963},
+}
+
+@software{arrow1950lean,
+  author  = {Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor},
+  title   = {{Lean 4 formalization of ``A Difficulty in the Concept of Social Welfare&#39;&#39;}},
+  year    = {2026},
+  url     = {https://github.com/GameTheoryLib/papers},
+  license = {Apache-2.0},
+}
+
+@software{gametheorylib2026,
+  author  = {Hassan Munif and Anthony Couthures and Vineeth Varma and Samson Lasaulce},
+  title   = {{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://gametheorylib.org},
+  doi     = {10.5281/zenodo.25460552},
+}">Copy BibTeX</button>
+      </div>
       <ol class="references">
         <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit d32707d1, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
         <li id="ref-paper"><span>[2]</span><span>Kenneth J. Arrow. A Difficulty in the Concept of Social Welfare. <em>Journal of Political Economy</em> 58(4), 328–346, 1950. <a href="https://doi.org/10.1086/256963" target="_blank" rel="noopener">doi:10.1086/256963</a>.</span></li>
@@ -1214,43 +1356,8 @@ lake env lean Check.lean    # print axioms of headline theorems</code></pre>
     </section>
   </main>
 
-  <dialog class="bp-modal" id="bp-modal">
-    <div class="modal-head">
-      <h3 id="modal-title"></h3>
-      <button type="button" class="modal-close" id="modal-close">✕</button>
-    </div>
-    <div class="modal-body" id="modal-body"></div>
-  </dialog>
-
   <script>
   (() => {
-    const DATA = {"nodes":{"order":{"id":"order","label":"Weak ordering","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.WeakOrdering","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L46","sourceLabel":"papers/Arr50/Arr50.lean:46","blueprintUrl":null,"summary":"A total and transitive relation $R$ on the alternatives (Axioms I and II).","statement":"$xRy$ says that $x$ is preferred or indifferent to $y$. Any two alternatives are comparable, and $R$ is transitive. Strict preference $xPy$ means not $yRx$. Indifference $xIy$ means $xRy$ and $yRx$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["game","lemma","swf"],"isLibrary":false},"lemma":{"id":"lemma","label":"Lemma (a)–(f)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.WeakOrdering.P.trans_le","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L85","sourceLabel":"papers/Arr50/Arr50.lean:85","blueprintUrl":null,"summary":"Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file.","statement":"$xRx$. If $xPy$, then $xRy$. $P$ and $I$ are transitive. Either $xRy$ or $yPx$. If $xPy$ and $yRz$, then $xPz$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["order"],"succs":["steps","table"],"isLibrary":false},"swf":{"id":"swf","label":"Social welfare function","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.SocialWelfareFunction","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L161","sourceLabel":"papers/Arr50/Arr50.lean:161","blueprintUrl":null,"summary":"Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings.","statement":"Let $D$ be the set of admissible lists $(R_i)_{i\\in N}$. A social welfare function gives a social ordering $R$ for each list in $D$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["order"],"succs":["c2","c3","c4","c5","free"],"isLibrary":false},"free":{"id":"free","label":"Free alternatives","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.FreeOn","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L167","sourceLabel":"papers/Arr50/Arr50.lean:167","blueprintUrl":null,"summary":"The individuals can order the alternatives of $S$ in any way.","statement":"For every list of orderings, some admissible list agrees with it on $S$. The admissible lists may be restricted outside $S$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["swf"],"succs":["printed","q1","q2","split","table"],"isLibrary":false},"c2":{"id":"c2","label":"Condition 2","kind":"definition","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.PositiveAssociationOn","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L178","sourceLabel":"papers/Arr50/Arr50.lean:178","blueprintUrl":null,"summary":"Positive association, read on a set $S$. The printed condition is the case of all alternatives.","statement":"Suppose that, on $S$, the alternative $x$ rises or does not fall for every individual, and nothing else changes. If society preferred $x$ to $y\\in S$ before, it still does.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["swf"],"succs":["econgap","printed","q1","q2","split"],"isLibrary":false},"c3":{"id":"c3","label":"Condition 3","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.Independence","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L191","sourceLabel":"papers/Arr50/Arr50.lean:191","blueprintUrl":null,"summary":"Independence of irrelevant alternatives, stated with choice sets as in the paper.","statement":"If two admissible lists agree on a set $A$, then society chooses the same best alternatives from $A$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["swf"],"succs":["c3pair","econgap","split"],"isLibrary":false},"c3pair":{"id":"c3pair","label":"Pairwise independence","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.independence_iff_pairwise","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L343","sourceLabel":"papers/Arr50/Arr50.lean:343","blueprintUrl":null,"summary":"Condition 3 is equivalent to its version for pairs, which the paper uses in every proof.","statement":"Condition 3 holds exactly when the social ranking of $x$ and $y$ depends only on how each individual ranks $x$ and $y$.","axioms":["Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c3"],"succs":["printed","q1"],"isLibrary":false},"c4":{"id":"c4","label":"Imposed (Condition 4)","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.ImposedOn","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L200","sourceLabel":"papers/Arr50/Arr50.lean:200","blueprintUrl":null,"summary":"Definition 4, on a set $S$. Condition 4 is the negation.","statement":"$F$ is imposed on $S$ if some distinct $x,y\\in S$ satisfy $xRy$ for every admissible list.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["swf"],"succs":["one","printed","q1"],"isLibrary":false},"c5":{"id":"c5","label":"Dictator (Condition 5)","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.DictatorOn","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L212","sourceLabel":"papers/Arr50/Arr50.lean:212","blueprintUrl":null,"summary":"Definition 5, on a set $S$. Condition 5 says that there is no dictator.","statement":"Individual $i$ is a dictator on $S$ if $xP_iy$ implies $xPy$ for all $x,y\\in S$ and every admissible list.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["swf"],"succs":["econgap","printed","q3","split","thmon"],"isLibrary":false},"q1":{"id":"q1","label":"Consequence 1","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.consequence1","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L421","sourceLabel":"papers/Arr50/Arr50.lean:421","blueprintUrl":null,"summary":"Unanimous strict preference is followed. Condition 2 is read on the free set $S$.","statement":"Let $S$ be free, let Condition 2 hold on $S$, let Condition 3 hold, and let $F$ not be imposed on $S$. For distinct $x,y\\in S$, if $xP_iy$ for every $i$, then $xPy$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c2","c3pair","c4","free"],"succs":["steps"],"isLibrary":false},"q2":{"id":"q2","label":"Consequence 2","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.consequence2","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L457","sourceLabel":"papers/Arr50/Arr50.lean:457","blueprintUrl":null,"summary":"If a coalition prevails against the opposition of all others, it always prevails.","statement":"Let $S$ be free and let Condition 2 hold on $S$. Suppose $xPy$ holds each time $V$ prefers $x$ to $y$ and everyone else prefers $y$ to $x$. Then $xPy$ holds each time $V$ prefers $x$ to $y$. The paper has $V=\\{1\\}$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["coalitions"],"preds":["c2","free"],"succs":["q3","thmon"],"isLibrary":false},"steps":{"id":"steps","label":"Steps (1)–(6)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.Prevails.all_pairs","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L502","sourceLabel":"papers/Arr50/Arr50.lean:502","blueprintUrl":null,"summary":"A coalition that prevails for one pair prevails for every pair of $S$.","statement":"Let $S$ be free with at least three alternatives, with Condition 2 on $S$, Condition 3, and $F$ not imposed on $S$. If $V$ prevails for one pair of distinct alternatives of $S$ when all others are opposed, then it does so for every such pair.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma","q1"],"succs":["q3","thmon"],"isLibrary":false},"q3":{"id":"q3","label":"Consequence 3","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.consequence3","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L572","sourceLabel":"papers/Arr50/Arr50.lean:572","blueprintUrl":null,"summary":"Two individuals with opposite preferences: society is indifferent, or someone is a dictator.","statement":"There are two individuals. Under the assumptions of steps (1)–(6), if $xP_1y$, $yP_2x$ and not $xIy$ for some admissible list, then one individual is a dictator on $S$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c5","q2","steps"],"succs":[],"isLibrary":false},"thmon":{"id":"thmon","label":"Theorem on a free set","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.possibility_theorem_on","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L600","sourceLabel":"papers/Arr50/Arr50.lean:600","blueprintUrl":null,"summary":"Corrected form: Condition 2 is read on the free set, and so is the conclusion.","statement":"Let $N$ be finite and let $S$ contain at least three alternatives that can be ordered freely. If Condition 2 holds on $S$ and Condition 3 holds, then $F$ is imposed on $S$ or some individual is a dictator on $S$.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["c5","q2","steps"],"succs":["econ","splitapp","thm"],"isLibrary":false},"thm":{"id":"thm","label":"Possibility Theorem","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.possibility_theorem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L668","sourceLabel":"papers/Arr50/Arr50.lean:668","blueprintUrl":null,"summary":"Corrected form: every list of orderings is admissible. Any finite number of individuals.","statement":"Let there be at least three alternatives and finitely many individuals, and let every list of individual orderings be admissible. A social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["any-number"],"preds":["thmon"],"succs":["contra","serial"],"isLibrary":false},"contra":{"id":"contra","label":"Conditions 1–5 conflict","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.no_social_welfare_function","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L677","sourceLabel":"papers/Arr50/Arr50.lean:677","blueprintUrl":null,"summary":"No social welfare function defined for all lists satisfies all the conditions.","statement":"With at least three alternatives and finitely many individuals, no function defined for every list of orderings satisfies Conditions 2 and 3 and is neither imposed nor dictatorial.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thm"],"succs":[],"isLibrary":false},"printed":{"id":"printed","label":"Theorem as printed","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Arr50.printed_theorem_fails","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L785","sourceLabel":"papers/Arr50/Arr50.lean:785","blueprintUrl":null,"summary":"False when only some of the alternatives can be ordered freely.","statement":"The printed theorem asks only that at least three alternatives can be ordered freely. With six alternatives, three of them free, some function satisfies Conditions 1–4 and has no dictator.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["free-triple"],"preds":["c2","c3pair","c4","c5","free"],"succs":[],"isLibrary":false},"split":{"id":"split","label":"No global dictator","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Arr50.split_not_dictatorial","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L883","sourceLabel":"papers/Arr50/Arr50.lean:883","blueprintUrl":null,"summary":"A dictator on the free alternatives need not be a dictator over all alternatives.","statement":"Individual 1 ranks three free alternatives and individual 2 places a fourth one above or below them. Condition 2 holds on every set, Condition 3 holds, and the rule is not imposed. Nobody is a dictator over the four alternatives.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["local-dictator"],"preds":["c2","c3","c5","free"],"succs":[],"isLibrary":false},"table":{"id":"table","label":"Two-commodity example","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.individualisticLists_freeOn","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L912","sourceLabel":"papers/Arr50/Arr50.lean:912","blueprintUrl":null,"summary":"Under the individualistic assumptions, the three tabulated distributions can be ordered freely.","statement":"Each individual cares only about the own bundle and prefers larger bundles. The distributions $((5,1),(5,9))$, $((4,2),(6,8))$ and $((3,3),(7,7))$ can still be ordered in any way by each individual.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["free","lemma"],"succs":["econ","econgap"],"isLibrary":false},"econgap":{"id":"econgap","label":"Condition 2 in the example","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"Arr50.mirrorEconomy_no_dictator","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1016","sourceLabel":"papers/Arr50/Arr50.lean:1016","blueprintUrl":null,"summary":"With Condition 2 over all distributions, the argument does not reach the example.","statement":"In the two-commodity example, the opposite of the ordering of individual 1 satisfies Conditions 1–3 and is not imposed on the three tabulated distributions. Nobody is a dictator on them.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["economy"],"preds":["c2","c3","c5","table"],"succs":[],"isLibrary":false},"econ":{"id":"econ","label":"Theorem for the example","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.economy_possibility_theorem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1116","sourceLabel":"papers/Arr50/Arr50.lean:1116","blueprintUrl":null,"summary":"With Condition 2 on the table, the function is imposed or dictatorial on the table.","statement":"In the two-commodity example, if Condition 2 holds on the three tabulated distributions and Condition 3 holds, then $F$ is imposed on them or some individual is a dictator on them.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["table","thmon"],"succs":[],"isLibrary":false},"one":{"id":"one","label":"One commodity","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"Arr50.imposed_of_single_list","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1049","sourceLabel":"papers/Arr50/Arr50.lean:1049","blueprintUrl":null,"summary":"With a single admissible list, every function is imposed in the sense of Definition 4.","statement":"If only one list of orderings is admissible and there are two distinct alternatives, then $F$ is imposed.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":["one-commodity"],"preds":["c4"],"succs":[],"isLibrary":false},"serial":{"id":"serial","label":"Serial rule","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.serial_dictatorial","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099","sourceLabel":"papers/Arr50/Arr50.lean:1099","blueprintUrl":null,"summary":"The theorem applied to a concrete rule: its hypotheses hold together.","statement":"Two individuals rank three alternatives. Society follows individual 1, and individual 2 breaks ties. This rule satisfies Conditions 1–4, so by the theorem it is dictatorial.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thm"],"succs":[],"isLibrary":false},"splitapp":{"id":"splitapp","label":"Split rule","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.split_dictator_exists","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1105","sourceLabel":"papers/Arr50/Arr50.lean:1105","blueprintUrl":null,"summary":"The theorem on a free set applied to a rule with a restricted domain.","statement":"For the rule where individual 2 places the fourth alternative, the theorem gives a dictator on the three free alternatives.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["thmon"],"succs":[],"isLibrary":false},"game":{"id":"game","label":"Orderings from a game","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"Arr50.isNashEquilibrium_iff_gameOrderings","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L241","sourceLabel":"papers/Arr50/Arr50.lean:241","blueprintUrl":null,"summary":"Link with the library: the players of a game order the action profiles by payoff.","statement":"A profile $s$ is a Nash equilibrium exactly when each player ranks $s$ at least as high as every profile reached by a unilateral deviation.","axioms":["propext"],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame","lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","order"],"succs":[],"isLibrary":false},"disc":{"id":"disc","label":"Parts I and V","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"Voting paradox, rank-order voting, and the discussion of welfare economics.","statement":"The examples of Part I, the rank-order example of Part III, and the informal discussion of Part V are not formalized.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame":{"id":"lib:GameTheoryLib.StrategicGame","label":"Strategic game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"Players, actions, and a payoff for each player at each action profile.","statement":"Players, actions, and a payoff for each player at each action profile.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["game"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","label":"Nash equilibrium","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html","summary":"No player gains from a unilateral deviation.","statement":"No player gains from a unilateral deviation.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["game"],"isLibrary":true}},"errata":{"free-triple":{"id":"free-triple","kind":"counterexample","title":"Three free alternatives are not enough","paperRef":"Possibility Theorem, p. 342; proof of Consequence 1, p. 340","resultId":"printed","leanDecl":"Arr50.printed_theorem_fails","file":"papers/Arr50/Arr50.lean","line":785,"printed":"If at least three alternatives can be ordered freely by the members of society, then every social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.","issue":"The proof treats the case of exactly three alternatives. With more alternatives, the admissible lists may be restricted on the others. Condition 2 compares two admissible lists that differ only in the position of one alternative, and there may be none. Then Consequence 1 fails. J. H. Blau gave a counterexample to the theorem in 1957 (Econometrica 25(2), 302–313).","counterexample":"Take two copies of three alternatives. Each individual orders the three alternatives in any way, repeats the ordering on the second copy, and puts one copy entirely above the other. Society takes the opposite of the ordering of individual 1. No alternative can rise alone, so Condition 2 holds trivially. Condition 3 holds, and no pair is imposed. The failing claim is that some individual $i$ satisfies $xP_iy\\Rightarrow xPy$: when both individuals prefer $x$ to $y$ in the first copy, society has $yPx$.","latexFix":"Either assume that every list of orderings of all alternatives is admissible, or let $S$ be the set of free alternatives, state Condition 2 for the orderings restricted to $S$, and conclude that the function is imposed on $S$ or that some individual is a dictator on $S$.","leanSnippet":"theorem printed_theorem_fails : ¬ PrintedTheorem\n\ntheorem mirror_against_all :\n    ∃ x ∈ firstCopy, ∃ y ∈ firstCopy, ∃ p : mirrorLists,\n      (∀ i, (p.1 i).P x y) ∧ (mirror p).P y x"},"local-dictator":{"id":"local-dictator","kind":"counterexample","title":"The dictator rules only over the free alternatives","paperRef":"Possibility Theorem, p. 342; Definition 5, p. 339; remark on more alternatives, p. 336","resultId":"split","leanDecl":"Arr50.split_not_dictatorial","file":"papers/Arr50/Arr50.lean","line":883,"printed":"A function that satisfies the conditions is dictatorial, which by Definition 5 concerns all alternatives. An impossibility for three alternatives is said to carry over a fortiori to more.","issue":"Even when Condition 2 holds on every set of alternatives, the argument gives a dictator only on the alternatives that can be ordered freely.","counterexample":"Each individual orders three alternatives freely and puts a fourth one, $w$, above or below all of them. Individual 1 ranks the three for society, and individual 2 places $w$. Conditions 1–4 hold. The failing claim is Definition 5 for all pairs: individual 1 can have $xP_1w$ while $wPx$, and individual 2 can have $xP_2y$ while $yPx$.","latexFix":"Replace “dictatorial” by “dictatorial on the set of alternatives that can be ordered freely”.","leanSnippet":"theorem split_not_dictatorial : ¬ Dictatorial split\n\ntheorem split_dictatorOn : DictatorOn split regular 0"},"economy":{"id":"economy","kind":"counterexample","title":"Condition 2 is empty in the two-commodity example","paperRef":"Part IV, Section 1, pp. 339–340; Part V, Section 2, p. 343","resultId":"econgap","leanDecl":"Arr50.mirrorEconomy_no_dictator","file":"papers/Arr50/Arr50.lean","line":1016,"printed":"Under the individualistic assumptions the three tabulated distributions can be ordered freely, so the theorem applies, and no satisfactory social welfare function exists with more than one commodity.","issue":"Each distribution is tied with every other one that gives the individual the same bundle. So no distribution can rise alone, and Condition 2 over all distributions says nothing. Condition 4 over all distributions cannot hold either, because the individuals always agree on some pairs. The paper notes on p. 338 that Condition 4 is needed only on three alternatives.","counterexample":"Let society take the opposite of the ordering of individual 1. Conditions 1–3 hold, and no pair of tabulated distributions is imposed. The failing claim is that some $i$ satisfies $xP_iy\\Rightarrow xPy$ on the table: if both individuals prefer the first distribution to the second, society prefers the second.","latexFix":"State Conditions 2 and 4 for the three tabulated distributions only. Then the function is imposed or dictatorial on them.","leanSnippet":"theorem mirrorEconomy_no_dictator : ¬ ∃ i, DictatorOn mirrorEconomy (range table) i\n\ntheorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLists)\n    (h2 : PositiveAssociationOn F (range table)) (h3 : Independence F) :\n    ImposedOn F (range table) ∨ ∃ i, DictatorOn F (range table) i"},"one-commodity":{"id":"one-commodity","kind":"fixed","title":"With one commodity, Condition 4 fails","paperRef":"Part V, Section 3, p. 344","resultId":"one","leanDecl":"Arr50.imposed_of_single_list","file":"papers/Arr50/Arr50.lean","line":1049,"printed":"With one commodity, a social ordering that does not coincide with the ordering of any individual is a social welfare function compatible with all the conditions.","issue":"There is only one admissible list, so the social ranking of each pair is fixed, and the function is imposed in the sense of Definition 4. The paper does call Conditions 2–4 irrelevant in this case.","latexFix":"Replace “compatible with all the conditions” by “compatible with Conditions 1, 2 and 3”, and require for Condition 5 that society reverses or ignores some strict preference of each individual.","leanSnippet":"theorem imposed_of_single_list {D : Set (Profile N X)} [Subsingleton D]\n    (F : SocialWelfareFunction D) {x y : X} (hne : x ≠ y) : Imposed F"},"any-number":{"id":"any-number","kind":"omitted_case","title":"Any finite number of individuals","paperRef":"Part III, Section 1, p. 336; Possibility Theorem, p. 342","resultId":"thm","leanDecl":"Arr50.possibility_theorem","file":"papers/Arr50/Arr50.lean","line":668,"printed":"The proof covers two individuals and three alternatives. The paper says that the results hold for any number of individuals.","issue":"The step from two to any finite number is not proved in the paper. The Lean proof takes a coalition that prevails and splits it: either one member already prevails alone, or the rest prevails. The number of alternatives is any number from three on, possibly infinite.","latexFix":"Add the general proof. If $V$ prevails, pick $i\\in V$ and let $i$ rank $x,y,z$, the rest of $V$ rank $z,x,y$, and the others rank $y,z,x$. Then $xPy$. If $xPz$, then $i$ prevails alone. Otherwise $zPy$, and $V\\setminus\\{i\\}$ prevails.","leanSnippet":"theorem possibility_theorem [Finite N] (F : SocialWelfareFunction (univ : Set (Profile N X)))\n    (hX : 3 ≤ ENat.card X) (h2 : PositiveAssociation F) (h3 : Independence F) :\n    Imposed F ∨ Dictatorial F"},"coalitions":{"id":"coalitions","kind":"strengthening","title":"Consequence 2 for coalitions","paperRef":"Consequence 2, pp. 340–341","resultId":"q2","leanDecl":"Arr50.consequence2","file":"papers/Arr50/Arr50.lean","line":457,"printed":"If the will of individual 1 prevails against the opposition of individual 2 for some pair, then individual 1 prevails for that pair whatever individual 2 thinks.","issue":"The same argument works for any coalition in a society of any size, finite or not. It uses only Condition 2 on the free set.","latexFix":"Replace individual 1 by a coalition $V$ and individual 2 by all individuals outside $V$.","leanSnippet":"theorem consequence2 (hD : FreeOn D S) (h2 : PositiveAssociationOn F S) (hx : x ∈ S) (hy : y ∈ S)\n    (hne : x ≠ y) {V : Set N} (hV : Prevails F V x y) (p : D) (hp : ∀ i ∈ V, (p.1 i).P x y) :\n    (F p).P x y"}}};
-    const stage = document.getElementById('bp-stage');
-    const canvas = document.getElementById('bp-canvas');
-    const modal = document.getElementById('bp-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBody = document.getElementById('modal-body');
-    const nodes = [...document.querySelectorAll('.bp-node')];
-    const edges = [...document.querySelectorAll('.bp-edge')];
-    let scale = 1, fitScale = 1, tx = 0, ty = 0;
-
-    function applyTransform() { canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
-    function fitGraph() {
-      const svg = canvas.querySelector('svg');
-      if (!svg) return;
-      const w = parseFloat(svg.getAttribute('width')) || 800;
-      const h = parseFloat(svg.getAttribute('height')) || 400;
-      const sw = stage.clientWidth - 24, sh = Math.max(340, stage.clientHeight - 24);
-      scale = fitScale = Math.min(1.15, sw / w, sh / h);
-      tx = Math.max(12, (stage.clientWidth - w * scale) / 2);
-      ty = 12;
-      applyTransform();
-    }
-    fitGraph();
-
-    document.getElementById('bp-zoom-in').onclick = () => { scale = Math.min(2.4, scale * 1.18); applyTransform(); };
-    document.getElementById('bp-zoom-out').onclick = () => { scale = Math.max(Math.min(0.35, fitScale), scale / 1.18); applyTransform(); };
-    document.getElementById('bp-fit').onclick = fitGraph;
     document.getElementById('btn-print').onclick = () => window.print();
     const themeEl = document.getElementById('theme');
     if (themeEl) themeEl.onclick = () => {
@@ -1258,74 +1365,6 @@ lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch {}
     };
-
-    let drag = null;
-    stage.addEventListener('pointerdown', e => {
-      if (e.target.closest('.bp-node, .bp-legend')) return;
-      drag = { x: e.clientX - tx, y: e.clientY - ty };
-      stage.classList.add('panning');
-    });
-    window.addEventListener('pointermove', e => {
-      if (!drag) return;
-      tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyTransform();
-    });
-    window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('panning'); });
-
-    function collectCone(startId) {
-      const keep = new Set([startId]);
-      const walk = (id, key) => {
-        for (const nxt of (DATA.nodes[id]?.[key] || [])) {
-          if (!keep.has(nxt)) { keep.add(nxt); walk(nxt, key); }
-        }
-      };
-      walk(startId, 'preds'); walk(startId, 'succs');
-      return keep;
-    }
-
-    function focusNode(id) {
-      const keep = collectCone(id);
-      for (const el of nodes) {
-        const nid = el.dataset.nodeId;
-        el.classList.toggle('is-dimmed', !keep.has(nid));
-        el.classList.toggle('is-selected', nid === id);
-      }
-      for (const el of edges) {
-        const on = keep.has(el.dataset.from) && keep.has(el.dataset.to);
-        el.classList.toggle('is-dimmed', !on);
-        el.classList.toggle('is-focused', on);
-        el.setAttribute('marker-end', on ? 'url(#bp-arrow-accent)' : 'url(#bp-arrow)');
-      }
-    }
-
-    function clearFocus() {
-      for (const el of nodes) el.classList.remove('is-dimmed', 'is-selected');
-      for (const el of edges) {
-        el.classList.remove('is-dimmed', 'is-focused');
-        el.setAttribute('marker-end', 'url(#bp-arrow)');
-      }
-    }
-    document.getElementById('bp-reset').onclick = () => {
-      document.getElementById('bp-search').value = '';
-      document.getElementById('bp-filter').value = 'all';
-      clearFocus();
-    };
-
-    function applyFilter() {
-      const q = document.getElementById('bp-search').value.trim().toLowerCase();
-      const st = document.getElementById('bp-filter').value;
-      if (!q && st === 'all') { clearFocus(); return; }
-      const match = new Set();
-      for (const el of nodes) {
-        const n = DATA.nodes[el.dataset.nodeId];
-        const okSt = st === 'all' || n.status === st;
-        const okQ = !q || (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
-        if (okSt && okQ) match.add(n.id);
-      }
-      for (const el of nodes) el.classList.toggle('is-dimmed', !match.has(el.dataset.nodeId));
-      for (const el of edges) el.classList.toggle('is-dimmed', !(match.has(el.dataset.from) && match.has(el.dataset.to)));
-    }
-    document.getElementById('bp-search').oninput = applyFilter;
-    document.getElementById('bp-filter').onchange = applyFilter;
 
     function typeset(el) {
       if (window.renderMathInElement) {
@@ -1341,71 +1380,329 @@ lake env lean Check.lean    # print axioms of headline theorems</code></pre>
       }
     }
 
-    function escHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
 
-    function fmtStmt(s) {
-      return escHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
-    }
-
-    function openModal(id) {
-      const n = DATA.nodes[id];
-      if (!n) return;
-      modalTitle.textContent = n.label;
-      const axBadge = n.unexpectedAxioms.length
-        ? '<span class="pill pill-counterexample">Unexpected axioms: ' + escHtml(n.unexpectedAxioms.join(', ')) + '</span>'
-        : (n.leanDecl ? '<span class="pill pill-proved">Standard axioms only</span>' : '');
-      const errHtml = n.errataIds.map(eid => {
-        const e = DATA.errata[eid];
-        return e ? '<div class="modal-stmt"><strong>' + escHtml(e.title) + ':</strong> ' + fmtStmt(e.issue) + (e.latexFix ? '<br><em>Fix:</em> ' + fmtStmt(e.latexFix) : '') + '</div>' : '';
-      }).join('');
-      const chips = (ids, label) => ids.length ? '<div><strong>' + label + ':</strong><div class="modal-chips">' +
-        ids.map(cid => '<button type="button" class="modal-chip" data-jump="' + escHtml(cid) + '">' + escHtml(DATA.nodes[cid]?.label || cid) + '</button>').join('') +
-        '</div></div>' : '';
-      modalBody.innerHTML =
-        '<div><span class="pill pill-' + escHtml(n.status) + '">' + escHtml(n.statusLabel) + '</span> ' +
-        '<span class="pill pill-out_of_scope">' + escHtml(n.kind) + '</span> ' + axBadge + '</div>' +
-        '<div class="modal-stmt">' + fmtStmt(n.statement || n.summary) + '</div>' +
-        errHtml +
-        (n.leanDecl ? '<div id="modal-decl"><strong>Lean declaration:</strong> <code>' + escHtml(n.leanDecl) + '</code></div>' : '') +
-        chips(n.preds, 'Uses (prerequisites)') +
-        chips(n.succs, 'Used by') +
-        '<div class="modal-foot"><button type="button" class="modal-chip" id="modal-focus">Focus ancestors &amp; dependents</button></div>';
-      if (n.leanDecl) {
-        const row = document.getElementById('modal-decl');
-        if (n.blueprintUrl) {
-          const bpEl = document.createElement('a');
-          bpEl.href = n.blueprintUrl;
-          bpEl.target = '_blank';
-          bpEl.rel = 'noopener';
-          bpEl.textContent = 'GameTheoryLib Blueprint ↗';
-          row.append(' · ', bpEl);
-        }
-        if (n.sourceUrl) {
-          const linkEl = document.createElement('a');
-          linkEl.href = n.sourceUrl;
-          linkEl.target = '_blank';
-          linkEl.rel = 'noopener';
-          linkEl.textContent = (n.sourceLabel || 'Source') + ' ↗';
-          row.append(' · ', linkEl);
-        }
+    function orderRows(rows, edges) {
+  const rowOf = new Map(rows.flatMap((row, r) => row.map(id => [id, r])))
+  const down = edges.filter(([u, v]) => rowOf.get(u) < rowOf.get(v))
+  const laneKey = (u, r) => 'lane ' + r + ' ' + u
+  const route = (u, v) => {
+    const stops = [u]
+    for (let r = rowOf.get(u) + 1; r < rowOf.get(v); r++) stops.push(laneKey(u, r))
+    return [...stops, v]
+  }
+  let best = rows.map(row => [...row])
+  const lanes = new Set(), above = new Map(), below = new Map()
+  const link = (map, a, b) => map.set(a, (map.get(a) ?? new Set()).add(b))
+  for (const [u, v] of down) {
+    const stops = route(u, v)
+    stops.slice(1).forEach((b, i) => {
+      if (b !== v && !lanes.has(b)) {
+        lanes.add(b)
+        best[rowOf.get(u) + 1 + i].push(b)
       }
-      for (const b of modalBody.querySelectorAll('[data-jump]')) b.onclick = () => openModal(b.dataset.jump);
-      document.getElementById('modal-focus').onclick = () => { focusNode(id); modal.close(); };
-      typeset(modalBody);
-      if (!modal.open) modal.showModal();
+      link(below, stops[i], b)
+      link(above, b, stops[i])
+    })
+  }
+  const places = row => new Map(row.map((id, i) => [id, (i + 0.5) / row.length]))
+  const crossings = order => {
+    let n = 0
+    for (let r = 1; r < order.length; r++) {
+      const at = places(order[r - 1])
+      const ends = order[r].map(id => [...(above.get(id) ?? [])].map(u => at.get(u)))
+      for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
+        for (const a of ends[i]) for (const b of ends[j]) if (a > b) n++
+      }
+    }
+    return n
+  }
+  const order = best.map(row => [...row])
+  let least = Infinity
+  for (let sweep = 0; sweep < 12 && least; sweep++) {
+    const toEnd = sweep % 2 === 0
+    for (let k = 1; k < order.length; k++) {
+      const r = toEnd ? k : order.length - 1 - k
+      const at = places(order[toEnd ? r - 1 : r + 1]), own = places(order[r])
+      const mean = id => {
+        const xs = [...((toEnd ? above : below).get(id) ?? [])].map(x => at.get(x))
+        return xs.length ? xs.reduce((a, b) => a + b) / xs.length : own.get(id)
+      }
+      const key = new Map(order[r].map(id => [id, mean(id)]))
+      order[r].sort((a, b) => key.get(a) - key.get(b))
+    }
+    const n = crossings(order)
+    if (n < least) {
+      least = n
+      best = order.map(row => [...row])
+    }
+  }
+  return { rows: best, lanes, route }
+}
+    function lanePath(stops) {
+  const n = v => Math.round(v * 10) / 10
+  return stops.map(({ x, top, bottom }, i) => {
+    if (!i) return `M${n(x)} ${n(top)}V${n(bottom)}`
+    const from = stops[i - 1], middle = n((from.bottom + top) / 2)
+    return `C${n(from.x)} ${middle} ${n(x)} ${middle} ${n(x)} ${n(top)}V${n(bottom)}`
+  }).join('')
+}
+    function proofFigure() {
+      const section = document.getElementById('whole-paper');
+      const panel = document.getElementById('pc-proof');
+      const figure = document.getElementById('pc-figure');
+      const title = document.getElementById('pc-title');
+      const more = document.getElementById('pc-more');
+      const unfold = document.getElementById('pc-unfold');
+      const full = document.getElementById('pc-map');
+      const fullHref = full && full.getAttribute('href');
+      const pick = section.querySelector('.pc-pick'), map = pick.querySelector('.pc-map');
+      const nodes = [...map.querySelectorAll('[data-node-id]')], edges = [...map.querySelectorAll('[data-from]')];
+      const source = new Map(), rests = new Map(), foundations = new Set();
+      const collect = (el, isFoundation) => {
+        source.set(el.dataset.card, el);
+        rests.set(el.dataset.card, JSON.parse(el.dataset.rests));
+        if (isFoundation) foundations.add(el.dataset.card);
+      };
+      for (const el of document.querySelectorAll('.pc-list .pc-card')) collect(el, false);
+      for (const el of document.getElementById('pc-foundations').content.children) collect(el, true);
+      let current = null, whole = false, lean = false, near = null;
+      let cards = new Map(), lanes = new Map(), routes = [], perRow = 0;
+
+      // Level 0 is the chosen result. Every other card is just above the cards that use it, so arrows
+      // point down, and a full level sends the next cards further up.
+      function levels(goal) {
+        const order = [], seen = new Set();
+        (function visit(id) {
+          if (seen.has(id) || !rests.has(id)) return;
+          seen.add(id);
+          rests.get(id).forEach(visit);
+          order.push(id);
+        })(goal);
+        const depth = new Map(order.map(id => [id, 0]));
+        for (const id of order.slice().reverse()) {
+          for (const u of rests.get(id)) if (depth.has(u)) depth.set(u, Math.max(depth.get(u), depth.get(id) + 1));
+        }
+        const out = new Map(), count = [];
+        const users = id => order.filter(v => rests.get(v).includes(id));
+        for (const id of order.sort((a, b) => depth.get(a) - depth.get(b) || foundations.has(a) - foundations.has(b))) {
+          let d = Math.max(-1, ...users(id).map(v => out.get(v))) + 1;
+          while (count[d] >= perRow) d++;
+          count[d] = (count[d] ?? 0) + 1;
+          out.set(id, d);
+        }
+        return out;
+      }
+
+      // Scroll the map sideways to the chosen result, if it is not in view.
+      function centre() {
+        if (!current) return;
+        const n = nodes.find(n => n.dataset.nodeId === current).getBoundingClientRect(), m = map.getBoundingClientRect();
+        if (n.left < m.left || n.right > m.right) map.scrollLeft += n.left + n.width / 2 - m.left - m.width / 2;
+      }
+
+      // Light up a result and everything it rests on in the map. Without a result, show the map plain.
+      function light(all) {
+        const lit = new Set([...all.keys()].flatMap(id => [id, ...rests.get(id)]));
+        for (const n of nodes) {
+          const id = n.dataset.nodeId;
+          n.classList.toggle('is-dimmed', all.size > 0 && !lit.has(id));
+          n.classList.toggle('is-chosen', id === current);
+          if (!foundations.has(id)) n.setAttribute('aria-pressed', id === current);
+        }
+        for (const e of edges) {
+          e.classList.toggle('is-focused', all.has(e.dataset.to));
+          e.classList.toggle('is-dimmed', all.size > 0 && !all.has(e.dataset.to));
+        }
+        for (const a of pick.querySelectorAll('[data-proof]')) {
+          if (a.dataset.proof === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+        if (full) full.href = fullHref + (current ? '#' + encodeURIComponent(current) : '');
+      }
+
+      // The last step only: the result and what it directly rests on. The whole proof on request.
+      const room = () => figure.clientWidth < 860 ? 2 : 3;
+      function build() {
+        perRow = room();
+        const all = levels(current), direct = rests.get(current);
+        const rows = [];
+        for (const [id, d] of all) if (whole || id === current || direct.includes(id)) (rows[d] ??= []).push(id);
+        const shown = new Set(rows.flat());
+        const edges = [...shown].flatMap(id => rests.get(id).filter(u => shown.has(u)).map(u => [u, id]));
+        const layout = orderRows(rows.filter(Boolean).reverse(), edges);
+        routes = edges.map(([u, v]) => layout.route(u, v));
+        cards = new Map();
+        lanes = new Map();
+        figure.replaceChildren();
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'pc-arrows');
+        svg.setAttribute('aria-hidden', 'true');
+        figure.append(svg);
+        for (const ids of layout.rows) {
+          const row = document.createElement('div');
+          row.className = 'pc-row';
+          for (const id of ids) {
+            if (layout.lanes.has(id)) {
+              const lane = document.createElement('span');
+              lane.className = 'pc-lane';
+              lanes.set(id, lane);
+              row.append(lane);
+              continue;
+            }
+            const card = source.get(id).cloneNode(true);
+            card.removeAttribute('id');
+            card.classList.toggle('pc-goal', id === current);
+            card.classList.toggle('pc-alone', ids.filter(x => !layout.lanes.has(x)).length === 1);
+            const details = card.querySelector('details');
+            if (details) details.open = lean;
+            // An arrow shows each link to a card in the figure, and a button the others.
+            const links = [...card.querySelectorAll('.pc-rests a')];
+            for (const a of links) a.classList.toggle('pc-drawn', shown.has(a.dataset.to));
+            card.querySelector('.pc-rests')?.classList.toggle('pc-drawn', links.every(a => shown.has(a.dataset.to)));
+            cards.set(id, card);
+            row.append(card);
+          }
+          figure.append(row);
+        }
+        title.textContent = 'Steps to ' + source.get(current).querySelector('h3').textContent;
+        const hidden = all.size - cards.size;
+        more.hidden = !whole && !hidden;
+        more.textContent = whole ? 'Show only the last step' : 'Show the whole proof (' + hidden + ' more)';
+        light(all);
+        near = null;
+        draw();
+        centre();
+      }
+
+      // An arrow goes straight down through the rows, in a lane where it passes one, and moves sideways
+      // only between them. So it never touches another card. It ends straight, so its head points down.
+      function draw() {
+        const svg = figure.querySelector('.pc-arrows');
+        if (!svg || getComputedStyle(svg).display === 'none') return;
+        const f = figure.getBoundingClientRect();
+        const box = id => (cards.get(id) ?? lanes.get(id)).getBoundingClientRect();
+        const middle = id => box(id).left + box(id).width / 2;
+        const band = id => (cards.get(id) ?? lanes.get(id)).parentElement.getBoundingClientRect();
+        // Spread the ends over the side of a card, in the order of where the arrows come from or go to.
+        const port = (id, other, others) => {
+          const ends = [...new Set(others)].sort((a, b) => middle(a) - middle(b));
+          return box(id).left + box(id).width * (ends.indexOf(other) + 1) / (ends.length + 1) - f.left;
+        };
+        const marker = (id, color) => '<marker id="' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:' + color + ';stroke:none"/></marker>';
+        const drawn = routes.map(route => {
+          const u = route[0], v = route.at(-1), on = near === u || near === v;
+          const d = lanePath([
+            { x: port(u, route[1], routes.filter(r => r[0] === u).map(r => r[1])), top: box(u).bottom - f.top, bottom: band(u).bottom - f.top },
+            ...route.slice(1, -1).map(id => ({ x: middle(id) - f.left, top: band(id).top - f.top, bottom: band(id).bottom - f.top })),
+            { x: port(v, route.at(-2), routes.filter(r => r.at(-1) === v).map(r => r.at(-2))), top: band(v).top - f.top - 14, bottom: box(v).top - f.top - 1 },
+          ]);
+          return { on, path: '<path class="' + (on ? 'on' : near ? 'off' : '') + '" d="' + d + '" marker-end="url(#' + (on ? 'pc-tip-on' : 'pc-tip') + ')"/>' };
+        });
+        svg.innerHTML = '<defs>' + marker('pc-tip', 'var(--edge)') + marker('pc-tip-on', 'var(--accent)') + '</defs>' +
+          drawn.sort((a, b) => a.on - b.on).map(x => x.path).join('');
+      }
+
+      function point(id) {
+        if (id === near) return;
+        near = id;
+        for (const [other, card] of cards) {
+          card.classList.toggle('pc-near', !!id && (rests.get(id).includes(other) || rests.get(other).includes(id)));
+        }
+        draw();
+      }
+      const cardOf = e => e.target.closest?.('.pc-card')?.dataset.card ?? null;
+      figure.addEventListener('mouseover', e => point(cardOf(e)));
+      figure.addEventListener('mouseleave', () => point(null));
+      figure.addEventListener('focusin', e => point(cardOf(e)));
+      figure.addEventListener('focusout', e => { if (!figure.contains(e.relatedTarget)) point(null); });
+      figure.addEventListener('toggle', draw, true);
+
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const reveal = el => el.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      function show(id) {
+        if (!source.has(id) || foundations.has(id)) return false;
+        current = id;
+        whole = false;
+        panel.hidden = false;
+        build();
+        title.focus({ preventScroll: true });
+        reveal(panel);
+        return true;
+      }
+      function close() {
+        const node = nodes.find(n => n.dataset.nodeId === current);
+        current = null;
+        panel.hidden = true;
+        light(new Map());
+        if (node && !map.hidden) node.focus({ preventScroll: true });
+        reveal(pick);
+      }
+      const clear = () => { close(); history.pushState(null, '', location.pathname + location.search); };
+      const fromHash = () => {
+        let hash = location.hash;
+        try { hash = decodeURIComponent(hash); } catch {}
+        return hash.startsWith('#proof-') ? hash.slice(7) : null;
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest?.('a[data-proof]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !show(a.dataset.proof)) return;
+        e.preventDefault();
+        history.pushState(null, '', '#proof-' + encodeURIComponent(a.dataset.proof));
+      });
+      window.addEventListener('popstate', () => {
+        const id = fromHash();
+        if (id) show(id);
+        else if (!location.hash && current) close();
+      });
+      const choose = id => {
+        if (foundations.has(id)) {
+          const href = source.get(id).querySelector('a')?.getAttribute('href');
+          if (href) window.open(href, '_blank', 'noopener');
+        }
+        else if (id === current) clear();
+        else if (show(id)) history.pushState(null, '', '#proof-' + encodeURIComponent(id));
+      };
+      for (const n of nodes) {
+        n.addEventListener('click', () => choose(n.dataset.nodeId));
+        n.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          choose(n.dataset.nodeId);
+        });
+      }
+
+      // The map keeps its labels readable, so it scrolls sideways where the page is too narrow.
+      const svg = map.querySelector('svg'), width = +svg.getAttribute('width'), readable = width * 0.6538461538461539;
+      svg.style.minWidth = readable + 'px';
+      svg.style.maxWidth = width + 'px';
+      const views = [...pick.querySelectorAll('[data-view]')];
+      function view(name) {
+        pick.dataset.view = name;
+        map.hidden = name !== 'map';
+        pick.querySelector('ul').hidden = name === 'map';
+        for (const b of views) b.setAttribute('aria-pressed', b.dataset.view === name);
+        centre();
+      }
+      for (const b of views) b.onclick = () => view(b.dataset.view);
+      views[0].parentElement.hidden = false;
+      view('map');
+      map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+      document.getElementById('pc-close').onclick = clear;
+      panel.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+      more.onclick = () => { whole = !whole; build(); };
+      unfold.onclick = () => {
+        lean = !lean;
+        unfold.textContent = lean ? 'Hide Lean' : 'Show Lean';
+        unfold.setAttribute('aria-pressed', lean);
+        for (const d of figure.querySelectorAll('details')) d.open = lean;
+      };
+
+      const linked = fromHash();
+      if (linked) show(linked);
+      new ResizeObserver(() => current && room() !== perRow ? build() : draw()).observe(figure);
+      document.fonts?.ready.then(draw);
     }
 
-    document.getElementById('modal-close').onclick = () => modal.close();
-    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-    for (const el of nodes) {
-      el.addEventListener('click', () => openModal(el.dataset.nodeId));
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(el.dataset.nodeId); } });
-    }
-    for (const btn of document.querySelectorAll('[data-open-node]')) {
-      btn.addEventListener('click', () => openModal(btn.dataset.openNode));
-    }
     for (const btn of document.querySelectorAll('[data-copy]')) {
       btn.addEventListener('click', async () => {
         const orig = btn.textContent;
@@ -1413,7 +1710,11 @@ lake env lean Check.lean    # print axioms of headline theorems</code></pre>
         catch { btn.textContent = 'Copy failed'; }
       });
     }
-    window.addEventListener('load', () => typeset(document.body));
+    window.addEventListener('DOMContentLoaded', () => {
+      typeset(document.body);
+      typeset(document.getElementById('pc-foundations').content);
+      proofFigure();
+    });
   })();
   </script>
 </body>

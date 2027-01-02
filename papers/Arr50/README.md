@@ -1,6 +1,6 @@
 # A Difficulty in the Concept of Social Welfare (Lean 4)
 
-![0 sorry](https://img.shields.io/badge/sorry-0-146c43) ![Standard axioms](https://img.shields.io/badge/axioms-standard%20only-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-475569)
 
 Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of Social Welfare*, Journal of Political Economy, 58(4), 328–346, (1950), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -8,9 +8,13 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 
 ## Formalization scorecard
 
-| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope | Axioms |
-|---:|---:|---:|---:|---|
-| **13** | **9** | **3** | **1** | `propext`, `Classical.choice`, `Quot.sound` |
+**Lean axiom check** · Verified · 25/25 results checked · only standard axioms (InspectPaper.lean)
+
+The report authors classify the paper results below. The axiom check covers the in-scope Lean declarations.
+
+| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope |
+|---:|---:|---:|---:|
+| **13** | **9** | **3** | **1** |
 
 ## Audit provenance & disclosure
 
@@ -18,7 +22,7 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** None yet. No human has reviewed this work.
-- **Non-vacuity witness:** [`Arr50.serial_dictatorial`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099) — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.
+- **Non-vacuity witness:** [`Arr50.serial_dictatorial`](https://github.com/GameTheoryLib/papers/blob/main/papers/Arr50/Arr50.lean#L1099) *(Verified: compiled · standard axioms · applies paper result)* — Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together.
 - **Errata / author status:** Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.
 - **License:** Apache-2.0
 
@@ -85,13 +89,16 @@ Lean 4 formalization of **Kenneth J. Arrow**, *A Difficulty in the Concept of So
 
 ```sh
 lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean   # print axioms of headline theorems
 ```
 
-Regenerate this README, `dep_graph.svg`, `AUDIT_REPORT.html`, and `AUDIT_REPORT.tex` from the pinned `GameTheoryLib` checkout:
+Regenerate the reports with fresh axiom evidence.
 
 ```sh
+lake env lean --run \
+  .lake/packages/GameTheoryLib/scripts/paper-report/InspectPaper.lean \
+  Arr50 Arr50 inspect.json
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
-  --manifest paper.json --audit BLIND_AUDIT.md --out .
+  --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```
